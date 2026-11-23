@@ -1,0 +1,5 @@
+# Product requirements for Spec Kit
+
+- For participant apps starting from a Miro board or export, use the [PRD intake skill](skills/speckit-prd-intake/SKILL.md) to create and confirm the root `PRD.md` before deriving feature specs. This does not apply to maintenance of this skills repository itself.
+- When a participant app has a `PRD.md`, read it before specifying, planning, creating tasks, or implementing a feature. If the PRD is still `Draft`, return to intake for confirmation before proceeding. Use the confirmed scope of a `Ready` PRD; do not treat proposed or deferred requirements as approved. Each `spec.md` should link to the root `PRD.md` and list the requirement IDs it covers. Plans, tasks, and implementation should follow that traced scope and the project constitution.
+- If an artifact conflicts with the PRD or a new decision changes product scope, surface the conflict. Confirm the change with the participant, update `PRD.md`, then reconcile the affected feature artifacts before continuing.
