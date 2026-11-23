@@ -1,6 +1,6 @@
 ---
 name: speckit-prd-intake
-description: "Turn a Miro board, PDF, screenshot, image, other export, pasted notes, or an existing product requirements document into a canonical PRD.md for Spec Kit. Use when a participant starts a hackathon app from Miro, asks to import or clarify a PRD, or needs the next Spec Kit step after sharing requirements. Not for writing a feature spec, planning implementation, or building the app."
+description: "Turn a Miro board, PDF, screenshot, image, other export, existing requirements notes, or an existing PRD into a canonical PRD.md for Spec Kit. Use when a participant asks to import or clarify existing requirements. If they only have an app idea and need a PRD from scratch, use speckit-prd-create. Not for writing a feature spec, planning implementation, or building the app."
 ---
 
 # PRD intake for Spec Kit

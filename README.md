@@ -37,10 +37,16 @@ flowchart LR
 
 ### 1. PRD: Agree on what to build
 
-Fill `[SOURCE]` with the name of your attached Miro export, your notes, or a Miro link Copilot can access.
+**Already have requirements?** Fill `[SOURCE]` with your existing PRD, requirements notes, the name of your attached Miro export, or a Miro link Copilot can access.
 
 ```text
 /speckit-prd-intake Create PRD.md from this source: [SOURCE]. Save a draft and ask me about any gaps that affect the MVP or its acceptance criteria.
+```
+
+**Don't have a PRD yet?** Fill `[APP_IDEA]` with a sentence or two about who the app is for and what it should help them do. No Miro board needed.
+
+```text
+/speckit-prd-create Create PRD.md from this idea: [APP_IDEA]. Add a Mermaid diagram of the main user journey and ask me about anything that's unclear.
 ```
 
 Answer Copilot's questions and confirm `PRD.md` before continuing. Update it first if the scope changes.
@@ -130,6 +136,7 @@ This section is dedicated to your AI agent. It contains a quick reference for th
 
 | Need | Skill |
 | --- | --- |
+| Create a PRD and Mermaid user journey from a text idea | [`speckit-prd-create`](.github/skills/speckit-prd-create/SKILL.md) |
 | Import or clarify product requirements | [`speckit-prd-intake`](.github/skills/speckit-prd-intake/SKILL.md) |
 | Create or amend project-wide rules | [`speckit-constitution`](.github/skills/speckit-constitution/SKILL.md) |
 | Define a feature or resolve ambiguity in its spec | [`speckit-specify`](.github/skills/speckit-specify/SKILL.md), [`speckit-clarify`](.github/skills/speckit-clarify/SKILL.md) |
