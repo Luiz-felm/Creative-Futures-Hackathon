@@ -1,6 +1,6 @@
 ---
 name: cesiumjs-3d-tiles
-description: "CesiumJS 3D Tiles - Cesium3DTileset, compressed and CAD-style glTF content, MVTDataProvider, UrlTemplate3DTilesDataProvider, styling, metadata, feature picking, voxels, point clouds, I3S, Gaussian splats, clipping. Use when a task involves loading 3D Tiles or Mapbox Vector Tiles, draping vector tiles on terrain, rendering KHR meshopt/CAD content, styling or querying features, working with voxels or point clouds, or clipping spatial data."
+description: "CesiumJS 3D Tiles - Cesium3DTileset, compressed and CAD-style glTF content, MVTDataProvider, UrlTemplate3DTilesDataProvider, styling, metadata, feature picking, voxels, point clouds, I3S, Gaussian splats, clipping. Use when a task involves loading 3D Tiles or Mapbox Vector Tiles, draping vector tiles on terrain, rendering KHR meshopt/CAD content, styling or querying features, working with voxels or point clouds, or clipping spatial data (e.g. show a model already cropped, or automatically cut away overlapping scenery using a footprint)."
 ---
 # CesiumJS 3D Tiles
 
@@ -380,6 +380,8 @@ clippingPlanes.get(0).distance = 25.0;
 ## Clipping Polygons
 
 `ClippingPolygonCollection` clips using arbitrary polygons. **WebGL 2 only.**
+
+For an automatic crop, the app can attach a known polygon when it loads the tileset. This changes what the viewer shows, not the source model. To show only the part of the model inside the boundary, clip the model tileset with `inverse: true`. To reveal the whole design by cutting a hole in overlapping scenery, clip the **scenery** inside the footprint (`inverse: false`) and leave the design alone. Neither operation discovers the outline: use [ion footprint generation](../cesium-ion-footprint-generation/SKILL.md) if it must be suggested from an eligible ion asset, or [footprint source clipping](../cesium-footprint-source-clipping/SKILL.md) to convert a supplied outline.
 
 ```js
 import { ClippingPolygon, ClippingPolygonCollection, Cartesian3 } from "cesium";

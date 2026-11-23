@@ -7,6 +7,8 @@ description: "Create a product requirements document from a plain-text app idea 
 
 Turn a short app idea from chat into the repository's root `PRD.md`. No Miro board, attachment, or Mermaid knowledge is needed.
 
+Before drafting or proposing defaults, [load the domain skills that match the idea](../../copilot-instructions.md#use-domain-skills-before-asking-for-clarification). Use their documented capabilities to explain options, not as substitutes for the participant's decisions.
+
 ## Draft and confirm the requirements
 
 1. Extract the intended user, their problem, the main action they need to take, and the outcome that would make the hackathon demo successful. Use what the participant already said. If the idea is missing or incomplete, mark gaps as `Not yet known`; don't invent product decisions.

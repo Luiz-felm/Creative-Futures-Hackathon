@@ -53,10 +53,10 @@ Answer Copilot's questions and confirm `PRD.md` before continuing. Update it fir
 
 ### 2. Constitution: Set project rules once
 
-Fill `[APP_SUMMARY]` with one sentence about what you're building, who it's for, and what it lets them do. Run this once per project.
+Run this once per project.
 
 ```text
-/speckit-constitution Fill out the project constitution based on the template and confirmed PRD.md. Project summary: [APP_SUMMARY]. Define rules that apply to every feature.
+/speckit-constitution Fill out the project constitution based on the template and confirmed PRD.md. Define rules that apply to every feature.
 ```
 
 ### 3. Specify: Pick one feature
@@ -162,7 +162,8 @@ This section is dedicated to your AI agent. It contains a quick reference for th
 | Need | Skill |
 | --- | --- |
 | Bundle CesiumJS assets, use React/Resium, or validate SPA deployment and CSP | [`cesium-asset-pipeline-vite`](.github/skills/cesium-asset-pipeline-vite/SKILL.md), [`cesium-resium-react`](.github/skills/cesium-resium-react/SKILL.md), [`deploy-spa-csp-validation`](.github/skills/deploy-spa-csp-validation/SKILL.md) |
-| Load, style, or clip 3D Tiles; pick features or handle input | [`cesiumjs-3d-tiles`](.github/skills/cesiumjs-3d-tiles/SKILL.md), [`cesiumjs-interaction`](.github/skills/cesiumjs-interaction/SKILL.md) |
+| Show a model already cropped or automatically cut away overlapping scenery with a known polygon; load or style 3D Tiles | [`cesiumjs-3d-tiles`](.github/skills/cesiumjs-3d-tiles/SKILL.md) |
+| Pick features or handle input | [`cesiumjs-interaction`](.github/skills/cesiumjs-interaction/SKILL.md) |
 | Position a camera, convert coordinates, or validate imported geodata | [`cesiumjs-camera`](.github/skills/cesiumjs-camera/SKILL.md), [`cesiumjs-spatial-math`](.github/skills/cesiumjs-spatial-math/SKILL.md), [`cesium-geodata-crs-validation`](.github/skills/cesium-geodata-crs-validation/SKILL.md) |
 | Configure ion tokens, manage ion assets, or find an API equivalent for an ion dashboard action | [`cesium-ion-token-hygiene`](.github/skills/cesium-ion-token-hygiene/SKILL.md), [`cesium-ion-assets-and-mcp`](.github/skills/cesium-ion-assets-and-mcp/SKILL.md), [`cesium-ion-dashboard-to-api`](.github/skills/cesium-ion-dashboard-to-api/SKILL.md) |
 | Automate ion **Suggest Polygon**, use an existing footprint, or query ion BIM elements | [`cesium-ion-footprint-generation`](.github/skills/cesium-ion-footprint-generation/SKILL.md), [`cesium-footprint-source-clipping`](.github/skills/cesium-footprint-source-clipping/SKILL.md), [`cesium-bim-element-queries`](.github/skills/cesium-bim-element-queries/SKILL.md) |
