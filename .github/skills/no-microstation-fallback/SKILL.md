@@ -5,7 +5,7 @@ description: Provides substitute data and steps for a hackathon participant who 
 
 # No-MicroStation Fallback
 
-Some hackathon features assume a MicroStation design file (DGN) and the MicroStation MCP server. Not every participant has MicroStation 2026.2 or later, and the MicroStation MCP is a Technology Preview. This skill keeps the feature runnable by swapping the MicroStation-dependent step for a data source or a stub that produces the same downstream shape. It does not change the feature's required outputs.
+Some hackathon features assume a MicroStation design file (DGN) and the MicroStation MCP server. Not every participant has MicroStation 2026.2 or later. This skill keeps the feature runnable by swapping the MicroStation-dependent step for a data source or a stub that produces the same downstream shape. It does not change the feature's required outputs.
 
 ## When to use
 - The spec or plan names a DGN file, MicroStation, or MicroStation MCP tools as an input or step.
@@ -30,7 +30,7 @@ Some hackathon features assume a MicroStation design file (DGN) and the MicroSta
 5. Keep fixture data and any IDs out of git unless they are public sample data.
 
 ## Pitfalls
-- **MicroStation MCP is a Technology Preview.** The Bentley page says it is available to MicroStation 2026.2 or later. The enable steps and tool names were not public when checked. Do not invent tool names. Discover tools at runtime, and fall back if none are listed.
+- **MicroStation MCP requires MicroStation 2026.2 or later.** The enable steps and tool names were not public when checked. Do not invent tool names. Discover tools at runtime, and fall back if none are listed.
 - **A stub can hide real failures.** A fixture that always passes hides errors in the real MCP path. Keep the adapter interface identical so the real path can be re-enabled later.
 - **Sample iModels differ from real DGN content.** Element categories, levels and reference files will not match a participant's design. Do not assert domain-specific values from the sample.
 - **Mesh Export output is 3D Tiles, not DGN.** It is good for display but gives no element-level editing. Plan the feature so reads and writes do not depend on the fallback.
@@ -43,13 +43,12 @@ Some hackathon features assume a MicroStation design file (DGN) and the MicroSta
 - Confirm no secret or ID is hard-coded: `git grep` for the iModel ID and any token value should return nothing.
 
 ## Sources
-- Bentley MCP servers page (MicroStation MCP, Technology Preview, MicroStation 2026.2+): https://www.bentley.com/en/infrastructure-ai/mcp-servers/
+- Bentley MCP servers page (MicroStation MCP, MicroStation 2026.2+): https://www.bentley.com/en/infrastructure-ai/mcp-servers/
 - Get Started tutorial ("Bentley Sample" iModel, "Empty iModel File", File Synchronization upload): https://developer.bentley.com/tutorials/get-started-with-itwin-platform/
 - Mesh Export overview (Cesium.js, Three.js, Unity, Unreal use): https://developer.bentley.com/apis/mesh-export/overview/
 - Cesium OSM Buildings product page: https://cesium.com/platform/cesium-ion/content/cesium-osm-buildings/
 - Cesium community thread confirming asset 96188: https://community.cesium.com/t/rest-api-for-3d-tiles/44083
 
 ## Unverified
-- Mesh Export lifecycle status: the overview page did not state it. The `itwin-mesh-export-to-cesium` skill lists Technology Preview; check developer.bentley.com before relying on it.
 - MicroStation MCP enable steps and tool names: not public when checked; discover at runtime.
 - The DGN-to-iModel route (`microstation-to-itwin-publish`): unverified.

@@ -18,7 +18,7 @@ iTwin Platform REST calls fail in predictable ways: wrong `Accept` version, expi
 - Non-iTwin services (Cesium ion, your own backend). Only reuse the patterns.
 
 ## Workflow
-1. **Check lifecycle first.** Before coding against an endpoint, confirm its status on developer.bentley.com (GA, Technology Preview, Deprecated). Mesh Export has been treated as Technical Preview in project notes; re-check it for your account.
+1. **Check lifecycle first.** Before coding against an endpoint, confirm its status on developer.bentley.com (GA, Deprecated).
 2. **Set the version per API.** Send `Accept` for each endpoint, not one global header. Versions differ: iTwins uses `application/vnd.bentley.itwin-platform.v1+json`; iModels used `application/vnd.bentley.itwin-platform.v2+json` in the projects reviewed. Keep these in a constant table per endpoint.
 3. **Add `Prefer: return=representation` only where needed.** Minimal representations omit fields such as geolocation (iTwins), `extent`, `name` and `iTwinId` (iModels). Request the full form for those calls, and accept nullable fields.
 4. **Build one request function.** It should:

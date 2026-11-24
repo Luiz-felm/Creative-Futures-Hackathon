@@ -62,6 +62,6 @@ An iTwin Platform app must be registered in the Bentley developer portal before 
 - Authorize Native Application tutorial (token endpoint, `users/me` smoke test, uses the "Native" name): https://developer.bentley.com/tutorials/authorize-native/
 - itwin-unreal-plugin, Installation and Use (App Id field, `SetITwinAppID`, redirect example): https://github.com/iTwin/itwin-unreal-plugin/tree/main/Documentation/InstallationAndUse
 
-Lifecycle: these pages show no Technology Preview, Beta, or Deprecated label; the `itwin-platform` scope is the current scope and the per-API scopes are deprecated. Check the lifecycle on developer.bentley.com before relying on any newer feature.
+Lifecycle: these pages show no Beta or Deprecated label; the `itwin-platform` scope is the current scope and the per-API scopes are deprecated. Check the lifecycle on developer.bentley.com before relying on any newer feature.
 
 Unverified: the iTwin.js frontend authorization page returned 404 when fetched, so it is not cited. The portal's "Desktop/Mobile" vs "Native" naming differs between pages; confirm the label in the live form. Localhost port and loopback matching rules were not checked beyond the example URI.

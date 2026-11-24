@@ -5,7 +5,7 @@ description: Checks that a participant's MicroStation install can expose the Mic
 
 # MicroStation MCP Setup
 
-MicroStation MCP is a Bentley Technology Preview. It exposes a live MicroStation session, through its Python API, to any MCP-capable AI client. This skill covers only the setup gate: version check, enabling the server, discovering tools at runtime, and a read-only smoke test. The enable steps, transport, and tool names are NOT publicly documented, so do not guess them. Always discover what is available from the running client.
+MicroStation MCP exposes a live MicroStation session, through its Python API, to any MCP-capable AI client. This skill covers only the setup gate: version check, enabling the server, discovering tools at runtime, and a read-only smoke test. The enable steps, transport, and tool names are NOT publicly documented, so do not guess them. Always discover what is available from the running client.
 
 ## When to use
 - A participant wants Copilot to read or drive an open MicroStation session.
@@ -37,7 +37,6 @@ If MicroStation MCP cannot be used, the feature should still run from prepared i
 
 ## Pitfalls
 - **Version gate:** the feature is not in MicroStation 2026.1 or earlier. A green Copilot panel on an older build does not mean MCP works.
-- **Technology Preview:** behavior, enablement, and tool sets may change. Check the lifecycle status before each hackathon.
 - **Undocumented transport:** do not assume stdio, HTTP, or a loopback port. The Bentley marketing page describes a local, secure environment that blocks file and network access outside the active design. Design around that and do not try to bypass it.
 - **Invented tool names:** never write `microstation_*` or similar tool names into code or prompts. Only use names returned by discovery.
 - **Local session only:** the server works on the live session on the same machine. A remote or cloud agent cannot reach it.
@@ -52,11 +51,8 @@ If MicroStation MCP cannot be used, the feature should still run from prepared i
 - No DGN was modified during setup (check the file's modified time before and after).
 
 ## Sources
-- Bentley, "MicroStation MCP Brings AI to All Latest-Release Users" (Nov 18, 2026): https://www.bentley.com/en/blog/microstation-mcp-ai/ (Technology Preview; MCP arrives via a Bentley Copilot update in MicroStation 2026.2; not in earlier releases; Bentley had planned it for MicroStation 2027).
-- Bentley, "Bentley MCP servers" page: https://www.bentley.com/en/infrastructure-ai/mcp-servers/ (Technology Preview; available to MicroStation 2026.2 or later; Python-API based; "Request MCP access" form; secure environment blocks file and network access outside the active design).
-- Bentley Community, "New in MicroStation 2026: (Technology Preview) Bentley Copilot": https://bentleysystems.service-now.com/community?id=community_blog&sys_id=98c67e5887337694abaf2fc6cebb3501 (Copilot location: Home tab, AI Tools group, or Quick Access Toolbar).
-- Bentley docs, Bentley Copilot Technology Preview dialog: https://docs.bentley.com/LiveContent/web/MicroStation-v2026.0.2/Help/en/topics/Reference/technology_preview_bentley_copilot_dialog.html
-
-Lifecycle: **Technology Preview**. Check the status before use.
+- Bentley, "MicroStation MCP Brings AI to All Latest-Release Users" (Nov 18, 2026): https://www.bentley.com/en/blog/microstation-mcp-ai/ (MCP arrives via a Bentley Copilot update in MicroStation 2026.2; not in earlier releases; Bentley had planned it for MicroStation 2027).
+- Bentley, "Bentley MCP servers" page: https://www.bentley.com/en/infrastructure-ai/mcp-servers/ (available to MicroStation 2026.2 or later; Python-API based; "Request MCP access" form; secure environment blocks file and network access outside the active design).
+- Bentley Community, "New in MicroStation 2026: Bentley Copilot": https://bentleysystems.service-now.com/community?id=community_blog&sys_id=98c67e5887337694abaf2fc6cebb3501 (Copilot location: Home tab, AI Tools group, or Quick Access Toolbar).
 
 Unverified: the build string `26.00.02.39`, the enable steps for the MCP server, the transport, the connection config, and the tool names. The enable steps and transport are not public. Confirm them with Bentley or the current in-app documentation before the event.

@@ -58,5 +58,5 @@ This skill gets a participant from zero to a working iTwin and iModel that their
 - Roles and permissions (Developer, Application Manager, Account Manager; Community has no roles; Test iTwin participants): https://developer.bentley.com/roles-and-permissions/
 - Get iTwin iModels, iModels v2 (`GET /imodels/?iTwinId=`, headers, permissions, 401/404/422/429): https://developer.bentley.com/apis/imodels-v2/operations/get-itwin-imodels/ (lifecycle not stated on the page I read; check the APIs lifecycle page at https://developer.bentley.com/apis/overview/lifecycle/)
 - Introduction course, subscription and role requirement for My iTwins: https://developer.bentley.com/learning/courses/intro-to-itwinplatform/chapter-1-creating-itwins/lesson-3/
-- Lifecycle definitions (GA, Technology Preview, Deprecated): https://developer.bentley.com/apis/overview/lifecycle/
+- Lifecycle definitions (GA, Deprecated): https://developer.bentley.com/apis/overview/lifecycle/
 - Unverified: the exact label for the teammate-add dialog and the Community sign-in flow for organizations may change; confirm on the live portal.

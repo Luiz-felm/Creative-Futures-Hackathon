@@ -66,4 +66,4 @@ This skill is a decision tree for diagnosing failed iTwin Platform calls and sig
 - Quickstart, developer.bentley.com/tutorials/quickstart-web-and-service-apps/. Covers app registration and checking an iTwin with `GET /itwins/{id}`.
 - Unreal plugin installation and use, github.com/iTwin/itwin-unreal-plugin (Documentation/InstallationAndUse/README.md). Covers the native redirect URI on port 3000, the 90-day trial, the app ID setup, and the export status.
 
-Lifecycle: the pages above are current official documentation, but the pages do not show a lifecycle label for each API. Before relying on a specific API, check its status on developer.bentley.com. If it is Technology Preview, Beta, Experimental, or Deprecated, say so in your notes and check its replacement.
+Lifecycle: the pages above are current official documentation, but the pages do not show a lifecycle label for each API. Before relying on a specific API, check its status on developer.bentley.com. If it is Beta, Experimental, or Deprecated, say so in your notes and check its replacement.

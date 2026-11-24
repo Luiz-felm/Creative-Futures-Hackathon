@@ -43,7 +43,7 @@ This skill helps you pick one implementation path for an XR (VR/AR/MR) request b
 - **visionOS threading**: cesium-native `free()` can run off the main thread; snapshot `rootEntity.children` (`Array(...)`) before iterating and mutating; avoid concurrent large RealityKit resource generation.
 - **visionOS terrain**: the reference repo records a Cesium World Terrain crash on a fork of cesium-native; check its known-issues list before enabling terrain.
 - **Secrets**: the Cesium ion token and iTwin client IDs go in local config or env vars (for example `CESIUM_ION_TOKEN`, `<CLIENT_ID>`), never in the repo.
-- **Mesh export is a Technology Preview** and can return empty output until the auto-export completes. Check its lifecycle first.
+- **Mesh export** can return empty output until the auto-export completes.
 - **Headset claims need a headset.** Editor or simulator success does not prove Quest or Vision Pro support. Say so in the report.
 
 ## Verification

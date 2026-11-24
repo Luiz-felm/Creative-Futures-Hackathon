@@ -20,7 +20,7 @@ Bentley iTwin REST endpoints look alike but differ in media-type version, paging
 
 ## Workflow
 1. **Name the operation.** Find the API overview at `https://developer.bentley.com/apis/<api>/overview/` and the operation page under `.../operations/<operation>/`. Record the method, path, required scope and the id type the path expects. If the operation page cannot be found, say so and do not guess the path.
-2. **Check lifecycle first.** Read the overview and operation page for Technology Preview, Beta, Experimental or Deprecated labels. Labels can apply to a single property (the iModel detail page marks `containersEnabled` as Technology Preview) or to a whole API. If the API is not labelled, state that in your notes; do not infer GA from silence.
+2. **Check lifecycle first.** Read the overview and operation page for Beta, Experimental or Deprecated labels. If the API is not labelled, state that in your notes; do not infer GA from silence.
 3. **Set `Accept` to the version the operation shows.** Use the vendor media type from that page, for example `application/vnd.bentley.itwin-platform.v1+json` for the iTwins list and `...v2+json` for iModel detail. The pages mark these as "recommended", so pin the value the page uses rather than a value copied from another API. Do not invent vendor media types; a guessed one can return 404.
 4. **Set auth.** Send `Authorization: Bearer <access-token>` with the `itwin-platform` scope. Access tokens expire after 3600 seconds, so refresh them (see the authorization overview) rather than caching them indefinitely. Send the bearer only to `api.bentley.com`.
 5. **Build query parameters with `URL` and `URLSearchParams`.** Do not concatenate identifiers into the path or query string.
@@ -48,7 +48,6 @@ Bentley iTwin REST endpoints look alike but differ in media-type version, paging
 - **Rate limits are per client.** Documented tiers are 500 requests per minute for Community and 5000 per minute for Standard and above; Community also has a 5000-per-hour cap. Some APIs add tighter per-operation limits, so check the operation page.
 - **Permission errors are not the same as wrong calls.** A `403 InsufficientPermissions` on a share or admin call usually means the signed-in user lacks the role, not that the request is wrong. Check the operation's authorization section before changing code. A local project recorded this for share creation (an iTwin admin role is needed); confirm it on the operation page.
 - **Signed storage URLs are not Bentley APIs.** Mesh export links may point to signed storage. Do not attach the bearer to those requests; the local mesh-export notes say their signed query string is temporary.
-- **Mesh Export lifecycle is unverified.** The overview page reviewed did not state a lifecycle label, although a local plan calls it a Technical Preview API. Check the operation page and treat it as preview until confirmed.
 
 ## Verification
 Run these checks with values from environment variables (`ITWIN_ACCESS_TOKEN`, `ITWIN_ID`, `IMODEL_ID`); never paste real values into code or docs.
@@ -62,7 +61,7 @@ Run these checks with values from environment variables (`ITWIN_ACCESS_TOKEN`, `
 Verified during this research (official, read on 2026-11-23):
 - iTwins overview, classes and account model: https://developer.bentley.com/apis/itwins/overview/ (lifecycle not labelled on page)
 - Get my iTwins (paging, `X-Max-Return`, `Prefer`, 422 and 429 examples): https://developer.bentley.com/apis/itwins/operations/get-my-itwins/ (not labelled on page)
-- Get iModel detail, iModels API v2 (`Accept` recommended v2, `iModel` wrapper, 401, 404, 429): https://developer.bentley.com/apis/imodels-v2/operations/get-imodel-details/ (`containersEnabled` marked Technology Preview as a property)
+- Get iModel detail, iModels API v2 (`Accept` recommended v2, `iModel` wrapper, 401, 404, 429): https://developer.bentley.com/apis/imodels-v2/operations/get-imodel-details/
 - Rate limits and tiers: https://developer.bentley.com/apis/overview/rate-limits/
 - Authentication and scope (`itwin-platform`, 3600 s token lifetime, refresh endpoint): https://developer.bentley.com/apis/overview/authorization/
 - Mesh Export overview (no lifecycle label on the page reviewed): https://developer.bentley.com/apis/mesh-export/overview/
@@ -70,6 +69,6 @@ Verified during this research (official, read on 2026-11-23):
 Local project notes (not official; use only as pattern evidence):
 - NY_Hackathon `docs/tutorials/bentley-imodels-mesh-export.md`: endpoint table, paging-origin validation, expiry handling, troubleshooting table.
 - iTwin-Viewer-VisionOS `IMODELS_IMPORT_PLAN.md`: iModel-to-iTwin id mix-up and 404 `ItwinNotFound`; share creation 403.
-- iTwin-Viewer-VisionOS `AUTHENTICATION_PLAN.md`: `$continuationToken` vs deprecated `$skip` note; Technical Preview label on Mesh Export.
+- iTwin-Viewer-VisionOS `AUTHENTICATION_PLAN.md`: `$continuationToken` vs deprecated `$skip` note.
 
 Unverified items (check before relying on them): `$skip` deprecation on the iModels list; the 422 for `X-Max-Return` above 1000; Mesh Export lifecycle; signed-URL lifetime of one hour; the claim that only iTwin admins can create shares (check the Access Control operation page).

@@ -20,7 +20,7 @@ The iTwin Reporting API (api id `insights`, GA) turns iModel element properties 
 ## Workflow
 1. **Check lifecycle first.** Fetch `https://api.bentley.com/api-metadata/v2/apis/<apiId>/tags` for each API you plan to use:
    - `insights` (Reporting): General Availability.
-   - `grouping-and-mapping`: **Technology Preview**. Different paths (`/datasources/imodel-mappings`). Only use it if the participant accepts preview risk.
+   - `grouping-and-mapping`: Different paths (`/datasources/imodel-mappings`).
    - `changed-elements` (V1): **Deprecated**, end of support 2027-04-01. Prefer V2 for new work. The V2 api id was not verified; check the developer portal.
 2. **Auth.** Use scope `itwin-platform` with a Bearer token. Send `Accept: application/vnd.bentley.itwin-platform.v1+json`. Get the token from the auth flow (see the auth skill, if any). Never hard-code tokens or client IDs; use env vars.
 3. **Create the mapping** (`POST /datasources/imodels/{imodelId}/mappings`, base `https://api.bentley.com/insights/reporting`). Required permission: `imodels_write` at project level.
@@ -64,7 +64,7 @@ A group property sample (the `ecProperties` array is ordered by priority):
 ## Sources
 - Reporting API metadata (GA, tags `general-availability`, `reporting-and-insights`; operations and descriptions): https://api.bentley.com/api-metadata/v2/apis/insights (`/operations`, `/tags`)
 - Reporting overview page: https://developer.bentley.com/apis/reporting/overview/ (client-rendered; metadata above was used instead)
-- Grouping and Mapping metadata (Technology Preview): https://api.bentley.com/api-metadata/v2/apis/grouping-and-mapping
+- Grouping and Mapping metadata: https://api.bentley.com/api-metadata/v2/apis/grouping-and-mapping
 - Changed Elements V1 (Deprecated, end of support 2027-04-01): https://developer.bentley.com/apis/changed-elements/overview/ and https://api.bentley.com/api-metadata/v2/apis/changed-elements
 - Auth scope and rate limits: https://developer.bentley.com/apis/overview/authorization/ and https://developer.bentley.com/apis/overview/rate-limits/ (linked from the operation descriptions)
 - Drees-Sommer-Hackathon-v2 local project: searched; it has no Reporting/Insights usage, so it adds no patterns here.

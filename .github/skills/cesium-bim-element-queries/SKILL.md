@@ -22,7 +22,7 @@ Generic tileset metadata (`getProperty`, `getPropertyInherited`, `EXT_structural
 - You need full ids or element data offline. Every call is an online REST request.
 
 ## Workflow
-1. **Check the lifecycle first.** `IonAssetElementService` is marked *Experimental* in the CesiumJS reference. The BIM/CAD Tiler with Database is *Technology Preview* per the Cesium guide. Say so in the project's README or docs, and re-check both before a release.
+1. **Check the lifecycle first.** `IonAssetElementService` is marked *Experimental* in the CesiumJS reference. Say so in the project's README or docs, and re-check before a release.
 2. **Confirm the asset.** Upload the design file with the BIM/CAD Tiler with Database, or add the model from Bentley Infrastructure Cloud. Georeference uploads with an EPSG code and vertical datum so elements get a `location`. Note the ion asset id as `<ASSET_ID>`.
 3. **Provide a token with `assets:read`.** Set `Cesium.Ion.defaultAccessToken` from a secret store or env var (for example `<ION_ACCESS_TOKEN>`). Set it before you create the service, because the service reads the default token at creation time. You can also pass `accessToken` and `server` options per service.
 4. **Create one service per asset.** `const elements = Cesium.IonAssetElementService.fromAssetId(<ASSET_ID>);`. The constructor is not normally called directly.
@@ -67,7 +67,7 @@ Generic tileset metadata (`getProperty`, `getPropertyInherited`, `EXT_structural
 - Confirm a request with an invalid token or asset id produces a handled error, not an unhandled rejection.
 
 ## Sources
-- Cesium guide, "Working with the Asset Elements API" (verified 2026-11): https://cesium.com/learn/bim-cad/bim-cad-asset-elements-api/. Notes that `IonAssetElementService` is experimental, that the BIM/CAD Tiler with Database is Technology Preview, and that the token needs `assets:read`.
+- Cesium guide, "Working with the Asset Elements API" (verified 2026-11): https://cesium.com/learn/bim-cad/bim-cad-asset-elements-api/. Notes that `IonAssetElementService` is experimental and that the token needs `assets:read`.
 - CesiumJS reference, `IonAssetElementService` (CesiumJS 1.147 source): https://cesium.com/learn/ion-sdk/ref-doc/IonAssetElementService.html. Status: **Experimental**. Verified methods: `fromAssetId`, `getElementId` (static), `getBoundingSphere` (static), `getElement`, `listElements`, `aggregate`, `getElementTreeChildren`, `getElementTreeParents`.
 - Cesium ion REST API, Asset Elements tag (for filter syntax and endpoint details): https://cesium.com/learn/ion/rest-api/#tag/Asset-Elements. Not read in full while writing this skill. Check the exact filter operators there before relying on an operator not shown in the guide.
 

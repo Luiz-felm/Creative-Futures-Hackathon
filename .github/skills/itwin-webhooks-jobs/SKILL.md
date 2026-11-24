@@ -52,7 +52,7 @@ iTwin Platform jobs such as reality conversion, reality modeling, and iModel syn
 - **Browser CORS.** Event requests carry `Origin: https://api.bentley.com`. Only matters if a browser ever receives callbacks; allow that origin if so.
 - **Event payloads are not the whole job.** Some events give only a `jobId`. Do not assume results are in the payload.
 - **Scope mismatch.** An iTwin-scoped webhook gets only events created inside that iTwin. An Account-scoped webhook covers the Service Application's account. Pick the scope that matches your data.
-- **Lifecycle unverified.** The fetched pages did not show the release status (GA, Technology Preview, or Deprecated) for Webhooks V2. Check the status badge on the API page before using it in production.
+- **Lifecycle unverified.** The fetched pages did not show the release status (GA or Deprecated) for Webhooks V2. Check the status badge on the API page before using it in production.
 
 ## Verification
 - After activation, `GET https://api.bentley.com/webhooks/` should show `"active": true` for your webhook id.
@@ -68,5 +68,5 @@ iTwin Platform jobs such as reality conversion, reality modeling, and iModel syn
 - Available Events (developer.bentley.com/apis/webhooks-v2/available-events/): event types and `content` fields.
 - Update webhook operation (developer.bentley.com/apis/webhooks-v2/operations/update-webhook/): PATCH body fields, `webhooks:modify` scope, Accept header, 429 `retry-after`.
 - Get webhooks operation (developer.bentley.com/apis/webhooks-v2/operations/get-webhooks/): listing webhooks, `webhooks:read` scope.
-- API lifecycle (developer.bentley.com/apis/overview/lifecycle/): Technology Preview, GA, Deprecated definitions.
+- API lifecycle (developer.bentley.com/apis/overview/lifecycle/): GA, Deprecated definitions.
 - Sample (github.com/iTwin/webhooks-api-samples, Node.js Express app): reference only; README confirms the activate-then-receive flow.

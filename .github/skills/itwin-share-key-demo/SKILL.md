@@ -18,19 +18,18 @@ A share key is a signed JWT scoped to one iTwin that lets anyone holding it read
 - Sensitive or confidential iModels. Treat a share key like a public URL.
 
 ## Workflow
-1. **Check lifecycle first.** Open the endpoint's metadata (`https://api.bentley.com/api-metadata/v2/apis/{apiId}/tags`) and its developer page. Mesh Export is tagged *Technology Preview*; Scenes shares are documented as *Technical Preview*. Say so in the app and do not ship them as production dependencies without a fallback.
-2. **Create the share with OAuth, not with a share key.** The creator must hold an OAuth token (`itwin-platform` scope) with permission on the iTwin. Creating a share is the authenticated step; consuming it is the anonymous one.
-3. **Set an explicit expiry.** For the Scenes share API, omitting `expiration` defaults to 100 years. Always pass a near-future `expiration` (ISO 8601, UTC, e.g. `<YYYY-MM-DDTHH:mm:ssZ>`). The VisionOS sample comments say ~90 days; that limit is **unverified** for iModel/iTwin shares: check the share-key API page before relying on it.
-4. **Store the key outside source control.** Put it in an env var or untracked config (`<SHARE_KEY>` placeholder). Never hard-code it in committed code, fixtures, or docs. The VisionOS sample hard-codes one in a DEBUG fixture; do not copy that.
-5. **Scope it to one iTwin.** The JWT payload carries the iTwin ID. Pair the key with the same `iTwinId` the request targets, or the call returns 401.
-6. **Send the header on GET requests only**, with the correct `Accept` version header (`application/vnd.bentley.itwin-platform.vN+json`):
+1. **Create the share with OAuth, not with a share key.** The creator must hold an OAuth token (`itwin-platform` scope) with permission on the iTwin. Creating a share is the authenticated step; consuming it is the anonymous one.
+2. **Set an explicit expiry.** For the Scenes share API, omitting `expiration` defaults to 100 years. Always pass a near-future `expiration` (ISO 8601, UTC, e.g. `<YYYY-MM-DDTHH:mm:ssZ>`). The VisionOS sample comments say ~90 days; that limit is **unverified** for iModel/iTwin shares: check the share-key API page before relying on it.
+3. **Store the key outside source control.** Put it in an env var or untracked config (`<SHARE_KEY>` placeholder). Never hard-code it in committed code, fixtures, or docs. The VisionOS sample hard-codes one in a DEBUG fixture; do not copy that.
+4. **Scope it to one iTwin.** The JWT payload carries the iTwin ID. Pair the key with the same `iTwinId` the request targets, or the call returns 401.
+5. **Send the header on GET requests only**, with the correct `Accept` version header (`application/vnd.bentley.itwin-platform.vN+json`):
    ```
    Authorization: Basic <SHARE_KEY>
    ```
-7. **Implement a fallback.** If the share returns 401/403 or the key is expired, show a clear "demo link expired" state, or switch to OAuth when the user is signed in. Do not retry in a loop.
-8. **Handle export status.** For Mesh Export, the list call can return `NotStarted`, `InProgress`, `Complete`, or `Invalid`. Only use `Complete` exports; poll with backoff and handle 429 using `Retry-After`.
-9. **Handle SAS URLs.** Mesh Export tileset links are SAS URLs that the VisionOS sample observed to expire after about 1 hour. Re-fetch the link on 403 rather than caching it long-term.
-10. **Show the exposure warning in the UI or README.** State that anyone with the link can view the model, and name the expiry date.
+6. **Implement a fallback.** If the share returns 401/403 or the key is expired, show a clear "demo link expired" state, or switch to OAuth when the user is signed in. Do not retry in a loop.
+7. **Handle export status.** For Mesh Export, the list call can return `NotStarted`, `InProgress`, `Complete`, or `Invalid`. Only use `Complete` exports; poll with backoff and handle 429 using `Retry-After`.
+8. **Handle SAS URLs.** Mesh Export tileset links are SAS URLs that the VisionOS sample observed to expire after about 1 hour. Re-fetch the link on 403 rather than caching it long-term.
+9. **Show the exposure warning in the UI or README.** State that anyone with the link can view the model, and name the expiry date.
 
 ## Auth mode decision rules
 - Public or guest viewer, read-only, time-boxed: share key (`Basic`).
@@ -42,7 +41,6 @@ A share key is a signed JWT scoped to one iTwin that lets anyone holding it read
 ## Pitfalls
 - **Basic is not base64 here.** The JWT is passed raw after `Basic `. Double-encoding it or adding a `:` makes requests fail with 401.
 - **Key/iTwin mismatch** gives 401 even if the key is valid. Check that `iTwinId` in the request equals the one the key was created for.
-- **Lifecycle drift.** Mesh Export and Scenes shares are preview APIs. Field names and paths can change; re-check the metadata before each release.
 - **Silent non-200s in guest mode.** The VisionOS client logs list failures as "expected in guest mode". Log the HTTP status and error code so a real expiry is not hidden.
 - **Default expiry is very long.** Omitting `expiration` on Scenes shares gives 100 years. Always set one.
 - **Revocation.** Scenes shares have a revoke endpoint; deleting a scene also revokes its shares. Plan revocation before a public event ends.
@@ -55,9 +53,9 @@ A share key is a signed JWT scoped to one iTwin that lets anyone holding it read
 - Confirm the expiry date stored with the share is in the future and within the agreed demo window.
 
 ## Sources
-- Scenes share (Technical Preview; `Basic` prefix; default 100-year expiry; revoke and delete behaviour; `Accept` header): https://developer.bentley.com/apis/scenes/operations/create-scene-share/ (verified)
+- Scenes share (`Basic` prefix; default 100-year expiry; revoke and delete behaviour; `Accept` header): https://developer.bentley.com/apis/scenes/operations/create-scene-share/ (verified)
 - Mesh Export overview (3D Tiles output, Cesium.js use): https://developer.bentley.com/apis/mesh-export/overview/ (verified)
-- Mesh Export metadata (lifecycle tag `technology-preview`, `itwin-platform` scope, Bearer header on operations): https://api.bentley.com/api-metadata/v2/apis/mesh-export/tags and `/operations` (verified)
+- Mesh Export metadata (`itwin-platform` scope, Bearer header on operations): https://api.bentley.com/api-metadata/v2/apis/mesh-export/tags and `/operations` (verified)
 - Share-keys API overview and create-share-key pages exist (https://developer.bentley.com/apis/share-keys/operations/create-share-key/) but their text could not be extracted; **unverified**: iModel/iTwin share creation endpoint, its lifecycle status, and its 90-day / ≤10 limits. Check these pages before relying on them.
 - Local reference (not official): iTwin-Viewer-VisionOS `Cesium/iTwinShareClient.swift` (Basic header, mesh-export list with `exportType=3DTiles`, status values) and `AUTHENTICATION_PLAN.md` (Basic→Bearer plan, 1-hour SAS).
 - Auth background (issuer, `itwin-platform` scope, Bearer use): see the `itwin-platform` authorization page https://developer.bentley.com/apis/overview/authorization/ (linked from Mesh Export metadata; not separately re-read here).

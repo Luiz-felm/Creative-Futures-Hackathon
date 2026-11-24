@@ -1,6 +1,6 @@
 ---
 name: microstation-mcp-safe-operations
-description: Safe-change workflow for an AI agent that modifies MicroStation DGN files through the MicroStation MCP server (Technology Preview, MicroStation 2026.2+, Python API). Covers backing up the DGN before any write, reading before writing, avoiding filesystem-capable key-ins, requiring human review of changes, undo/transaction use, and saving reusable Python scripts. Use when a task is about to create, modify or delete DGN elements, levels, references or views via MicroStation MCP tools or MicroStation Python, or when a Creative Futures app depends on DGN edits. Not for enabling or connecting the MCP server (use the MicroStation MCP setup skill), for DGN-to-iModel publishing, for non-MicroStation CAD, or for read-only iTwin or Cesium work.
+description: Safe-change workflow for an AI agent that modifies MicroStation DGN files through the MicroStation MCP server (MicroStation 2026.2+, Python API). Covers backing up the DGN before any write, reading before writing, avoiding filesystem-capable key-ins, requiring human review of changes, undo/transaction use, and saving reusable Python scripts. Use when a task is about to create, modify or delete DGN elements, levels, references or views via MicroStation MCP tools or MicroStation Python, or when a Creative Futures app depends on DGN edits. Not for enabling or connecting the MCP server (use the MicroStation MCP setup skill), for DGN-to-iModel publishing, for non-MicroStation CAD, or for read-only iTwin or Cesium work.
 ---
 
 # MicroStation MCP Safe Operations
@@ -35,7 +35,7 @@ MicroStation's MCP server lets an AI agent read and write a DGN file through the
 - **High Security Mode.** Bentley states running Python scripts in High Security Mode is not currently available. Expect MCP-driven Python to fail there; check the mode before planning work (unverified: how MCP behaves in that mode).
 - **Python packages.** Extra packages need MicroStation to point at a matching Python via `MS_PYTHON`. A virtual environment does not work with that setting (Bentley developer guide). Scripts that need extra libraries will not run for participants with a default install.
 - **Undo is not a backup.** Do not rely on undo after a save or a crash.
-- **Technology Preview.** The MCP server is Technology Preview and available to MicroStation 2026.2 or later. Behaviour and tool names can change; re-check the tool list each session.
+- **Version and tool discovery.** The MCP server is available to MicroStation 2026.2 or later. Behaviour and tool names can change; re-check the tool list each session.
 - **Generic MCP risk.** Third-party MCP guidance recommends pinning tool definitions and requiring approval for destructive actions. This is general MCP advice, not Bentley-specific; apply it, but Bentley has not confirmed that the MicroStation server enforces approval prompts itself (unverified).
 
 ## Verification
@@ -46,7 +46,7 @@ MicroStation's MCP server lets an AI agent read and write a DGN file through the
 - If a reusable script was produced, it runs from MicroStation's Python manager on a copy of the file and produces the same before/after result.
 
 ## Sources
-- Bentley MCP servers, MicroStation section (Technology Preview, MicroStation 2026.2+, full Python API read/write access, sandbox note on key-ins): https://www.bentley.com/en/infrastructure-ai/mcp-servers/ (verified, status: Technology Preview)
+- Bentley MCP servers, MicroStation section (MicroStation 2026.2+, full Python API read/write access, sandbox note on key-ins): https://www.bentley.com/en/infrastructure-ai/mcp-servers/ (verified)
 - MicroStation Python API, Developing Python Applications (bundled libraries, MS_PYTHON, virtual environments, main-thread rule, High Security Mode, keyin registration): https://developer.bentley.com/documentation/microstation-python-api/guides/developingpythonapps/ (verified)
 - MicroStation Python API, DgnFile reference (DoSaveTo, DoSaveAs): https://developer.bentley.com/documentation/microstation-python-api/apireference/MSPyDgnPlatformModule/DgnFile/ (verified via search excerpt; full page not fully readable)
 - MicroStation Python API, EditElementHandle reference (add, delete, replace via current transaction, always undoable): https://developer.bentley.com/documentation/microstation-python-api/apireference/MSPyDgnPlatformModule/EditElementHandle/ (verified via search excerpt)

@@ -18,23 +18,21 @@ Turns a DGN design file into an iModel by synchronization, then exposes the iMod
 - Editing or saving DGN files through MicroStation MCP: out of scope here.
 
 ## Workflow
-1. **Check lifecycle first.** Mesh Export is **Technical Preview** ("do not use in production"). Confirm the status of the Synchronization pages you use before the demo.
-2. **Get a token.** Use a service application with client credentials against `https://ims.bentley.com/connect/token`, scope `itwin-platform`, `grant_type=client_credentials`. Read `CLIENT_ID` and `CLIENT_SECRET` from environment variables only.
-3. **Make an iModel** in the target iTwin (`POST https://api.bentley.com/imodels` with `iTwinId` and a unique `name`), or reuse one. Optionally set `extent` (southWest/northEast lat-long) so the iModel is placed on the globe; without it the DGN may render far from the expected location.
-4. **Synchronize the DGN.** Choose one route:
+1. **Get a token.** Use a service application with client credentials against `https://ims.bentley.com/connect/token`, scope `itwin-platform`, `grant_type=client_credentials`. Read `CLIENT_ID` and `CLIENT_SECRET` from environment variables only.
+2. **Make an iModel** in the target iTwin (`POST https://api.bentley.com/imodels` with `iTwinId` and a unique `name`), or reuse one. Optionally set `extent` (southWest/northEast lat-long) so the iModel is placed on the globe; without it the DGN may render far from the expected location.
+3. **Synchronize the DGN.** Choose one route:
    - **Storage route (simplest for files you own):** upload the DGN to iTwin Storage, create a storage connection (`POST /synchronization/imodels/storageconnections`, `connectorType` `MSTN` for DGN), then run it (`POST /synchronization/imodels/storageconnections/{connectionId}/run`).
    - **Manifest route (files in your own blob or SharePoint):** create a manifest connection, then run it with pre-authenticated file URLs (`POST /synchronization/imodels/manifestconnections/{connectionId}/runs`).
    - **CLI route:** `itp auth login`, then `itp imodel populate --imodel-id <IMODEL_ID> --file "<file.dgn>" --connector-type "MSTN"`. Flags come from the CLI docs (unverified against the installed version; run `itp imodel populate --help`).
-5. **Poll the run** until it finishes: `GET .../manifestconnections/{connectionId}/runs/{runId}` (manifest) or the storage-connection run GET. Runs are asynchronous: a `202` with a `Location` header means accepted, not done. Treat `state: "Completed"` plus `result` as the outcome, and poll with a delay (for example 10–30 s) rather than in a tight loop. `PartialSuccess` or `Error` means read the run's synchronization report (`synchronization/reports?iModelId=...&runId=...`) before continuing.
-6. **Manifest payload (if used).** Each source file needs an `id`, `name`, `action` (`bridge` for a new or changed file), a pre-authenticated `url`, and `connectorType` (`MSTN` for DGN). Reuse the same `id` on later runs so the file is updated rather than duplicated.
-7. **Wait for auto-generated 3D Tiles.** Mesh Export generates tiles automatically after iModel changes. Call `GET https://api.bentley.com/mesh-export/?iModelId=<IMODEL_ID>&exportType=3DTiles` with header `Prefer: return=representation`. If the list is empty, retry after 10–30 s.
-8. **Read the export.** Pick the entry with `status: "Complete"` and read `_links.mesh.href`. Mark `Invalid` as a failure and show the error to the user.
-9. **Build the tileset URL.** Split `_links.mesh.href` at `?` into base and query. The tileset is `{base}/tileset.json?{query}`. Keep the SAS query intact. The link expires after one hour, so refresh it before long sessions.
-10. **Load in CesiumJS.** Use `await Cesium.Cesium3DTileset.fromUrl(tilesetUrl)` and add the result to `viewer.scene.primitives`. Then `viewer.zoomTo(tileset)` for framing. Follow the 3D Tiles skill for styling and picking.
-11. **Refresh on expiry.** When the SAS link lapses, repeat steps 7–9 rather than caching the URL across sessions.
+4. **Poll the run** until it finishes: `GET .../manifestconnections/{connectionId}/runs/{runId}` (manifest) or the storage-connection run GET. Runs are asynchronous: a `202` with a `Location` header means accepted, not done. Treat `state: "Completed"` plus `result` as the outcome, and poll with a delay (for example 10–30 s) rather than in a tight loop. `PartialSuccess` or `Error` means read the run's synchronization report (`synchronization/reports?iModelId=...&runId=...`) before continuing.
+5. **Manifest payload (if used).** Each source file needs an `id`, `name`, `action` (`bridge` for a new or changed file), a pre-authenticated `url`, and `connectorType` (`MSTN` for DGN). Reuse the same `id` on later runs so the file is updated rather than duplicated.
+6. **Wait for auto-generated 3D Tiles.** Mesh Export generates tiles automatically after iModel changes. Call `GET https://api.bentley.com/mesh-export/?iModelId=<IMODEL_ID>&exportType=3DTiles` with header `Prefer: return=representation`. If the list is empty, retry after 10–30 s.
+7. **Read the export.** Pick the entry with `status: "Complete"` and read `_links.mesh.href`. Mark `Invalid` as a failure and show the error to the user.
+8. **Build the tileset URL.** Split `_links.mesh.href` at `?` into base and query. The tileset is `{base}/tileset.json?{query}`. Keep the SAS query intact. The link expires after one hour, so refresh it before long sessions.
+9. **Load in CesiumJS.** Use `await Cesium.Cesium3DTileset.fromUrl(tilesetUrl)` and add the result to `viewer.scene.primitives`. Then `viewer.zoomTo(tileset)` for framing. Follow the 3D Tiles skill for styling and picking.
+10. **Refresh on expiry.** When the SAS link lapses, repeat steps 6–8 rather than caching the URL across sessions.
 
 ## Pitfalls
-- **Mesh Export is Technical Preview.** Label the demo as such.
 - **Tiles are not always ready.** The first generation after a change can be slow; the list may be empty at first.
 - **Do not drop the SAS query.** Appending `tileset.json` to the base alone returns 403 or 404 for the tiles.
 - **Export type conflict.** The Mesh Export Get Exports docs use `exportType=3DTiles` and describe auto-generation (no create call). A CLI doc mentions a `CESIUM` export type and a "Start Export" call that the Get Exports page does not describe. Use `3DTiles` and treat the Start Export path as unverified.
@@ -55,7 +53,7 @@ Turns a DGN design file into an iModel by synchronization, then exposes the iMod
 - In the app, the geometry should appear at the expected location with the console free of tileset load errors.
 
 ## Sources
-- Mesh Export overview (Technical Preview notice on Get Exports; 3D Tiles and CDN description): https://developer.bentley.com/apis/mesh-export/overview/ and https://developer.bentley.com/apis/mesh-export/operations/get-exports/ — **Technical Preview**
+- Mesh Export overview (3D Tiles and CDN description): https://developer.bentley.com/apis/mesh-export/overview/ and https://developer.bentley.com/apis/mesh-export/operations/get-exports/
 - Synchronization overview (connectors, runs, auth types): https://developer.bentley.com/apis/synchronization/overview/ — lifecycle not shown on the pages read; check before use
 - Create ManifestConnection Run: https://developer.bentley.com/apis/synchronization/operations/create-manifest-connection-run/
 - Get ManifestConnection Run: https://developer.bentley.com/apis/synchronization/operations/get-manifest-connection-run/

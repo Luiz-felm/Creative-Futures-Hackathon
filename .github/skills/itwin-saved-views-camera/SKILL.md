@@ -67,7 +67,7 @@ Accept: application/vnd.bentley.itwin-platform.v1+json
 - CesiumJS Camera reference (position, direction, up): https://cesium.com/learn/cesiumjs/ref-doc/Camera.html
 
 ## Unverified (check before relying on)
-- Lifecycle status of the Saved Views API (GA, Technology Preview, or other).
+- Lifecycle status of the Saved Views API (GA, Deprecated, or other).
 - Group endpoint paths and their request and response shapes.
 - Image endpoint paths for thumbnails.
 - Exact yaw/pitch/roll to view-direction convention, and how `origin`/`extents` relate to the camera.

@@ -25,7 +25,7 @@ Turns a user-supplied file into something an app can display or query. The first
    - *Display-only BIM/CAD geometry on the web or in CesiumJS* → Cesium ion BIM/CAD tiler (Design Tiler for IFC/glTF/RVT with add-in; BIM/CAD Tiler with Database for RVT/IFC/DGN/DWG/DXF).
    - *Point clouds, meshes, orthophotos or reality captures* → Reality Management upload, then a Reality Conversion job.
    - *iModel already exists in Bentley Infrastructure Cloud* → import it into ion from BIC (owner role required).
-3. **Check lifecycle before coding.** See Sources. Synchronization, Reality Management, and Reality Conversion are GA. The Cesium BIM/CAD Tiler with Database is Technology Preview. Re-check the API metadata lifecycle tags before you rely on any endpoint.
+3. **Check lifecycle before coding.** See Sources. Synchronization, Reality Management, and Reality Conversion are GA. Re-check the API metadata lifecycle tags before you rely on any endpoint.
 4. **Prepare the source.** Confirm the file's connector version range is supported. For interchange formats (ACIS, STEP, IGES, Parasolid, etc.), convert to DGN in MicroStation first; the MicroStation connector only accepts DGN. Mark the spatial root for files that carry CRS data.
 5. **Synchronization path.**
    a. Get a pre-authenticated file URL from the storage the user already has (for example Azure Blob or SharePoint, or iTwin Storage). Generate it right before each run.
@@ -54,7 +54,7 @@ Turns a user-supplied file into something an app can display or query. The first
 | Interchange formats (ACIS, STEP, IGES, etc.) | MicroStation (via DGN) | Convert to DGN first |
 
 ### Tiler routing (Cesium ion)
-| Source | Design Tiler | BIM/CAD Tiler with Database (Tech Preview) |
+| Source | Design Tiler | BIM/CAD Tiler with Database |
 |---|---|---|
 | IFC | yes | yes |
 | RVT | yes, needs Cesium for ion Revit add-in | yes, no local Revit needed |
@@ -62,7 +62,6 @@ Turns a user-supplied file into something an app can display or query. The first
 | glTF/GLB | yes (element metadata via EXT_structural_metadata) | no |
 
 ## Pitfalls
-- **Lifecycle:** The BIM/CAD Tiler with Database is Technology Preview; its APIs may change. Say so in the app and avoid building the only demo path on it without a fallback.
 - **Run status is asynchronous.** A run can return before processing finishes. Poll and check the diagnostic report; an empty result is not a success.
 - **One run per connection.** Do not start a second run while one is active.
 - **Expired URLs.** Pre-authenticated file URLs expire. Generate them just before each run, not once at setup.
@@ -92,6 +91,6 @@ Turns a user-supplied file into something an app can display or query. The first
 - [iTwin/reality-capture](https://github.com/iTwin/reality-capture). Read: package status table (`@itwin/reality-capture` Active; `@itwin/reality-data-client` Deprecated).
 - [iTwin CLI (itp)](https://github.com/iTwin/itwin-cli). Read: install via releases, `itp auth login`, `itp user me`. Lifecycle not stated.
 - [Cesium: Tiler data formats](https://cesium.com/learn/3d-tiling/tiler-data-formats/). Read: BIM/CAD format list.
-- [Cesium: BIM/CAD Tiler Selection Guide](https://cesium.com/learn/bim-cad/tiling-bim-cad-models/bim-cad-tiler-selection-guide/). Status: Database tiler is Technology Preview. Read: tiler choice and format tables.
+- [Cesium: BIM/CAD Tiler Selection Guide](https://cesium.com/learn/bim-cad/tiling-bim-cad-models/bim-cad-tiler-selection-guide/). Read: tiler choice and format tables.
 - [Cesium: Design Tiler](https://cesium.com/learn/bim-cad/tiling-bim-cad-models/using-design-tiler/). Read: Design Tiler formats, geolocation options. Note: this page lists Revit as add-in only, and the selection guide is newer.
 - [Cesium: Importing iModels from Bentley Infrastructure Cloud](https://cesium.com/learn/bim-cad/importing-from-bentley-infrastructure-cloud/). Read: owner requirement, Database tiler path.

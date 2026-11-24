@@ -50,7 +50,7 @@ Labels are `list_labels` (read-only). `search_elements` takes Lucene syntax; `li
 - **Destructive tools.** `delete_asset`, `delete_label`, `remove_asset_labels` and `delete_compare_assets_job` prompt for confirmation. Deleting an asset breaks every app that streams it, so require explicit user intent.
 - **Scopes differ by surface.** The OAuth docs list `assets:list`, `assets:read` and `assets:write`. The MCP Tool Reference also requests `labels:read` and `labels:write`. Do not copy MCP scopes into an app that does not need labels.
 - **MCP is account-wide.** The server acts on any asset the signed-in account can reach, including team assets. Use a non-production account for testing.
-- **Lifecycle:** the MCP server was announced on 2026-10-12 as a "first release". The pages read show no Beta or Preview label, but check current status with Cesium before relying on it. The BIM/CAD element and change-detection tools are newer; confirm availability. The Bentley mesh-export path may be a Technical Preview: check Bentley's status first.
+- **Lifecycle:** the MCP server was announced on 2026-10-12 as a "first release". Check current status with Cesium before relying on it. The BIM/CAD element and change-detection tools are newer; confirm availability.
 - **Unverified:** the `uploadLocation.endpoint` field used in the REST tutorial code is absent from its sample response. Check the POST `/v1/assets` reference before relying on it. Idempotency of `POST /v1/assets` is not documented, so treat it as non-idempotent. The REST API reference did not render during verification.
 
 ## Verification
