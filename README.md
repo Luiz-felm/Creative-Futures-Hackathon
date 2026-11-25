@@ -1,8 +1,17 @@
 # Creative Futures Hackathon
 
-This repo gives GitHub Copilot project skills for building with Bentley iTwin and Cesium, plus [Spec Kit](https://github.com/github/spec-kit) for larger features. Use the same skills whether you're building an MVP or fixing one screen.
+Open the **Hackathon Welcome Hub** for an interactive overview of workflows, runnable starter templates (**Launch** & **Fork to `app/`**), custom Copilot agents, and all project skills—no terminal commands required:
 
-## Choose your workflow
+- **In VS Code (recommended):** Trust the workspace and allow automatic tasks when opening the folder (or run task **Hackathon: Open Welcome Hub**)—this starts the local launcher and opens **`http://localhost:4173`** automatically inside VS Code's **Simple Browser** for 1-click **Launch** and **Fork**.
+- **Standalone HTML (offline):** Open [`welcome.html`](welcome.html) directly in any browser (copies ready-to-paste Copilot Chat prompts when the local launcher isn't running).
+
+### Adding real starter templates
+
+Drop any project folder into `templates/<id>/` with a `template.json` manifest (`id`, `name`, `bestFor`, `stack`, `description`, `installCmd`, `launchCmd`, `port`, `readyUrl`). The Welcome Hub discovers templates, `.github/agents/*.agent.md`, and `.github/skills/*/SKILL.md` automatically.
+
+---
+
+## Quick reference: Choose your workflow
 
 Open the repo in VS Code and use **GitHub Copilot Chat**, not the terminal. Pick the lightest workflow that fits your task:
 

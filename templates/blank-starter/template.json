@@ -1,0 +1,13 @@
+{
+  "id": "blank-starter",
+  "name": "Blank Starter",
+  "order": 1,
+  "bestFor": "A clean canvas with no opinion on architecture yet",
+  "stack": ["HTML", "CSS", "Node"],
+  "description": "Minimal zero-dependency starter shell for testing Launch and Fork end-to-end. Replace this folder with your real starter project whenever ready.",
+  "status": "test-stub",
+  "installCmd": null,
+  "launchCmd": "node server.mjs",
+  "port": 5181,
+  "readyUrl": "http://localhost:5181"
+}

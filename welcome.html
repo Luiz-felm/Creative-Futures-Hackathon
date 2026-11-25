@@ -1,0 +1,1554 @@
+<!doctype html>
+<html lang="en" data-color-scheme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Creative Futures Hackathon</title>
+  <meta name="description" content="Build Bentley product prototypes faster, grounded in real templates, custom Copilot agents, and skills." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  <style>
+    /* ── Exact StrataKit foundations tokens (light + dark, dense, aurora) ── */
+    :root,
+    [data-color-scheme="light"] {
+      --stratakit-color-bg-page-base: oklch(99.06% 0.002 247.84);
+      --stratakit-color-bg-page-depth: oklch(97.87% 0.002 247.84);
+      --stratakit-color-bg-elevation-base: oklch(99.65% 0.002 247.84);
+      --stratakit-color-text-neutral-primary: oklch(29.76% 0.011 268.32);
+      --stratakit-color-text-neutral-secondary: oklch(41.45% 0.013 256.75);
+      --stratakit-color-text-neutral-tertiary: oklch(55.22% 0.018 253.99);
+      --stratakit-color-icon-neutral-primary: oklch(26.92% 0.008 268.32);
+      --stratakit-color-border-neutral-muted: oklch(75.82% 0.01 252.83);
+      --stratakit-color-border-neutral-base: oklch(62.09% 0.017 257.22);
+      --stratakit-color-border-elevation-base: oklch(75.82% 0.01 252.83);
+      --stratakit-color-text-brand-base: oklch(47.28% 0.087 169.96);
+
+      --sk-btn-solid-bg: oklch(1 0 0);
+      --sk-btn-solid-bg-hover: oklch(97.5% 0.003 247.84);
+      --sk-btn-solid-shadow: oklch(0 0 0 / 0.04) 0px 1px 0px 0px,
+        oklch(0 0 0 / 0.08) 0px 1px 1px -0.5px,
+        oklch(0 0 0 / 0.04) 0px 3px 3px -0.5px;
+      --sk-btn-outline-hover: oklch(0 0 0 / 0.04);
+      --sk-btn-ghost-hover: oklch(0 0 0 / 0.05);
+      --sk-focus-ring: oklch(47.28% 0.087 169.96);
+      --sk-status-err: oklch(48% 0.16 25);
+
+      --stratakit-font-size-display-md: 3rem;
+      --stratakit-font-size-display-sm: 2rem;
+      --stratakit-font-size-headline-lg: 1.5rem;
+      --stratakit-font-size-headline-sm: 1.125rem;
+      --stratakit-font-size-body-lg: 1rem;
+      --stratakit-font-size-body-md: 0.875rem;
+      --stratakit-font-size-body-sm: 0.75rem;
+
+      --stratakit-radius-sm: 4px;
+      --stratakit-radius-md: 8px;
+      --stratakit-radius-lg: 12px;
+
+      --stratakit-space-100: 4px;
+      --stratakit-space-200: 8px;
+      --stratakit-space-300: 12px;
+      --stratakit-space-400: 16px;
+      --stratakit-space-600: 24px;
+      --stratakit-space-800: 32px;
+      --stratakit-space-1000: 40px;
+      --space-64: calc(var(--stratakit-space-800) * 2);
+      --space-96: calc(var(--stratakit-space-800) * 3);
+      --hairline: 1px solid var(--stratakit-color-border-neutral-muted);
+    }
+
+    [data-color-scheme="dark"] {
+      --stratakit-color-bg-page-base: oklch(24.37% 0.006 268.32);
+      --stratakit-color-bg-page-depth: oklch(22.52% 0.005 268.32);
+      --stratakit-color-bg-elevation-base: oklch(26.92% 0.008 268.32);
+      --stratakit-color-text-neutral-primary: oklch(99.06% 0.002 247.84);
+      --stratakit-color-text-neutral-secondary: oklch(79.56% 0.008 241.69);
+      --stratakit-color-text-neutral-tertiary: oklch(69.04% 0.014 255.53);
+      --stratakit-color-icon-neutral-primary: oklch(99.06% 0.002 247.84);
+      --stratakit-color-border-neutral-muted: oklch(41.45% 0.013 256.75);
+      --stratakit-color-border-neutral-base: oklch(55.22% 0.018 253.99);
+      --stratakit-color-border-elevation-base: oklch(41.45% 0.013 256.75);
+      --stratakit-color-text-brand-base: oklch(67.95% 0.077 175.72);
+
+      --sk-btn-solid-bg: oklab(0.527217 -0.000770855 -0.0078902);
+      --sk-btn-solid-bg-hover: oklab(0.57 -0.0008 -0.008);
+      --sk-btn-solid-shadow: oklch(0 0 0 / 0.48) 0px 0px 0px 1px,
+        oklch(0 0 0 / 0.08) 0px 1px 0px 0px,
+        oklch(0 0 0 / 0.16) 0px 1px 1px -0.5px,
+        oklch(0 0 0 / 0.16) 0px 3px 3px -0.5px;
+      --sk-btn-outline-hover: oklch(1 0 0 / 0.07);
+      --sk-btn-ghost-hover: oklch(1 0 0 / 0.08);
+      --sk-focus-ring: oklch(67.95% 0.077 175.72);
+      --sk-status-err: oklch(74% 0.14 25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--stratakit-color-bg-page-base);
+      color: var(--stratakit-color-text-neutral-primary);
+      font-family: "InterVariable", "Inter", "Noto Sans", "Open Sans", sans-serif;
+      font-size: var(--stratakit-font-size-body-sm);
+      font-weight: 400;
+      line-height: 1.3333;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--sk-focus-ring); outline-offset: 2px; }
+
+    /* ── Skip link ─────────────────────────────────────────────────────── */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--stratakit-space-200);
+      z-index: 100;
+      padding: var(--stratakit-space-200) var(--stratakit-space-300);
+      border-radius: var(--stratakit-radius-sm);
+      background: var(--stratakit-color-bg-page-base);
+      color: var(--stratakit-color-text-neutral-primary);
+      font-size: var(--stratakit-font-size-body-md);
+      text-decoration: underline;
+    }
+    .skip-link:focus { left: var(--stratakit-space-200); }
+
+    /* ── Icons ─────────────────────────────────────────────────────────── */
+    .sk-icon {
+      display: inline-block;
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      color: currentColor;
+    }
+    .sk-icon-lg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* ── StrataKit Typography (exact match to welcome-screen.tsx) ──────── */
+    .sk-title-base {
+      margin: 0;
+      color: var(--stratakit-color-text-neutral-primary);
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+    .sk-body-base {
+      margin: 0;
+      color: var(--stratakit-color-text-neutral-primary);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.3;
+      text-wrap: pretty;
+    }
+    .t-display {
+      font-size: clamp(var(--stratakit-font-size-display-sm), 5vw, var(--stratakit-font-size-display-md));
+      line-height: 1;
+    }
+    .t-title { font-size: var(--stratakit-font-size-headline-lg); line-height: 1.1; }
+    .t-subtitle { font-size: var(--stratakit-font-size-headline-sm); line-height: 1.1; }
+    .t-card-title { font-size: var(--stratakit-font-size-body-lg); line-height: 1.1; }
+    .t-lead { font-size: var(--stratakit-font-size-headline-sm); }
+    .t-body-lg { font-size: var(--stratakit-font-size-body-lg); }
+    .t-body { font-size: var(--stratakit-font-size-body-md); }
+    .t-meta { font-size: var(--stratakit-font-size-body-sm); }
+
+    .c-primary { color: var(--stratakit-color-text-neutral-primary); }
+    .c-secondary { color: var(--stratakit-color-text-neutral-secondary); }
+    .c-tertiary { color: var(--stratakit-color-text-neutral-tertiary); }
+
+    /* ── Anchors (StrataKit neutral vs footer accent) ──────────────────── */
+    .sk-anchor {
+      color: var(--stratakit-color-text-neutral-primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font: inherit;
+      font-size: var(--stratakit-font-size-body-md);
+      line-height: 1.3;
+    }
+    .sk-anchor:hover { opacity: 0.78; }
+
+    .sk-footer-link {
+      color: var(--stratakit-color-text-brand-base);
+      text-decoration: none;
+      font-size: var(--stratakit-font-size-body-sm);
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+    }
+    .sk-footer-link:hover { text-decoration: underline; }
+
+    /* ── StrataKit Buttons (density="dense": 24px high, 4px radius) ────── */
+    .sk-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 24px;
+      padding: 3px 11px;
+      border-radius: var(--stratakit-radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      color: var(--stratakit-color-text-neutral-primary);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 100ms ease, border-color 100ms ease;
+    }
+    .sk-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .sk-btn-solid {
+      background: var(--sk-btn-solid-bg);
+      border: 1px solid var(--stratakit-color-border-neutral-base);
+      box-shadow: var(--sk-btn-solid-shadow);
+    }
+    .sk-btn-solid:hover:not(:disabled) { background: var(--sk-btn-solid-bg-hover); }
+    .sk-btn-outline {
+      background: transparent;
+      border: 1px solid var(--stratakit-color-border-neutral-base);
+      box-shadow: none;
+    }
+    .sk-btn-outline:hover:not(:disabled) { background: var(--sk-btn-outline-hover); }
+    .sk-btn-ghost {
+      background: transparent;
+      border: 1px solid transparent;
+      box-shadow: none;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+    }
+    .sk-btn-ghost:hover:not(:disabled) { background: var(--sk-btn-ghost-hover); }
+
+    /* ── Grid & Container (exact match to welcome-screen.tsx) ──────────── */
+    .sk-container {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: var(--stratakit-space-600);
+    }
+    .sk-page-grid {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: var(--stratakit-space-600);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: var(--stratakit-space-400);
+      row-gap: var(--stratakit-space-600);
+    }
+    .sk-rail { grid-column: 1 / -1; }
+    .sk-content {
+      grid-column: 1 / -1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-800);
+    }
+    .sk-card-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      column-gap: var(--stratakit-space-400);
+      row-gap: var(--stratakit-space-600);
+    }
+    .sk-card-grid.tpl-grid { row-gap: var(--stratakit-space-1000); }
+    .sk-ruled-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      column-gap: var(--stratakit-space-400);
+      row-gap: var(--stratakit-space-300);
+      align-items: start;
+    }
+    .sk-ruled-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--stratakit-space-300);
+    }
+    .hero-copy {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--stratakit-space-600);
+    }
+    .hero-frame {
+      grid-column: 1 / -1;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-lg);
+      background: var(--stratakit-color-bg-page-depth);
+    }
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-64);
+      padding-block: var(--stratakit-space-1000);
+    }
+
+    @media (min-width: 900px) {
+      .sk-container, .sk-page-grid { padding-inline: var(--stratakit-space-1000); }
+      .sk-page-grid, .sk-card-grid, .sk-ruled-row { column-gap: var(--stratakit-space-600); }
+      .sk-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sk-ruled-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sk-ruled-copy { grid-column: span 2; }
+    }
+
+    @media (min-width: 1200px) {
+      .sk-container, .sk-page-grid { padding-inline: var(--space-64); }
+      .sk-page-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      .sk-rail { grid-column: span 2; }
+      .sk-content { grid-column: span 6; }
+      .hero-copy { grid-column: span 5; }
+      .hero-frame { grid-column: span 3; aspect-ratio: 4 / 3; }
+      .main-stack { gap: var(--space-96); padding-block: var(--space-96); }
+    }
+
+    /* ── Header (exact 49px Strata Welcome topbar) ─────────────────────── */
+    header.sk-header {
+      flex-shrink: 0;
+      border-bottom: var(--hairline);
+    }
+    .sk-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--stratakit-space-400);
+      padding-block: var(--stratakit-space-300);
+    }
+    .sk-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--stratakit-space-400);
+      min-width: 0;
+    }
+    .sk-header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--stratakit-space-300);
+      flex-shrink: 0;
+    }
+
+    /* ── Main scrollable region ────────────────────────────────────────── */
+    main#welcome-main {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      outline: none;
+    }
+    section { scroll-margin-top: var(--stratakit-space-600); }
+    .sk-section-rule {
+      grid-column: 1 / -1;
+      border-top: var(--hairline);
+    }
+
+    /* ── Lists, Ruled rows, Prompt insets, Cards ───────────────────────── */
+    .sk-list-reset { list-style: none; margin: 0; padding: 0; }
+
+    .sk-journey {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--stratakit-space-200);
+      row-gap: var(--stratakit-space-100);
+      color: var(--stratakit-color-text-neutral-secondary);
+    }
+    .sk-journey li {
+      display: flex;
+      align-items: center;
+      gap: var(--stratakit-space-200);
+    }
+
+    .sk-ruled-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-bottom: var(--hairline);
+    }
+    .sk-ruled-item {
+      border-top: var(--hairline);
+      padding-block: var(--stratakit-space-600);
+    }
+    .sk-ruled-item:first-child {
+      border-top: none;
+      padding-block-start: 0;
+    }
+
+    .sk-prompt {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: var(--stratakit-space-300);
+      max-width: 100%;
+      padding: var(--stratakit-space-200) var(--stratakit-space-300);
+      border-radius: var(--stratakit-radius-sm);
+      background: var(--stratakit-color-bg-page-depth);
+      color: var(--stratakit-color-text-neutral-primary);
+      font-size: var(--stratakit-font-size-body-md);
+      line-height: 1.3;
+    }
+    .sk-prompt-full {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .sk-agent-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-300);
+      padding: var(--stratakit-space-600);
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-md);
+      color: var(--stratakit-color-text-neutral-primary);
+    }
+
+    .sk-tpl-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-300);
+    }
+    .sk-tpl-shot {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-md);
+      background: var(--stratakit-color-bg-page-depth);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sk-tpl-shot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .sk-tpl-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--stratakit-color-text-neutral-tertiary);
+    }
+    .sk-sdd-diagram {
+      width: 100%;
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-md);
+      background: var(--stratakit-color-bg-page-depth);
+      padding: var(--stratakit-space-400);
+    }
+    .sk-concierge-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      column-gap: var(--stratakit-space-600);
+      row-gap: var(--stratakit-space-600);
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .sk-concierge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .sk-concierge-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-lg);
+      background: var(--stratakit-color-bg-page-depth);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--stratakit-color-text-neutral-tertiary);
+    }
+    .sk-idea-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-300);
+      padding: var(--stratakit-space-400);
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-md);
+      background: var(--stratakit-color-bg-page-depth);
+    }
+    .sk-textarea {
+      width: 100%;
+      min-height: 84px;
+      padding: var(--stratakit-space-300);
+      border-radius: var(--stratakit-radius-sm);
+      border: 1px solid var(--stratakit-color-border-neutral-base);
+      background: var(--stratakit-color-bg-elevation-base);
+      color: var(--stratakit-color-text-neutral-primary);
+      font-family: inherit;
+      font-size: var(--stratakit-font-size-body-md);
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .sk-textarea::placeholder {
+      color: var(--stratakit-color-text-neutral-tertiary);
+    }
+    .sk-idea-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--stratakit-space-300);
+    }
+    .sk-idea-or {
+      font-size: var(--stratakit-font-size-body-md);
+      color: var(--stratakit-color-text-neutral-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sk-sdd-diagram svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .sk-tpl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--stratakit-space-200);
+    }
+    .sk-tpl-feedback {
+      font-size: var(--stratakit-font-size-body-sm);
+      color: var(--stratakit-color-text-neutral-secondary);
+      min-height: 16px;
+    }
+    .sk-tpl-feedback.err { color: var(--sk-status-err); }
+    .sk-tpl-feedback.ok { color: var(--stratakit-color-text-brand-base); }
+
+    /* ── Forked app callout (dashed Strata inset matching Strata's request box) ── */
+    .sk-dashed-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--stratakit-space-300);
+      padding: var(--stratakit-space-600);
+      border: 1px dashed var(--stratakit-color-border-neutral-muted);
+      border-radius: var(--stratakit-radius-md);
+    }
+
+    /* ── Skills search & filter controls (Strata dense neutral styling) ── */
+    .sk-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--stratakit-space-300);
+    }
+    .sk-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+    }
+    .sk-input-wrap .sk-icon {
+      position: absolute;
+      left: 8px;
+      color: var(--stratakit-color-text-neutral-tertiary);
+      pointer-events: none;
+    }
+    .sk-input {
+      width: 100%;
+      height: 24px;
+      padding: 0 8px 0 28px;
+      border-radius: var(--stratakit-radius-sm);
+      border: 1px solid var(--stratakit-color-border-neutral-base);
+      background: var(--stratakit-color-bg-elevation-base);
+      color: var(--stratakit-color-text-neutral-primary);
+      font-size: var(--stratakit-font-size-body-sm);
+    }
+    .sk-input::placeholder { color: var(--stratakit-color-text-neutral-tertiary); }
+    .sk-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--stratakit-space-100);
+    }
+    .sk-skills-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      border-top: var(--hairline);
+    }
+    .sk-skill-item {
+      border-bottom: var(--hairline);
+    }
+    .sk-skill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--stratakit-space-300);
+      padding-block: var(--stratakit-space-200);
+    }
+    .sk-skill-toggle {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--stratakit-space-200);
+      background: transparent;
+      border: 0;
+      padding: 2px 0;
+      text-align: left;
+      color: var(--stratakit-color-text-neutral-primary);
+      cursor: pointer;
+    }
+    .sk-skill-toggle:hover .sk-skill-name {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .sk-skill-chevron {
+      color: var(--stratakit-color-text-neutral-tertiary);
+      transition: transform 120ms ease;
+    }
+    .sk-skill-item[data-open="true"] .sk-skill-chevron {
+      transform: rotate(180deg);
+    }
+    .sk-skill-name {
+      font-size: var(--stratakit-font-size-body-md);
+      font-weight: 500;
+      color: var(--stratakit-color-text-neutral-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sk-skill-body {
+      padding: 0 0 var(--stratakit-space-300) 44px;
+    }
+    .sk-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    /* ── Dialog & Toast ────────────────────────────────────────────────── */
+    dialog {
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-md);
+      background: var(--stratakit-color-bg-page-base);
+      color: var(--stratakit-color-text-neutral-primary);
+      padding: var(--stratakit-space-600);
+      max-width: 440px;
+      width: calc(100% - 32px);
+    }
+    dialog::backdrop { background: oklch(0 0 0 / 0.45); }
+    .sk-dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--stratakit-space-200);
+      margin-top: var(--stratakit-space-600);
+    }
+    .sk-toast {
+      position: fixed;
+      right: 16px;
+      bottom: 40px;
+      z-index: 60;
+      max-width: 420px;
+      padding: var(--stratakit-space-200) var(--stratakit-space-300);
+      border-radius: var(--stratakit-radius-sm);
+      border: 1px solid var(--stratakit-color-border-neutral-base);
+      background: var(--stratakit-color-bg-elevation-base);
+      color: var(--stratakit-color-text-neutral-primary);
+      font-size: var(--stratakit-font-size-body-sm);
+      box-shadow: var(--sk-btn-solid-shadow);
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 140ms ease, transform 140ms ease;
+    }
+    .sk-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ── Footer (exact 28px pinned Strata Footer) ──────────────────────── */
+    footer.sk-footer {
+      flex-shrink: 0;
+      width: 100%;
+      height: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: var(--stratakit-space-400);
+      padding: 0 var(--stratakit-space-400);
+      background: var(--stratakit-color-bg-elevation-base);
+      border-top: var(--hairline);
+      color: var(--stratakit-color-text-neutral-primary);
+      font-size: var(--stratakit-font-size-body-sm);
+    }
+    .sk-footer-start { justify-self: start; }
+    .sk-footer-center { justify-self: center; color: var(--stratakit-color-text-neutral-tertiary); }
+    .sk-footer-end { justify-self: end; }
+  </style>
+</head>
+<body>
+  <!-- Inline official @stratakit/icons SVG symbols -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="sk-brand-bentley-systems" fill="none" viewBox="0 0 24 24"><path fill="currentColor" d="M15.15 3a4.95 4.95 0 0 1 3.68 8.27A5.4 5.4 0 0 1 15.6 21H4.8v-7.2H3v-3.6h1.8V3h10.35ZM8.4 17.4h7.2a1.8 1.8 0 1 0 0-3.6H8.4v3.6Zm0-7.2h6.3a1.8 1.8 0 0 0 0-3.6H8.4v3.6Z"/></symbol>
+    <symbol id="sk-moon" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M6.107 1.798a.5.5 0 0 1 .624.622 5.5 5.5 0 0 0 6.865 6.849.5.5 0 0 1 .624.624A6.502 6.502 0 0 1 1.5 8a6.472 6.472 0 0 1 4.607-6.202Zm-.542 1.285A5.464 5.464 0 0 0 2.5 8a5.5 5.5 0 0 0 10.43 2.437 6.5 6.5 0 0 1-7.365-7.354Z"/></symbol>
+    <symbol id="sk-sun" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M8 12a.5.5 0 0 1 .5.5V14a.5.5 0 0 1-1 0v-1.5A.5.5 0 0 1 8 12Zm-3.889.596a.501.501 0 0 1-.708-.707l.708.707Zm6.717-1.768a.5.5 0 0 1 .629-.063l.078.063 1.062 1.06a.5.5 0 0 1-.708.708l-1.06-1.06-.064-.079a.5.5 0 0 1 .063-.629Zm-6.363 0a.5.5 0 0 1 .707.707l-1.06 1.06-.354-.353-.355-.353 1.062-1.06ZM8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 1a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 7.5a.5.5 0 0 1 0 1H2a.5.5 0 0 1 0-1h1.5Zm10.5 0a.5.5 0 0 1 0 1h-1.5a.5.5 0 0 1 0-1H14Zm-2.111-4.097a.501.501 0 0 1 .708.708l-1.062 1.06a.5.5 0 0 1-.707-.706l1.06-1.062Zm-8.486 0a.5.5 0 0 1 .63-.063l.078.063 1.06 1.062.064.078a.5.5 0 0 1-.692.692l-.078-.063-1.062-1.06-.063-.08a.5.5 0 0 1 .063-.629ZM8 1.5a.5.5 0 0 1 .5.5v1.5a.5.5 0 0 1-1 0V2a.5.5 0 0 1 .5-.5Z"/></symbol>
+    <symbol id="sk-chevron-right" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M6.146 4.146a.5.5 0 0 1 .708 0l3.5 3.5a.5.5 0 0 1 0 .708l-3.5 3.5a.5.5 0 1 1-.708-.707L9.293 8 6.146 4.854a.5.5 0 0 1 0-.708Z"/></symbol>
+    <symbol id="sk-play-circle" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M8 1.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm0 1a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM5.5 5.37a1 1 0 0 1 1.504-.863l4.508 2.629a1 1 0 0 1 0 1.728l-4.508 2.63A1 1 0 0 1 5.5 10.63V5.37Zm1 5.26L11.008 8 6.5 5.37v5.26Z"/></symbol>
+    <symbol id="sk-category" fill="none" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12.354 1.146a.5.5 0 0 0-.63-.064l-.078.064-5 5a.5.5 0 0 0 0 .708l5 5a.5.5 0 0 0 .707 0l5-5a.5.5 0 0 0 0-.708l-5-5ZM12 10.793 7.707 6.5 12 2.207 16.293 6.5 12 10.793Zm9.5 6.457a3.75 3.75 0 1 0-7.5 0 3.75 3.75 0 0 0 7.5 0Zm1 0a4.75 4.75 0 1 1-9.5 0 4.75 4.75 0 0 1 9.5 0ZM10.5 13a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-8l.01-.1a.5.5 0 0 1 .49-.4h8ZM3 21h7v-7H3v7Z" clip-rule="evenodd"/></symbol>
+    <symbol id="sk-database" fill="none" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M19.547 5.438c.383.266.453.464.453.562 0 .098-.07.296-.453.563-.368.256-.934.506-1.678.725C16.39 7.724 14.313 8 12 8c-2.313 0-4.388-.276-5.87-.712-.743-.219-1.309-.47-1.677-.726C4.07 6.296 4 6.098 4 6c0-.098.07-.296.453-.563.368-.256.934-.506 1.678-.725C7.61 4.276 9.687 4 12 4c2.313 0 4.388.276 5.87.712.743.219 1.309.47 1.677.726ZM3 6c0-.592.405-1.052.883-1.384.492-.342 1.171-.63 1.966-.863C7.444 3.283 9.619 3 12 3s4.556.284 6.151.753c.795.234 1.474.521 1.966.863.477.332.883.792.883 1.384v12c0 .592-.405 1.052-.883 1.384-.492.342-1.171.63-1.966.863-1.595.47-3.77.753-6.151.753s-4.556-.284-6.151-.753c-.795-.234-1.474-.521-1.966-.863C3.405 19.052 3 18.592 3 18V6Zm17 1.462V12c0 .098-.07.296-.453.563-.368.255-.934.506-1.678.725-1.48.436-3.556.712-5.869.712-2.313 0-4.388-.276-5.87-.712-.743-.219-1.309-.47-1.677-.726C4.07 12.296 4 12.098 4 12V7.462c.48.308 1.116.57 1.849.785C7.444 8.717 9.619 9 12 9s4.556-.284 6.151-.753c.733-.216 1.369-.477 1.849-.785ZM4 18v-4.538c.48.308 1.116.57 1.849.785 1.595.47 3.77.753 6.151.753s4.556-.284 6.151-.753c.733-.216 1.369-.477 1.849-.785V18c0 .098-.07.296-.453.563-.368.256-.934.506-1.678.725-1.48.436-3.556.712-5.869.712-2.313 0-4.388-.276-5.87-.712-.743-.219-1.309-.47-1.677-.726C4.07 18.297 4 18.099 4 18Zm4.077-1.288a15.53 15.53 0 0 1-1.936-.42.5.5 0 1 0-.282.958c.613.18 1.308.332 2.064.45a.5.5 0 1 0 .154-.988Zm0-6a15.53 15.53 0 0 1-1.936-.42.5.5 0 1 0-.282.958c.613.18 1.308.332 2.064.45a.5.5 0 1 0 .154-.988Z" clip-rule="evenodd"/></symbol>
+    <symbol id="sk-users" fill="none" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM4 7a4 4 0 1 0 8 0 4 4 0 0 0-8 0Zm12.5-2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM13 7.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0Zm9.943 10.947C22.543 14.764 20.014 12 16.5 12c-.771 0-1.502.134-2.176.388l.352.936c.56-.21 1.17-.324 1.824-.324 2.89 0 5.09 2.258 5.45 5.556.023.216-.157.444-.45.444H17v1h4.5c.812 0 1.54-.671 1.443-1.553ZM8 12c4.045 0 6.599 3.288 6.956 7.458.075.87-.64 1.542-1.456 1.542h-11c-.816 0-1.53-.672-1.456-1.542C1.4 15.288 3.954 12 8 12Zm0 1c-3.352 0-5.63 2.697-5.96 6.543-.02.23.171.457.46.457h11c.289 0 .48-.227.46-.457C13.63 15.697 11.352 13 8 13Z" clip-rule="evenodd"/></symbol>
+    <symbol id="sk-compass" fill="none" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a.5.5 0 0 1 .5.5v2.041A3.002 3.002 0 0 1 15 7.5c0 1.057-.55 1.984-1.376 2.519L16 15.562a9.038 9.038 0 0 0 3.928-3.8.5.5 0 0 1 .88.475 10.041 10.041 0 0 1-4.413 4.246l2.065 4.82.03.096a.5.5 0 0 1-.9.386l-.05-.089-2.065-4.818a9.953 9.953 0 0 1-2.975.608V18.5a.5.5 0 0 1-1 0v-1.015a9.958 9.958 0 0 1-2.975-.607L6.46 21.696l-.05.09a.5.5 0 0 1-.87-.483l2.065-4.82a10.043 10.043 0 0 1-4.251-3.955l-.163-.29-.04-.094a.501.501 0 0 1 .864-.465l.057.084.146.261a9.04 9.04 0 0 0 3.781 3.54l2.376-5.544A3 3 0 0 1 11.5 4.542V2.499A.5.5 0 0 1 12 2Zm.704 8.413A2.999 2.999 0 0 1 12 10.5c-.243 0-.479-.032-.705-.087L8.92 15.957a8.962 8.962 0 0 0 2.581.528V15.5a.5.5 0 0 1 1 0v.984a8.962 8.962 0 0 0 2.58-.526l-2.376-5.545ZM12 5.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></symbol>
+    <symbol id="sk-clipboard" fill="none" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 3a3 3 0 0 1 3 3H9a3 3 0 0 1 3-3Zm3.056 4A.944.944 0 0 0 16 6.056V6c0-.345-.044-.68-.126-1H18.5a.5.5 0 0 1 .5.5v15a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-15a.5.5 0 0 1 .5-.5h2.626C8.044 5.32 8 5.655 8 6v.056c0 .521.423.944.944.944h6.112ZM8.5 4.062V4h-3A1.5 1.5 0 0 0 4 5.5v15A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 18.5 4h-3v.062a3.999 3.999 0 0 0-7 0ZM11.5 15a.5.5 0 0 1 0 1h-3a.5.5 0 0 1 0-1h3Zm4.5-3.5a.5.5 0 0 0-.5-.5h-7a.5.5 0 0 0 0 1h7a.5.5 0 0 0 .5-.5Z" clip-rule="evenodd"/></symbol>
+    <symbol id="sk-hierarchy-tree" fill="none" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2 9V4.5a.5.5 0 0 1 1 0V9a2.5 2.5 0 0 0 2.5 2.5h4a.5.5 0 0 1 0 1h-4A3.49 3.49 0 0 1 3 11.45v5.05A2.5 2.5 0 0 0 5.5 19h4a.5.5 0 0 1 0 1h-4A3.5 3.5 0 0 1 2 16.5V9Zm19.5 10a.5.5 0 0 1 0 1h-9a.5.5 0 0 1 0-1h9Zm.5-7a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0 0 1h9a.5.5 0 0 0 .5-.5Zm0-7.5a.5.5 0 0 0-.5-.5h-16a.5.5 0 0 0 0 1h16a.5.5 0 0 0 .5-.5Z" clip-rule="evenodd"/></symbol>
+    <symbol id="sk-puzzle" fill="none" viewBox="0 0 24 24"><path fill="currentColor" d="M13 4a2 2 0 1 0-3.6 1.2.5.5 0 0 1-.4.8H4.5a.5.5 0 0 0-.5.5v3.672a3 3 0 1 1 0 5.655V19.5a.5.5 0 0 0 .5.5h3.673a3 3 0 1 1 5.654 0H17.5a.5.5 0 0 0 .5-.5V15a.5.5 0 0 1 .8-.4 2 2 0 1 0 0-3.201A.501.501 0 0 1 18 11V6.5a.5.5 0 0 0-.5-.5H13a.5.5 0 0 1-.4-.8c.252-.334.4-.75.4-1.2Zm1 0c0 .35-.062.687-.173 1H17.5A1.5 1.5 0 0 1 19 6.5v3.672a3 3 0 1 1 0 5.655V19.5a1.5 1.5 0 0 1-1.5 1.5H13a.5.5 0 0 1-.4-.8 2 2 0 1 0-3.201 0A.5.5 0 0 1 9 21H4.5A1.5 1.5 0 0 1 3 19.5V15a.5.5 0 0 1 .8-.4 2 2 0 1 0 0-3.201A.501.501 0 0 1 3 11V6.5A1.5 1.5 0 0 1 4.5 5h3.673A3 3 0 1 1 14 4Z"/></symbol>
+    <symbol id="sk-templates-create" fill="none" viewBox="0 0 24 24"><path fill="currentColor" d="M19.5 16c.28 0 .5.22.5.5V19h2.5a.5.5 0 0 1 0 1H20v2.5a.5.5 0 0 1-1 0V20h-2.5a.5.5 0 0 1 0-1H19v-2.5c0-.28.22-.5.5-.5m-12-6c.83 0 1.5.67 1.5 1.5v8c0 .83-.67 1.5-1.5 1.5h-3A1.5 1.5 0 0 1 3 19.5v-8c0-.83.67-1.5 1.5-1.5zm12 0c.83 0 1.5.67 1.5 1.5V14h-1v-2.5a.5.5 0 0 0-.5-.5h-7a.5.5 0 0 0-.5.5v8c0 .28.22.5.5.5H14v1h-1.5a1.5 1.5 0 0 1-1.5-1.5v-8c0-.83.67-1.5 1.5-1.5zm-15 1a.5.5 0 0 0-.5.5v8c0 .28.22.5.5.5h3a.5.5 0 0 0 .5-.5v-8a.5.5 0 0 0-.5-.5zm15-8c.83 0 1.5.67 1.5 1.5v2c0 .83-.67 1.5-1.5 1.5h-15A1.5 1.5 0 0 1 3 6.5v-2C3 3.67 3.67 3 4.5 3zm-15 1a.5.5 0 0 0-.5.5v2c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5z"/></symbol>
+    <symbol id="sk-copy" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M8.5 6A1.5 1.5 0 0 1 10 7.5v5A1.5 1.5 0 0 1 8.5 14h-5A1.5 1.5 0 0 1 2 12.5v-5A1.5 1.5 0 0 1 3.5 6h5Zm-5 1a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5h-5Zm9-5A1.5 1.5 0 0 1 14 3.5v5a1.5 1.5 0 0 1-1.5 1.5H11V9h1.5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0-.5.5V5H6V3.5A1.5 1.5 0 0 1 7.5 2h5Z"/></symbol>
+    <symbol id="sk-search" fill="none" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M7.5 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm4.227 8.02a5.5 5.5 0 1 0-.707.707l2.127 2.127a.5.5 0 1 0 .707-.707l-2.127-2.127Z" clip-rule="evenodd"/></symbol>
+    <symbol id="sk-ai-chat" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M8 2c3.682 0 7 2.51 7 6s-3.318 6-7 6c-1.236 0-2.44-.379-3.431-.896-.603.504-1.19.81-1.725.953-.604.162-1.178.124-1.6-.129a.5.5 0 0 1-.097-.782c.134-.134.424-.549.6-1.089.175-.533.216-1.111-.028-1.624C1.402 9.767 1 8.917 1 8c0-3.49 3.32-6 7-6Zm0 1C4.687 3 2 5.23 2 8c0 .657.291 1.307.623 2.004.393.827.296 1.691.075 2.365-.092.28-.211.541-.336.768.069-.01.144-.024.223-.045.426-.115.972-.398 1.576-.959l.063-.05a.5.5 0 0 1 .526-.016C5.682 12.606 6.844 13 8 13c3.314 0 6-2.23 6-5s-2.686-5-6-5Zm0 2.25a.5.5 0 0 1 .461.305l.587 1.396 1.397.588a.501.501 0 0 1 0 .922l-1.397.587-.587 1.396a.501.501 0 0 1-.921 0l-.588-1.396-1.396-.587a.5.5 0 0 1 0-.922l1.396-.588.588-1.396.034-.066A.5.5 0 0 1 8 5.249Zm-.206 2.277a.5.5 0 0 1-.266.267L7.038 8l.49.206.085.046a.5.5 0 0 1 .181.22L8 8.961l.207-.489.045-.085a.501.501 0 0 1 .221-.181L8.961 8l-.488-.206a.5.5 0 0 1-.266-.267L8 7.037l-.206.49Z"/></symbol>
+    <symbol id="sk-chevron-down" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M11.146 6.146a.5.5 0 1 1 .707.708l-3.5 3.5a.5.5 0 0 1-.707 0l-3.5-3.5a.5.5 0 1 1 .708-.708L8 9.293l3.146-3.147Z"/></symbol>
+    <symbol id="sk-image" fill="none" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M20.5 5a.5.5 0 0 1 .5.5v9.293l-2.44-2.44a1.5 1.5 0 0 0-2.12 0l-1.69 1.69-4.19-4.19a1.5 1.5 0 0 0-2.12 0L3 15.294V5.5a.5.5 0 0 1 .5-.5h17Zm-2.646 8.06L21 16.207V18.5a.5.5 0 0 1-.5.5h-.793l-4.25-4.25 1.69-1.69a.5.5 0 0 1 .707 0ZM3 16.707V18.5a.5.5 0 0 0 .5.5h14.793l-8.44-8.44a.5.5 0 0 0-.707 0L3 16.707ZM20.5 20a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 20.5 4h-17A1.5 1.5 0 0 0 2 5.5v13A1.5 1.5 0 0 0 3.5 20h17ZM16 8a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm-2 1a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z" clip-rule="evenodd"/></symbol>
+    <symbol id="sk-document" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M8.293 2A1 1 0 0 1 9 2.293L12.707 6l.066.073a1 1 0 0 1 .227.634V12.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 12.5v-9A1.5 1.5 0 0 1 4.5 2h3.793ZM4.5 3a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5V7H9.5A1.5 1.5 0 0 1 8 5.5V3H4.5Zm6 7.5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1h5Zm0-2.5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1h5ZM9 5.5a.5.5 0 0 0 .5.5h1.793L9 3.707V5.5Z"/></symbol>
+    <symbol id="sk-globe" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M8 1.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM2.928 5.871a5.499 5.499 0 0 0 4.915 7.625v-.355a.503.503 0 0 0-.11-.313l-.774-.968a1.502 1.502 0 0 1-.208-1.528l.348-.814-.456.01a.5.5 0 0 1-.485-.342l-.296-.884L4.7 7.4a1.496 1.496 0 0 1-1.503-.902l-.268-.627ZM8.66 9.185a.5.5 0 0 0-.459.302l-.531 1.239a.501.501 0 0 0 .07.51l.775.968c.212.266.328.596.328.937v.294a5.5 5.5 0 0 0 3.728-2.377l-2.546-1.783a.503.503 0 0 0-.287-.09H8.66Zm1.788-6.11c.022.48-.187.95-.575 1.251l-2.32 1.806a1.501 1.501 0 0 1-.921.315h-.27a.501.501 0 0 0-.353.147l-.313.312.9.7.055.05c.051.052.09.116.114.187l.224.677.744-.015c.26-.203.584-.32.927-.32h1.078a1.5 1.5 0 0 1 .86.271l2.454 1.717a5.5 5.5 0 0 0-2.604-7.099ZM8 2.5a5.486 5.486 0 0 0-4.135 1.874l-.113.683a.502.502 0 0 0 .034.279l.33.768a.5.5 0 0 0 .813.157l.373-.374c.281-.281.663-.44 1.06-.44h.27a.5.5 0 0 0 .306-.105l2.32-1.805a.5.5 0 0 0 .184-.492l-.075-.374A5.51 5.51 0 0 0 8 2.5Z"/></symbol>
+    <symbol id="sk-layers" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M13.353 10.522a.5.5 0 0 1 .386.918l-5.02 2.738c-.448.244-.99.244-1.438 0l-5.02-2.738-.084-.058a.5.5 0 0 1 .47-.86l.092.04L7.761 13.3a.5.5 0 0 0 .478 0l5.021-2.738.093-.04ZM2.061 7.76a.5.5 0 0 1 .585-.24l.093.04 5.022 2.74a.5.5 0 0 0 .478 0l5.021-2.738a.5.5 0 1 1 .479.877l-5.02 2.739c-.448.244-.99.244-1.438 0l-5.02-2.74-.084-.056a.5.5 0 0 1-.116-.621Zm5.22-5.938c.448-.245.99-.245 1.438 0l5.02 2.739a.5.5 0 0 1 0 .877l-5.02 2.739c-.448.244-.99.244-1.438 0l-5.02-2.74a.5.5 0 0 1 0-.876l5.02-2.74Zm.958.877a.5.5 0 0 0-.478 0L3.543 5 7.76 7.3a.5.5 0 0 0 .478 0L12.456 5 8.239 2.7Z"/></symbol>
+    <symbol id="sk-window" fill="none" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M14 3.5a.5.5 0 0 0-.5-.5h-11a.5.5 0 0 0-.5.5V6h12V3.5Zm-12 9V7h12v5.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5Zm13 0a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9A1.5 1.5 0 0 1 2.5 2h11A1.5 1.5 0 0 1 15 3.5v9Zm-2-8a.5.5 0 0 0-.5-.5h-2a.5.5 0 0 0 0 1h2a.5.5 0 0 0 .5-.5Z" clip-rule="evenodd"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#welcome-main">Skip to main content</a>
+
+  <!-- Exact Strata Welcome top bar -->
+  <header class="sk-header">
+    <div class="sk-container sk-header-inner">
+      <div class="sk-brand">
+        <svg class="sk-icon sk-icon-lg" role="img" aria-label="Bentley" style="color: var(--stratakit-color-icon-neutral-primary);">
+          <use href="#sk-brand-bentley-systems"></use>
+        </svg>
+        <span class="sk-body-base t-body-lg">Creative Futures Hackathon</span>
+      </div>
+      <div class="sk-header-actions">
+        <button id="theme-toggle" class="sk-btn sk-btn-ghost" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="sk-icon" aria-hidden="true"><use id="theme-icon-use" href="#sk-moon"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="welcome-main" tabindex="-1">
+    <div class="main-stack">
+
+      <!-- Hero -->
+      <section class="sk-page-grid" aria-labelledby="welcome-hero-heading" style="row-gap: var(--stratakit-space-1000); align-items: center;">
+        <div class="hero-copy">
+          <h1 id="welcome-hero-heading" class="sk-title-base t-display">
+            Build prototypes with speed, impact &amp; quality
+          </h1>
+          <p class="sk-body-base t-lead c-secondary" style="max-width: 52ch;">
+            Grounded in real starter templates, Bentley iTwin and CesiumJS skills, and AI teammates that work alongside you.
+          </p>
+
+          <ol class="sk-journey">
+            <li><span class="sk-body-base t-body" style="color: inherit;">Pick a template</span></li>
+            <li>
+              <svg class="sk-icon" aria-hidden="true"><use href="#sk-chevron-right"></use></svg>
+              <span class="sk-body-base t-body" style="color: inherit;">Shape it with Copilot &amp; Spec Kit</span>
+            </li>
+            <li>
+              <svg class="sk-icon" aria-hidden="true"><use href="#sk-chevron-right"></use></svg>
+              <span class="sk-body-base t-body" style="color: inherit;">Demo it</span>
+            </li>
+          </ol>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--stratakit-space-200); margin-block-start: var(--stratakit-space-200);">
+            <button class="sk-btn sk-btn-solid" type="button" data-scroll="welcome-templates">Browse templates</button>
+            <button class="sk-btn sk-btn-outline" type="button" data-scroll="welcome-concierge">Ask the Concierge</button>
+          </div>
+        </div>
+
+        <div class="hero-frame" aria-hidden="true">
+          <svg viewBox="0 0 600 450" width="100%" height="100%" fill="none" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 24" stroke="currentColor" stroke-opacity="0.07" stroke-width="1" />
+              </pattern>
+            </defs>
+            <rect width="600" height="450" fill="url(#bp-grid)" />
+            <g stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2">
+              <ellipse cx="185" cy="175" rx="145" ry="92" />
+              <ellipse cx="185" cy="175" rx="112" ry="70" stroke-dasharray="5 5" />
+              <path d="M 40 310 C 160 265, 290 290, 560 155" />
+              <path d="M 40 330 C 165 285, 295 310, 560 175" stroke-opacity="0.14" />
+            </g>
+            <!-- Isometric infrastructure campus sketch (monochrome technical drawing) -->
+            <g transform="translate(260, 115)" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.25" stroke-linejoin="round">
+              <polygon points="150,20 270,88 150,156 30,88" fill="currentColor" fill-opacity="0.04" />
+              <polygon points="150,42 232,88 150,134 68,88" fill="currentColor" fill-opacity="0.05" />
+              <!-- Isometric mass 1 -->
+              <polygon points="150,46 192,70 150,94 108,70" fill="var(--stratakit-color-bg-page-base)" />
+              <polygon points="108,70 150,94 150,126 108,102" fill="currentColor" fill-opacity="0.07" />
+              <polygon points="192,70 150,94 150,126 192,102" fill="currentColor" fill-opacity="0.12" />
+              <!-- Isometric mass 2 -->
+              <polygon points="210,122 252,146 210,170 168,146" fill="var(--stratakit-color-bg-page-base)" />
+              <polygon points="168,146 210,170 210,208 168,184" fill="currentColor" fill-opacity="0.07" />
+              <polygon points="252,146 210,170 210,208 252,184" fill="currentColor" fill-opacity="0.12" />
+              <!-- Isometric tower -->
+              <polygon points="94,128 124,145 94,162 64,145" fill="var(--stratakit-color-bg-page-base)" />
+              <polygon points="64,145 94,162 94,218 64,201" fill="currentColor" fill-opacity="0.08" />
+              <polygon points="124,145 94,162 94,218 124,201" fill="currentColor" fill-opacity="0.14" />
+              <line x1="150" y1="20" x2="150" y2="225" stroke-opacity="0.2" stroke-dasharray="3 4" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- What is the Creative Futures Hackathon Kit? -->
+      <section class="sk-page-grid" aria-labelledby="what-this-is-heading">
+        <div class="sk-section-rule" aria-hidden="true"></div>
+        <div class="sk-rail">
+          <h2 id="what-this-is-heading" class="sk-title-base t-title">What is in this hackathon kit?</h2>
+        </div>
+        <div class="sk-content">
+          <ul class="sk-ruled-list">
+            <li class="sk-ruled-row sk-ruled-item">
+              <div style="display: flex; align-items: center; gap: var(--stratakit-space-300);">
+                <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="#sk-category"></use></svg>
+                <h3 class="sk-title-base t-subtitle">Starter templates</h3>
+              </div>
+              <div class="sk-ruled-copy">
+                <p class="sk-body-base t-body c-secondary" style="max-width: 62ch;">
+                  <span id="stat-templates">3</span> runnable starter projects ready to preview live or fork as your own project so your team starts with working code instead of a blank slate.
+                </p>
+                <button class="sk-anchor" type="button" data-scroll="welcome-templates">Browse templates →</button>
+              </div>
+            </li>
+
+            <li class="sk-ruled-row sk-ruled-item">
+              <div style="display: flex; align-items: center; gap: var(--stratakit-space-300);">
+                <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="#sk-database"></use></svg>
+                <h3 class="sk-title-base t-subtitle">Project skills</h3>
+              </div>
+              <div class="sk-ruled-copy">
+                <p class="sk-body-base t-body c-secondary" style="max-width: 62ch;">
+                  <span id="stat-skills">67</span> playbooks covering Spec Kit, Bentley iTwin Platform, CesiumJS, Cesium ion, StrataKit UI, and MicroStation MCP—automatically loaded by GitHub Copilot when relevant.
+                </p>
+                <button class="sk-anchor" type="button" data-scroll="welcome-skills">Browse skills →</button>
+              </div>
+            </li>
+
+            <li class="sk-ruled-row sk-ruled-item">
+              <div style="display: flex; align-items: center; gap: var(--stratakit-space-300);">
+                <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="#sk-users"></use></svg>
+                <h3 class="sk-title-base t-subtitle">Agentic teammates</h3>
+              </div>
+              <div class="sk-ruled-copy">
+                <p class="sk-body-base t-body c-secondary" style="max-width: 62ch;">
+                  <span id="stat-agents">4</span> named Copilot agents that help you pick a starter template, turn an idea or Miro export into a confirmed PRD and spec, wire Bentley iTwin and CesiumJS, and keep StrataKit UI clean.
+                </p>
+                <button class="sk-anchor" type="button" data-scroll="welcome-agents">Meet the agents →</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Not sure where to start? -->
+      <section id="welcome-start" class="sk-page-grid" aria-labelledby="start-heading">
+        <div class="sk-section-rule" aria-hidden="true"></div>
+        <div class="sk-rail">
+          <h2 id="start-heading" class="sk-title-base t-title">Not sure where to start?</h2>
+        </div>
+        <div class="sk-content">
+          <p class="sk-body-base t-lead c-secondary" style="max-width: 58ch;">
+            No problem. Share a rough thought, a problem you care about, or even a blank slate — we'll help you explore possibilities and find something exciting to build.
+          </p>
+
+          <div class="sk-idea-box">
+            <textarea
+              id="idea-input"
+              class="sk-textarea"
+              rows="3"
+              placeholder="Describe here your idea"
+              aria-label="Describe here your idea"
+            ></textarea>
+            <div class="sk-idea-actions">
+              <button id="idea-chat-btn" class="sk-btn sk-btn-solid" type="button">
+                <svg class="sk-icon" aria-hidden="true"><use href="#sk-ai-chat"></use></svg>
+                Open in Chat
+              </button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--stratakit-space-300); border-top: var(--hairline); padding-block-start: var(--stratakit-space-600);">
+            <div style="display: flex; align-items: center; gap: var(--stratakit-space-300);">
+              <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="#sk-category"></use></svg>
+              <h3 class="sk-title-base t-subtitle">Or explore a template instead</h3>
+            </div>
+            <div class="sk-ruled-copy">
+              <p class="sk-body-base t-body c-secondary" style="max-width: 62ch;">
+                Prefer to jump straight into working code? Browse the starter templates, preview one live, and fork it to start building.
+              </p>
+              <button class="sk-anchor" type="button" data-scroll="welcome-templates">Explore templates →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meet the Concierge -->
+      <section id="welcome-concierge" class="sk-page-grid" aria-labelledby="concierge-heading">
+        <div class="sk-section-rule" aria-hidden="true"></div>
+        <div class="sk-rail">
+          <h2 id="concierge-heading" class="sk-title-base t-title">Meet the Concierge</h2>
+        </div>
+        <div class="sk-content">
+          <div class="sk-concierge-grid">
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--stratakit-space-400);">
+              <p class="sk-body-base t-lead">
+                Ask it what this workspace can do, which starter template fits your idea, and what to try first. It's grounded in the real templates, agents, and skills below.
+              </p>
+              <div class="sk-prompt sk-prompt-full">
+                <span>"What templates, agents, and skills are available here, and what should I do first?"</span>
+                <button class="sk-btn sk-btn-outline js-chat" type="button" data-mode="Hackathon Concierge" data-prompt="What templates, agents, and skills are available here, and what should I do first?">
+                  <svg class="sk-icon" aria-hidden="true"><use href="#sk-ai-chat"></use></svg>
+                  Open in Chat
+                </button>
+              </div>
+            </div>
+            <div class="sk-concierge-frame" aria-label="Concierge visual placeholder">
+              <svg class="sk-icon sk-icon-lg" style="width: 36px; height: 36px; opacity: 0.55;" aria-hidden="true"><use href="#sk-image"></use></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meet the agents -->
+      <section id="welcome-agents" class="sk-page-grid" aria-labelledby="agents-heading">
+        <div class="sk-section-rule" aria-hidden="true"></div>
+        <div class="sk-rail">
+          <h2 id="agents-heading" class="sk-title-base t-title">Meet the agents</h2>
+        </div>
+        <div class="sk-content">
+          <p class="sk-body-base t-lead c-secondary" style="max-width: 56ch;">
+            <span id="agents-caption-count">4</span> specialists ready to help. Select one from the Copilot agent picker or ask in the default chat to route automatically.
+          </p>
+          <ul id="agents-grid" class="sk-card-grid"></ul>
+        </div>
+      </section>
+
+      <!-- Start with a template -->
+      <section id="welcome-templates" class="sk-page-grid" aria-labelledby="templates-heading">
+        <div class="sk-section-rule" aria-hidden="true"></div>
+        <div class="sk-rail">
+          <h2 id="templates-heading" class="sk-title-base t-title">Start with a template</h2>
+        </div>
+        <div class="sk-content">
+          <p class="sk-body-base t-lead c-secondary" style="max-width: 56ch;">
+            Click Launch to preview a template live, or Fork to start your own hackathon prototype on top of it.
+          </p>
+
+          <!-- Active forked project callout (only shown once app/ exists) -->
+          <div id="forked-app-section" class="sk-dashed-box" hidden>
+            <h3 id="forked-app-title" class="sk-title-base t-subtitle">Your forked project in app/</h3>
+            <p id="forked-app-meta" class="sk-body-base t-body c-secondary"></p>
+            <div class="sk-tpl-actions">
+              <button id="launch-forked-btn" class="sk-btn sk-btn-solid" type="button">
+                <svg class="sk-icon" aria-hidden="true"><use href="#sk-play-circle"></use></svg>
+                Launch app/
+              </button>
+              <button id="stop-forked-btn" class="sk-btn sk-btn-outline" type="button" hidden>Stop app/</button>
+              <button id="start-prd-btn" class="sk-btn sk-btn-outline" type="button">
+                <svg class="sk-icon" aria-hidden="true"><use href="#sk-ai-chat"></use></svg>
+                Start PRD in Chat
+              </button>
+            </div>
+            <div id="forked-app-feedback" class="sk-tpl-feedback" aria-live="polite"></div>
+          </div>
+
+          <ul id="templates-grid" class="sk-card-grid tpl-grid"></ul>
+        </div>
+      </section>
+
+      <!-- Skill library -->
+      <section id="welcome-skills" class="sk-page-grid" aria-labelledby="skills-heading">
+        <div class="sk-section-rule" aria-hidden="true"></div>
+        <div class="sk-rail">
+          <h2 id="skills-heading" class="sk-title-base t-title">Skill library</h2>
+        </div>
+        <div class="sk-content">
+          <p class="sk-body-base t-lead c-secondary" style="max-width: 56ch;">
+            Copilot uses these playbooks automatically whenever your work touches iTwin, CesiumJS, StrataKit, Spec Kit, or MicroStation.
+          </p>
+
+          <div class="sk-controls">
+            <div class="sk-input-wrap">
+              <svg class="sk-icon" aria-hidden="true"><use href="#sk-search"></use></svg>
+              <input id="skill-search" class="sk-input" type="search" placeholder="Search skills…" aria-label="Search skills" />
+            </div>
+            <div id="skill-filters" class="sk-filter-row" role="tablist" aria-label="Filter skills by domain"></div>
+          </div>
+
+          <p id="skills-count-label" class="sk-body-base t-meta c-tertiary"></p>
+          <ul id="skills-list" class="sk-skills-list"></ul>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Exact 28px Strata pinned Footer -->
+  <footer class="sk-footer" role="contentinfo" aria-label="Footer">
+    <span class="sk-footer-start">Creative Futures Hackathon</span>
+    <span id="footer-status" class="sk-footer-center">Checking launcher…</span>
+    <button id="footer-home" class="sk-footer-end sk-footer-link" type="button">Home</button>
+  </footer>
+
+  <!-- Fork overwrite confirmation dialog -->
+  <dialog id="overwrite-dialog" aria-labelledby="overwrite-title">
+    <h3 id="overwrite-title" class="sk-title-base t-subtitle" style="margin-bottom: var(--stratakit-space-200);">Replace existing app/ folder?</h3>
+    <p id="overwrite-msg" class="sk-body-base t-body c-secondary"></p>
+    <div class="sk-dialog-actions">
+      <button id="overwrite-cancel" class="sk-btn sk-btn-outline" type="button">Cancel</button>
+      <button id="overwrite-confirm" class="sk-btn sk-btn-solid" type="button">Replace app/</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="sk-toast" role="status" aria-live="polite"></div>
+
+  <script src="./welcome-data.js"></script>
+  <script>
+    (() => {
+      const DEFAULT_LAUNCHER_ORIGIN = "http://127.0.0.1:4173";
+      const API_BASE = window.location.protocol === "file:" ? DEFAULT_LAUNCHER_ORIGIN : "";
+
+      const state = {
+        launcherConnected: false,
+        data: window.__HACKATHON_DATA__ || { agents: [], skills: [], templates: [], forkedApp: { exists: false } },
+        running: {},
+        activeCategory: "All",
+        skillQuery: "",
+        pendingForkId: null,
+      };
+
+      const AGENT_ICONS = {
+        "hackathon-concierge": "#sk-compass",
+        "product-spec-coach": "#sk-clipboard",
+        "itwin-cesium-architect": "#sk-hierarchy-tree",
+        "stratakit-ui-coach": "#sk-puzzle",
+      };
+
+      const SKILL_ICONS = {
+        "Spec Kit": "#sk-document",
+        "Bentley iTwin Platform": "#sk-layers",
+        "CesiumJS, ion & XR": "#sk-globe",
+        "StrataKit UI & MicroStation": "#sk-window",
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      const reducedMotion = () =>
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Smooth scrolling inside #welcome-main
+      function scrollToId(id) {
+        const el = $(id);
+        if (el) el.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+      }
+      document.querySelectorAll("[data-scroll]").forEach((btn) => {
+        btn.addEventListener("click", () => scrollToId(btn.dataset.scroll));
+      });
+      $("footer-home").addEventListener("click", () => {
+        $("welcome-main").scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+      });
+
+      // Theme toggle (exact match to Strata light/dark)
+      function applyTheme(scheme) {
+        document.documentElement.setAttribute("data-color-scheme", scheme);
+        try { localStorage.setItem("cfh-color-scheme", scheme); } catch {}
+        const label = scheme === "light" ? "Switch to dark mode" : "Switch to light mode";
+        const btn = $("theme-toggle");
+        btn.setAttribute("aria-label", label);
+        btn.setAttribute("title", label);
+        $("theme-icon-use").setAttribute("href", scheme === "light" ? "#sk-moon" : "#sk-sun");
+      }
+      let initialTheme = "light";
+      try { initialTheme = localStorage.getItem("cfh-color-scheme") || "light"; } catch {}
+      applyTheme(initialTheme);
+      $("theme-toggle").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-color-scheme");
+        applyTheme(current === "light" ? "dark" : "light");
+      });
+
+      // Toast & clipboard
+      let toastTimer;
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      async function copyText(text, msg = "Copied — paste into Copilot Chat") {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(msg);
+        } catch {
+          showToast("Clipboard unavailable — select and copy the text manually.");
+        }
+      }
+
+      async function openInChat({ prompt, mode = "agent", attachFile = "" }) {
+        if (!state.launcherConnected) {
+          await pollStatus();
+        }
+        if (!state.launcherConnected) {
+          await copyText(prompt, "Launcher offline — copied prompt to clipboard");
+          return;
+        }
+        try {
+          const res = await fetch(`${API_BASE}/api/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt, mode, attachFile }),
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) throw new Error(json.error || "Could not open Copilot Chat");
+          const who = mode && mode !== "agent" ? ` (${mode})` : "";
+          showToast(`Opened Copilot Chat${who}`);
+        } catch (err) {
+          await copyText(prompt, `Could not open VS Code Chat (${err.message}) — copied prompt`);
+        }
+      }
+
+      document.querySelectorAll(".js-chat").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openInChat({
+            prompt: btn.dataset.prompt || "",
+            mode: btn.dataset.mode || "agent",
+          });
+        });
+      });
+
+      function launchIdeaChat() {
+        const raw = ($("idea-input").value || "").trim();
+        const prompt = raw || "I'm not sure where to start yet — help me explore ideas using this kit's skills and guide me to create a PRD.";
+        openInChat({
+          mode: "Idea Discovery Coach",
+          prompt,
+        });
+      }
+      $("idea-chat-btn").addEventListener("click", launchIdeaChat);
+      $("idea-input").addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          launchIdeaChat();
+        }
+      });
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Live launcher status check (works over http://localhost:4173 AND file:// via CORS)
+      async function pollStatus() {
+        try {
+          const res = await fetch(`${API_BASE}/api/status`, { cache: "no-store" });
+          if (!res.ok) throw new Error("Status unavailable");
+          const json = await res.json();
+          if (json.launcher) {
+            state.launcherConnected = true;
+            state.data = json.data;
+            state.running = json.running || {};
+            $("footer-status").textContent = "Launcher ready";
+            renderAll();
+            return true;
+          }
+        } catch {
+          // Launcher not reachable
+        }
+        state.launcherConnected = false;
+        $("footer-status").textContent = "Standalone mode (start task 'Hackathon: Start Welcome Hub' for 1-click Launch)";
+        renderAll();
+        return false;
+      }
+
+      async function launchTarget(id, triggerBtn, feedbackEl) {
+        // Re-verify launcher right before launching so we never fail silently on a stale state
+        if (!state.launcherConnected) {
+          await pollStatus();
+        }
+        if (!state.launcherConnected) {
+          const tpl = state.data.templates.find((t) => t.id === id);
+          const prompt = id === "__app__"
+            ? "Run the app in app/ and open it in Simple Browser."
+            : `Launch the "${tpl ? tpl.name : id}" template in templates/${tpl ? tpl.folder : id} and open it in Simple Browser.`;
+          await copyText(prompt, "Launcher offline — copied Copilot launch prompt");
+          if (feedbackEl) {
+            feedbackEl.className = "sk-tpl-feedback";
+            feedbackEl.textContent = "Launcher server is not running. Start VS Code task 'Hackathon: Start Welcome Hub', or paste the copied prompt into Copilot Chat.";
+          }
+          return;
+        }
+
+        const prevHtml = triggerBtn.innerHTML;
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = "Starting…";
+        if (feedbackEl) {
+          feedbackEl.className = "sk-tpl-feedback";
+          feedbackEl.textContent = "Starting template server…";
+        }
+
+        try {
+          const res = await fetch(`${API_BASE}/api/launch`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id }),
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) throw new Error(json.error || "Launch failed");
+
+          if (feedbackEl) {
+            feedbackEl.className = "sk-tpl-feedback ok";
+            feedbackEl.textContent = `Running at ${json.url} — opening…`;
+          }
+          await pollStatus();
+          if (json.url) {
+            window.location.href = json.url;
+          }
+        } catch (err) {
+          const msg = err.message === "Failed to fetch"
+            ? "Could not reach launcher at localhost:4173. Run VS Code task 'Hackathon: Start Welcome Hub'."
+            : err.message;
+          if (feedbackEl) {
+            feedbackEl.className = "sk-tpl-feedback err";
+            feedbackEl.textContent = msg;
+          }
+          showToast(msg);
+          await pollStatus();
+        } finally {
+          triggerBtn.disabled = false;
+          triggerBtn.innerHTML = prevHtml;
+        }
+      }
+
+      async function stopTarget(id) {
+        try {
+          await fetch(`${API_BASE}/api/stop`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id }),
+          });
+          showToast("Stopped running template.");
+          await pollStatus();
+        } catch (err) {
+          showToast(`Stop error: ${err.message}`);
+        }
+      }
+
+      async function forkTemplate(id, overwrite = false) {
+        if (!state.launcherConnected) {
+          await pollStatus();
+        }
+        const tpl = state.data.templates.find((t) => t.id === id);
+        if (!state.launcherConnected) {
+          const prompt = `Fork the "${tpl ? tpl.name : id}" template from templates/${tpl ? tpl.folder : id} into app/ so I can build my hackathon project on top of it.`;
+          await copyText(prompt, "Launcher offline — copied Copilot fork prompt");
+          return;
+        }
+
+        try {
+          const res = await fetch(`${API_BASE}/api/fork`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id, overwrite }),
+          });
+          const json = await res.json();
+
+          if (res.status === 409 && json.code === "APP_EXISTS") {
+            state.pendingForkId = id;
+            const prev = json.existingOrigin
+              ? `Currently forked from "${json.existingOrigin.templateName}" (${new Date(json.existingOrigin.forkedAt).toLocaleString()}).`
+              : "Existing files in app/ will be replaced.";
+            $("overwrite-msg").textContent = `${prev} Replacing app/ cannot be undone automatically.`;
+            $("overwrite-dialog").showModal();
+            return;
+          }
+
+          if (!res.ok || !json.ok) throw new Error(json.error || "Fork failed");
+          showToast(`Forked "${tpl ? tpl.name : id}" into app/`);
+          await pollStatus();
+          scrollToId("forked-app-section");
+        } catch (err) {
+          showToast(`Fork error: ${err.message}`);
+        }
+      }
+
+      $("overwrite-cancel").addEventListener("click", () => {
+        state.pendingForkId = null;
+        $("overwrite-dialog").close();
+      });
+      $("overwrite-confirm").addEventListener("click", async () => {
+        const id = state.pendingForkId;
+        state.pendingForkId = null;
+        $("overwrite-dialog").close();
+        if (id) await forkTemplate(id, true);
+      });
+
+      function renderForkedApp() {
+        const sec = $("forked-app-section");
+        const app = state.data.forkedApp;
+        if (!app || !app.exists) {
+          sec.hidden = true;
+          return;
+        }
+        sec.hidden = false;
+        const origin = app.origin;
+        $("forked-app-title").textContent = origin
+          ? `Active project in app/ (forked from ${origin.templateName})`
+          : "Active project in app/";
+        $("forked-app-meta").textContent = origin
+          ? `Forked ${new Date(origin.forkedAt).toLocaleString()}. All Copilot agents, skills, and Spec Kit apply to app/.`
+          : "All Copilot agents, skills, and Spec Kit apply to app/.";
+
+        const runningInfo = state.running["__app__"];
+        $("launch-forked-btn").textContent = runningInfo ? "Open app/" : "Launch app/";
+        $("stop-forked-btn").hidden = !runningInfo;
+      }
+
+      $("launch-forked-btn").addEventListener("click", (e) => {
+        const runInfo = state.running["__app__"];
+        if (runInfo && runInfo.url) {
+          window.location.href = runInfo.url;
+        } else {
+          launchTarget("__app__", e.currentTarget, $("forked-app-feedback"));
+        }
+      });
+      $("stop-forked-btn").addEventListener("click", () => stopTarget("__app__"));
+      $("start-prd-btn").addEventListener("click", () =>
+        openInChat({
+          mode: "Product & Spec Coach",
+          prompt: "/speckit-prd-create Help me create PRD.md for our forked project in app/. Ask me about our app idea and target users first, then add a Mermaid user journey.",
+        }),
+      );
+
+      function visibleAgents() {
+        return state.data.agents.filter((a) => a.id !== "idea-discovery-coach");
+      }
+
+      function renderStats() {
+        const agents = visibleAgents();
+        $("stat-templates").textContent = String(state.data.templates.length);
+        $("stat-agents").textContent = String(agents.length);
+        $("agents-caption-count").textContent = String(agents.length);
+        $("stat-skills").textContent = String(state.data.skills.length);
+      }
+
+      function renderAgents() {
+        const grid = $("agents-grid");
+        grid.innerHTML = "";
+        for (const agent of visibleAgents()) {
+          const iconHref = AGENT_ICONS[agent.id] || "#sk-templates-create";
+          const prompt = agent.samplePrompt || `Ask ${agent.name} for help with our hackathon project.`;
+          const li = document.createElement("li");
+          li.className = "sk-agent-card";
+          li.innerHTML = `
+            <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="${iconHref}"></use></svg>
+            <h4 class="sk-title-base t-card-title">${escapeHtml(agent.name)}</h4>
+            <p class="sk-body-base t-body c-secondary">${escapeHtml(agent.description)}</p>
+            <div class="sk-prompt sk-prompt-full" style="margin-top: auto;">
+              <span>"${escapeHtml(prompt)}"</span>
+              <button class="sk-btn sk-btn-outline js-chat-agent" type="button" aria-label="Open Copilot Chat with ${escapeHtml(agent.name)}">
+                <svg class="sk-icon" aria-hidden="true"><use href="#sk-ai-chat"></use></svg>
+                Open in Chat
+              </button>
+            </div>
+          `;
+          li.querySelector(".js-chat-agent").addEventListener("click", () =>
+            openInChat({ prompt, mode: agent.name }),
+          );
+          grid.appendChild(li);
+        }
+      }
+
+      function renderTemplates() {
+        const grid = $("templates-grid");
+        grid.innerHTML = "";
+
+        for (const tpl of state.data.templates) {
+          const runInfo = state.running[tpl.id];
+          const isRunning = Boolean(runInfo);
+          const li = document.createElement("li");
+          li.className = "sk-tpl-card";
+
+          const shotUrl = tpl.screenshot ? `${API_BASE}/templates/${escapeHtml(tpl.folder)}/${escapeHtml(tpl.screenshot)}` : null;
+
+          li.innerHTML = `
+            <div class="sk-tpl-shot">
+              ${
+                shotUrl
+                  ? `<img src="${shotUrl}" alt="${escapeHtml(tpl.name)} template screenshot" />`
+                  : `<div class="sk-tpl-placeholder" aria-label="${escapeHtml(tpl.name)} preview placeholder">
+                      <svg class="sk-icon sk-icon-lg" style="width: 32px; height: 32px; opacity: 0.55;" aria-hidden="true"><use href="#sk-image"></use></svg>
+                    </div>`
+              }
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--stratakit-space-100);">
+              <h3 class="sk-title-base t-subtitle">${escapeHtml(tpl.name)}</h3>
+              <p class="sk-body-base t-body">${escapeHtml(tpl.bestFor)}</p>
+            </div>
+            ${tpl.stack.length ? `<p class="sk-body-base t-meta c-tertiary">${escapeHtml(tpl.stack.join(", "))}</p>` : ""}
+            <p class="sk-body-base t-body c-secondary">${escapeHtml(tpl.description)}</p>
+            <div class="sk-tpl-actions">
+              <button class="sk-btn sk-btn-outline js-launch" type="button">
+                <svg class="sk-icon" aria-hidden="true"><use href="#sk-play-circle"></use></svg>
+                ${isRunning ? "Open" : "Launch"}
+              </button>
+              <button class="sk-btn sk-btn-outline js-fork" type="button">
+                <svg class="sk-icon" aria-hidden="true"><use href="#sk-copy"></use></svg>
+                Fork
+              </button>
+            </div>
+            <div class="sk-tpl-feedback" aria-live="polite"></div>
+          `;
+
+          const feedback = li.querySelector(".sk-tpl-feedback");
+          li.querySelector(".js-launch").addEventListener("click", (e) => {
+            if (isRunning && runInfo.url) {
+              window.location.href = runInfo.url;
+            } else {
+              launchTarget(tpl.id, e.currentTarget, feedback);
+            }
+          });
+          li.querySelector(".js-fork").addEventListener("click", () => forkTemplate(tpl.id, false));
+
+          grid.appendChild(li);
+        }
+      }
+
+      function renderSkillFilters() {
+        const cats = ["All", ...Array.from(new Set(state.data.skills.map((s) => s.category)))];
+        const wrap = $("skill-filters");
+        wrap.innerHTML = "";
+        for (const cat of cats) {
+          const count = cat === "All"
+            ? state.data.skills.length
+            : state.data.skills.filter((s) => s.category === cat).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `sk-btn ${state.activeCategory === cat ? "sk-btn-solid" : "sk-btn-outline"}`;
+          btn.textContent = `${cat} (${count})`;
+          btn.addEventListener("click", () => {
+            state.activeCategory = cat;
+            renderSkillFilters();
+            renderSkillsList();
+          });
+          wrap.appendChild(btn);
+        }
+      }
+
+      function renderSkillsList() {
+        const q = state.skillQuery.trim().toLowerCase();
+        const filtered = state.data.skills.filter((s) => {
+          if (state.activeCategory !== "All" && s.category !== state.activeCategory) return false;
+          if (!q) return true;
+          return (
+            s.name.toLowerCase().includes(q) ||
+            s.description.toLowerCase().includes(q) ||
+            s.category.toLowerCase().includes(q)
+          );
+        });
+        $("skills-count-label").textContent = `Showing ${filtered.length} of ${state.data.skills.length} skills`;
+        const list = $("skills-list");
+        list.innerHTML = "";
+        for (const skill of filtered) {
+          const iconHref = SKILL_ICONS[skill.category] || "#sk-document";
+          const shortDesc = skill.shortDescription || skill.description;
+          const bodyId = `skill-desc-${skill.id}`;
+          const li = document.createElement("li");
+          li.className = "sk-skill-item";
+          li.dataset.open = "false";
+          li.innerHTML = `
+            <div class="sk-skill-row">
+              <button class="sk-skill-toggle" type="button" aria-expanded="false" aria-controls="${escapeHtml(bodyId)}">
+                <svg class="sk-icon sk-skill-chevron" aria-hidden="true"><use href="#sk-chevron-down"></use></svg>
+                <svg class="sk-icon" aria-hidden="true" style="color: var(--stratakit-color-text-neutral-secondary);"><use href="${iconHref}"></use></svg>
+                <span class="sk-skill-name">${escapeHtml(skill.name)}</span>
+              </button>
+              <button class="sk-btn sk-btn-outline js-use-skill" type="button" aria-label="Use ${escapeHtml(skill.name)} in Copilot Chat">
+                <svg class="sk-icon" aria-hidden="true"><use href="#sk-ai-chat"></use></svg>
+                Use
+              </button>
+            </div>
+            <div id="${escapeHtml(bodyId)}" class="sk-skill-body" hidden>
+              <p class="sk-body-base t-body c-secondary">${escapeHtml(shortDesc)}</p>
+            </div>
+          `;
+
+          const toggleBtn = li.querySelector(".sk-skill-toggle");
+          const bodyEl = li.querySelector(".sk-skill-body");
+          toggleBtn.addEventListener("click", () => {
+            const isOpen = li.dataset.open === "true";
+            li.dataset.open = isOpen ? "false" : "true";
+            toggleBtn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+            bodyEl.hidden = isOpen;
+          });
+
+          li.querySelector(".js-use-skill").addEventListener("click", () => {
+            openInChat({
+              prompt: `/${skill.id} `,
+              mode: "agent",
+              attachFile: skill.file,
+            });
+          });
+
+          list.appendChild(li);
+        }
+      }
+
+      $("skill-search").addEventListener("input", (e) => {
+        state.skillQuery = e.target.value;
+        renderSkillsList();
+      });
+
+      function renderAll() {
+        renderStats();
+        renderForkedApp();
+        renderAgents();
+        renderTemplates();
+        renderSkillFilters();
+        renderSkillsList();
+      }
+
+      renderAll();
+      pollStatus();
+    })();
+  </script>
+</body>
+</html>

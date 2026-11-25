@@ -1,0 +1,70 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Hackathon: Open Welcome Hub",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "-e",
+        "process.exit(0)",
+        {
+          "value": "${input:openWelcomeHub}",
+          "quoting": "strong"
+        }
+      ],
+      "dependsOn": [
+        "Hackathon: Start Welcome Hub"
+      ],
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "never",
+        "echo": false,
+        "focus": false,
+        "panel": "shared",
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Hackathon: Start Welcome Hub",
+      "type": "shell",
+      "command": "node scripts/launcher.mjs",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^\\[launcher\\] Starting",
+          "endsPattern": "Creative Futures Hackathon Welcome ready at"
+        }
+      }
+    },
+    {
+      "label": "Hackathon: Refresh Welcome Data",
+      "type": "shell",
+      "command": "node scripts/build-welcome-data.mjs",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "openWelcomeHub",
+      "type": "command",
+      "command": "simpleBrowser.show",
+      "args": "http://localhost:4173"
+    }
+  ]
+}
