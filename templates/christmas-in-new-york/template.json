@@ -1,0 +1,14 @@
+{
+  "id": "christmas-in-new-york",
+  "name": "View your MicroStation model on Apple Vision Pro",
+  "order": 4,
+  "bestFor": "Christmas in New York: geolocated DGN models, iTwin synchronization, and an immersive iTwin viewer",
+  "stack": ["MicroStation", "iTwin Platform", "Cesium", "Apple Vision Pro"],
+  "description": "A beginner tutorial. Build a Christmas tree in MicroStation, place it at Rockefeller Plaza, sync the DGN to an iTwin and view it in the headset. Add your own model and geocoordinates later.",
+  "status": "ready",
+  "screenshot": "cover.png",
+  "installCmd": null,
+  "launchCmd": "node server.mjs",
+  "port": 5184,
+  "readyUrl": "http://localhost:5184"
+}

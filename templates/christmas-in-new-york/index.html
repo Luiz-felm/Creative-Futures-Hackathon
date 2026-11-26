@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>View your MicroStation model on Apple Vision Pro — Creative Futures Hackathon</title>
+  <style>
+    :root { font-family: Inter, system-ui, -apple-system, sans-serif; color: #f3f5f8; background: #0f1216; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 24px; display: flex; justify-content: center; }
+    main { width: 100%; max-width: 820px; }
+    a { color: #7cb3ff; text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    code { background: #232934; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #e2e8f0; }
+    :focus-visible { outline: 2px solid #7cb3ff; outline-offset: 2px; }
+
+    .hero { display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: center; margin-bottom: 20px; }
+    .hero img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid #2b313c; display: block; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: #232934; color: #9aa5b4; margin-bottom: 10px; }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.03em; }
+    .lead { margin: 0; color: #a7b1c0; line-height: 1.45; }
+
+    .steps { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .steps .part { font-size: 12px; font-weight: 600; color: #9aa5b4; margin-right: 2px; }
+    .steps button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #2b313c; background: #171b22; color: #a7b1c0; font: inherit; font-weight: 600; cursor: pointer; }
+    .steps button:hover { border-color: #7cb3ff; color: #f3f5f8; }
+    .steps button.done { background: #1d3a2a; border-color: #2f6b47; color: #9fe0b8; }
+    .steps button[aria-current="step"] { background: #7cb3ff; border-color: #7cb3ff; color: #0f1216; }
+
+    .card { background: #171b22; border: 1px solid #2b313c; border-radius: 12px; padding: 28px; }
+    .count { font-size: 12px; font-weight: 600; color: #9aa5b4; text-transform: uppercase; letter-spacing: 0.06em; }
+    h2 { margin: 6px 0 8px; font-size: 22px; letter-spacing: -0.02em; }
+    .card p { margin: 0 0 14px; color: #a7b1c0; line-height: 1.5; }
+    .card ol, .card ul { margin: 0 0 16px; padding-left: 22px; color: #d5dbe5; line-height: 1.55; }
+    .card li { margin-bottom: 6px; }
+    h3 { margin: 18px 0 8px; font-size: 13px; font-weight: 600; color: #9aa5b4; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .prompt { border: 1px solid #2b313c; border-radius: 10px; background: #11151b; margin-bottom: 16px; }
+    .prompt pre { margin: 0; padding: 14px 16px; white-space: pre-wrap; word-break: break-word; font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; color: #e2e8f0; max-height: 260px; overflow: auto; }
+    .prompt .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid #2b313c; }
+    .hint { font-size: 13px; color: #9aa5b4; }
+
+    .check { border-left: 3px solid #3fb673; background: #14231b; border-radius: 0 8px 8px 0; padding: 12px 16px; margin-bottom: 16px; }
+    .check strong { color: #9fe0b8; }
+    .check p { margin: 4px 0 0; color: #d5dbe5; }
+    details { border: 1px solid #2b313c; border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; }
+    summary { cursor: pointer; font-weight: 600; color: #d5dbe5; }
+    details ul { margin: 10px 0 2px; }
+
+    .btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 9px 16px; cursor: pointer; border: 1px solid #2b313c; background: #232934; color: #f3f5f8; }
+    .btn:hover { border-color: #7cb3ff; }
+    .btn.primary { background: #7cb3ff; border-color: #7cb3ff; color: #0f1216; }
+    .btn.primary:hover { background: #9cc6ff; }
+    .btn[disabled] { opacity: 0.45; cursor: default; }
+    .nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .feedback { min-height: 20px; font-size: 13px; color: #9fe0b8; margin: 0 0 12px; }
+
+    footer { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #9aa5b4; }
+
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <img src="cover.png" alt="The Christmas tree model standing at Rockefeller Center, seen in the iTwin Viewer on Apple Vision Pro" />
+      <div>
+        <span class="tag">Beginner tutorial · 9 steps</span>
+        <h1>View your MicroStation model on Apple Vision Pro</h1>
+        <p class="lead">Sync a MicroStation model to an iTwin, place it on the map, and walk around it in Apple Vision Pro. First with a ready-made Christmas tree, then with a model of your own.</p>
+      </div>
+    </header>
+
+    <nav aria-label="Tutorial steps">
+      <ol class="steps" id="step-nav"></ol>
+    </nav>
+
+    <section class="card" id="step" aria-labelledby="step-title"></section>
+
+    <footer>
+      <a href="http://localhost:4173">← Back to Hackathon Welcome</a>
+      <span>Full playbook with troubleshooting: <code>docs/christmas-in-new-york-runbook.md</code> (<a href="playbook.md" target="_blank" rel="noopener">open as text</a>)</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const LAUNCHER = "http://127.0.0.1:4173";
+      const AGENT = "iTwin & Cesium Architect";
+      const STORE = "christmas-in-new-york-step";
+
+      const STEPS = [
+        {
+          part: 1,
+          title: "Get ready",
+          lead: "Install the tools and sign up for the free account you will use everywhere in this tutorial.",
+          actions: [
+            "Open this repository in VS Code and choose the <strong>iTwin &amp; Cesium Architect</strong> agent in Copilot Chat.",
+            "Make sure MicroStation 2026 is installed and CONNECTION Client is signed in.",
+            "Install the iTwin CLI: download the Windows installer from its <a href=\"https://github.com/iTwin/itwin-cli/releases\" target=\"_blank\" rel=\"noopener\">releases page</a>, run it, then restart VS Code.",
+            "Sign up for a free <a href=\"https://developer.bentley.com/community/\" target=\"_blank\" rel=\"noopener\">iTwin Platform Community account</a>. It lets you create your own iTwin.",
+            "Have an Apple Vision Pro ready for step 5. That step explains how to get the iTwin Viewer app."
+          ],
+          check: "In a VS Code terminal, <code>itp --version</code> prints a version number.",
+          trouble: [
+            "The terminal cannot find <code>itp</code>: run <code>&amp; \"C:\\Program Files\\itp\\bin\\itp.cmd\" --version</code> and tell the agent to use that path."
+          ]
+        },
+        {
+          part: 1,
+          title: "Model the tree",
+          lead: "The agent writes a short script, shows it to you, and runs it with MicroStation in the background. The same job gives the model its place on the map.",
+          actions: [
+            "Close MicroStation. The job will not start while it is open.",
+            "Send the prompt below to the agent.",
+            "Read the script the agent shows you.",
+            "Copy the DGN path from the agent's final message. You need it in steps 3 and 4."
+          ],
+          prompt: true,
+          check: "The agent reports a DGN path, a tree 23.2 m tall, and that the verifier found the coordinate system at latitude 40.7586, longitude -73.9783.",
+          trouble: [
+            "\"Busy\": MicroStation is still open. Close it and send the prompt again.",
+            "A licensing error: sign in to CONNECTION Client."
+          ]
+        },
+        {
+          part: 1,
+          title: "See it on the ground",
+          lead: "MicroStation's 3D Context streams real-world 3D data from Google and Cesium around your model, so you can see where it stands before you publish it.",
+          actions: [
+            "Start MicroStation. On the Work page choose <strong>No WorkSpace</strong> and <strong>No WorkSet</strong>, then open the DGN from step 2.",
+            "Press Ctrl+B and set Display Style to Smooth. The file opens showing outlines only.",
+            "Choose Geospatial Context workflow &gt; Home &gt; Geospatial &gt; 3D Context, select Google 3D, and click Apply.",
+            "Look at the base of the tree."
+          ],
+          check: "The tree is shaded and rests on the ground in front of 30 Rockefeller Plaza.",
+          trouble: [
+            "The tree floats or is buried: press Ctrl+A, open the Key-in window (F9, or Drawing workflow &gt; Home &gt; Primary &gt; Key-in), type <code>move icon</code>, click once in the view, type <code>dl=0,0,-1</code> to move down 1 m, right-click, then save.",
+            "Google 3D does not load: choose Cesium World Terrain in the same dialog."
+          ]
+        },
+        {
+          part: 1,
+          title: "Publish it",
+          lead: "The agent creates an iTwin and an iModel, synchronizes your DGN into the iModel, and reads the result back. The location comes from the DGN.",
+          actions: [
+            "Send the prompt below, with your DGN path and your name filled in.",
+            "When the browser opens, sign in with your Community account.",
+            "Keep the iTwin ID from the agent's final message. You need it in step 8."
+          ],
+          prompt: true,
+          check: "The agent reports that the synchronization succeeded, that a 3DTiles export is Complete, and that the export sits at latitude 40.7586, longitude -73.9783 with its base at about -14.4 m.",
+          trouble: [
+            "Creating the iTwin was refused: you are signed in with an organisation account. Ask the agent to run <code>itp auth logout</code>, then sign in with your Community account.",
+            "Commands that worked start to fail: the sign-in lasts an hour. Ask the agent to run <code>itp auth login</code> again.",
+            "The synchronization failed: stop and show the error to an organiser."
+          ]
+        },
+        {
+          part: 1,
+          title: "See it in the headset",
+          lead: "The iTwin Viewer app is available through TestFlight, and you are invited to it by email. It shows your model where the data says it is.",
+          actions: [
+            "Accept the TestFlight invitation in your email.",
+            "Download TestFlight on your headset and open iTwin Viewer from it.",
+            "Sign in to iTwin Viewer with the same Community account.",
+            "Choose <strong>Import iTwins</strong>, search for \"Christmas in New York\" and select your iTwin.",
+            "Tap the iTwin's tile on Home, pick \"Rockefeller tree\", then choose <strong>Open</strong>."
+          ],
+          check: "The tree opens at Rockefeller Center and rests on the plaza.",
+          trouble: [
+            "You are using your own headset and have not been invited to the TestFlight: tell a Bentley Labs colleague and they will invite you.",
+            "The iTwin is not in the import list: sign in with the account you used in step 4.",
+            "The model is not offered: wait a few minutes and reopen, then ask the agent to list the exports.",
+            "The tree floats or is buried: move it as in step 3, save, and ask the agent to synchronize the DGN into the same iModel again."
+          ],
+          nextLabel: "It works — start Part 2: your own model"
+        },
+        {
+          part: 2,
+          title: "Choose a model and a site",
+          lead: "Decide what to build and where it stands, then ask the agent how high the ground is there.",
+          actions: [
+            "Describe your model. Leave out any ground plane.",
+            "Find the site's latitude and longitude. In Google Maps, right-click the spot and select the coordinates to copy them. It can be anywhere.",
+            "Send the prompt below with your coordinates."
+          ],
+          prompt: true,
+          check: "You have a description of your model, a latitude and longitude, and a ground height in metres."
+        },
+        {
+          part: 2,
+          title: "Model it",
+          lead: "The same background job as step 2, with your own description, site and ground height.",
+          actions: [
+            "Close MicroStation.",
+            "Fill in the brackets and send the prompt below. Use lowercase letters, digits and hyphens for the job name.",
+            "Read the script, then copy the DGN path from the agent's final message.",
+            "Look at the new DGN in MicroStation, as in step 3."
+          ],
+          prompt: true,
+          check: "The model is shaded and rests on the ground at your site in 3D Context."
+        },
+        {
+          part: 2,
+          title: "Add it to your iTwin",
+          lead: "The agent adds your model as a second iModel in the iTwin you already have.",
+          actions: [
+            "Fill in the brackets and send the prompt below. The iTwin ID is the one you kept in step 4."
+          ],
+          prompt: true,
+          check: "The agent reports that the synchronization succeeded, that a 3DTiles export is Complete, and that the export sits at your site at your ground height.",
+          trouble: [
+            "Commands start to fail: ask the agent to run <code>itp auth login</code> again.",
+            "The synchronization failed: stop and show the error to an organiser."
+          ]
+        },
+        {
+          part: 2,
+          title: "See it in the headset",
+          lead: "Your iTwin now holds two models. Open the new one.",
+          actions: [
+            "Open iTwin Viewer and tap your iTwin's tile on Home.",
+            "Pick your new iModel in the preview, then choose <strong>Open</strong>."
+          ],
+          check: "The model opens at your site and rests on the ground.",
+          trouble: [
+            "The new model is not offered: wait for its export to finish and reopen the iTwin.",
+            "The model opens in New York instead of at your site: publish it to an iTwin of its own, using the step 4 prompt with new names."
+          ],
+          nextLabel: "Make another model — back to step 6",
+          nextIndex: 5
+        }
+      ];
+
+      const nav = document.getElementById("step-nav");
+      const card = document.getElementById("step");
+      let prompts = {};
+      let current = 0;
+      let furthest = 0;
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
+        if (Number.isInteger(saved.current) && saved.current >= 0 && saved.current < STEPS.length) current = saved.current;
+        if (Number.isInteger(saved.furthest)) furthest = Math.min(Math.max(saved.furthest, current), STEPS.length - 1);
+      } catch { /* start at step 1 */ }
+
+      function remember() {
+        try { localStorage.setItem(STORE, JSON.stringify({ current, furthest })); } catch { /* not persisted */ }
+      }
+
+      function go(index) {
+        current = index;
+        furthest = Math.max(furthest, index);
+        remember();
+        render();
+        card.focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      async function copyPrompt(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      async function openInChat(text, feedback) {
+        try {
+          const res = await fetch(LAUNCHER + "/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt: text, mode: AGENT })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) throw new Error(json.error || "Could not open Copilot Chat");
+          feedback.textContent = json.prefilled
+            ? "Copilot Chat is open with the prompt. Fill in any brackets, then send it."
+            : "Copilot Chat is open. Copy the prompt and paste it there.";
+        } catch {
+          const copied = await copyPrompt(text);
+          feedback.textContent = copied
+            ? "Could not reach the Welcome Hub, so the prompt was copied. Paste it into Copilot Chat."
+            : "Could not reach the Welcome Hub. Select the prompt, copy it, and paste it into Copilot Chat.";
+        }
+      }
+
+      function renderNav() {
+        nav.innerHTML = "";
+        let part = 0;
+        STEPS.forEach((step, index) => {
+          if (step.part !== part) {
+            part = step.part;
+            const label = document.createElement("li");
+            label.className = "part";
+            label.textContent = part === 1 ? "Part 1" : "Part 2";
+            nav.appendChild(label);
+          }
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = String(index + 1);
+          btn.setAttribute("aria-label", "Step " + (index + 1) + ": " + step.title);
+          btn.title = step.title;
+          if (index === current) btn.setAttribute("aria-current", "step");
+          else if (index < furthest || (index === furthest && current > index)) btn.className = "done";
+          btn.addEventListener("click", () => go(index));
+          li.appendChild(btn);
+          nav.appendChild(li);
+        });
+      }
+
+      function render() {
+        renderNav();
+        const step = STEPS[current];
+        const number = current + 1;
+        const partName = step.part === 1 ? "Part 1: the demo tree" : "Part 2: your own model";
+        const nextIndex = Number.isInteger(step.nextIndex) ? step.nextIndex : current + 1;
+        const nextLabel = step.nextLabel || ("My check passed — go to step " + (number + 1));
+
+        card.tabIndex = -1;
+        card.innerHTML =
+          '<div class="count">' + partName + " · Step " + number + " of " + STEPS.length + "</div>" +
+          '<h2 id="step-title">' + step.title + "</h2>" +
+          "<p>" + step.lead + "</p>" +
+          "<h3>What to do</h3><ol>" + step.actions.map((a) => "<li>" + a + "</li>").join("") + "</ol>" +
+          (step.prompt
+            ? '<h3>Prompt for the agent</h3><div class="prompt"><pre id="prompt-text"></pre><div class="bar">' +
+              '<button class="btn primary" type="button" id="prompt-open">Open in Copilot Chat</button>' +
+              '<button class="btn" type="button" id="prompt-copy">Copy</button>' +
+              '<span class="hint" id="prompt-hint"></span></div></div>' +
+              '<p class="feedback" id="prompt-feedback" aria-live="polite"></p>'
+            : "") +
+          '<div class="check"><strong>Check before you go on</strong><p>' + step.check + "</p></div>" +
+          (step.trouble && step.trouble.length
+            ? "<details><summary>If it fails</summary><ul>" + step.trouble.map((t) => "<li>" + t + "</li>").join("") + "</ul></details>"
+            : "") +
+          '<div class="nav">' +
+          '<button class="btn" type="button" id="back"' + (current === 0 ? " disabled" : "") + ">← Back</button>" +
+          '<button class="btn primary" type="button" id="next">' + nextLabel + " →</button>" +
+          "</div>";
+
+        document.getElementById("back").addEventListener("click", () => { if (current > 0) go(current - 1); });
+        document.getElementById("next").addEventListener("click", () => go(nextIndex));
+
+        if (step.prompt) {
+          const text = prompts[String(number)] || "";
+          const pre = document.getElementById("prompt-text");
+          const feedback = document.getElementById("prompt-feedback");
+          const openBtn = document.getElementById("prompt-open");
+          const copyBtn = document.getElementById("prompt-copy");
+          if (!text) {
+            pre.textContent = "The prompt could not be read. Open docs/christmas-in-new-york-runbook.md and copy the prompt from step " + number + ".";
+            openBtn.disabled = true;
+            copyBtn.disabled = true;
+            return;
+          }
+          pre.textContent = text;
+          if (text.includes("[")) document.getElementById("prompt-hint").textContent = "Fill in anything in [brackets] before you send it.";
+          openBtn.addEventListener("click", () => openInChat(text, feedback));
+          copyBtn.addEventListener("click", async () => {
+            feedback.textContent = (await copyPrompt(text))
+              ? "Copied. Paste it into Copilot Chat."
+              : "Could not copy. Select the prompt and copy it by hand.";
+          });
+        }
+      }
+
+      fetch("prompts.json")
+        .then((res) => (res.ok ? res.json() : {}))
+        .catch(() => ({}))
+        .then((data) => { prompts = data || {}; render(); });
+    })();
+  </script>
+</body>
+</html>

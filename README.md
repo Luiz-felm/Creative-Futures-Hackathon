@@ -7,7 +7,9 @@ Open the **Hackathon Welcome Hub** for an interactive overview of workflows, run
 
 ### Adding real starter templates
 
-Drop any project folder into `templates/<id>/` with a `template.json` manifest (`id`, `name`, `bestFor`, `stack`, `description`, `installCmd`, `launchCmd`, `port`, `readyUrl`). The Welcome Hub discovers templates, `.github/agents/*.agent.md`, and `.github/skills/*/SKILL.md` automatically.
+Drop any project folder into `templates/<id>/` with a `template.json` manifest (`id`, `name`, `order`, `bestFor`, `stack`, `description`, `screenshot`, `installCmd`, `launchCmd`, `port`, `readyUrl`). `screenshot` is an image file inside the template folder that the Welcome Hub shows as the card's cover. The Welcome Hub discovers templates, `.github/agents/*.agent.md`, and `.github/skills/*/SKILL.md` automatically.
+
+The **View your MicroStation model on Apple Vision Pro** template is a beginner tutorial rather than an app to build on: Launch it to be walked through modelling in MicroStation, synchronizing the DGN to an iTwin, and viewing it in Apple Vision Pro. Its full playbook is [`docs/christmas-in-new-york-runbook.md`](docs/christmas-in-new-york-runbook.md).
 
 ### Cesium ion MCP Server (pre-configured)
 
