@@ -344,7 +344,10 @@ function resolveVsCodeCli() {
     return cachedVsCodeCli;
   }
 
-  cachedVsCodeCli = { command: "code", prefixArgs: [], env: process.env, useShell: false };
+  // On macOS the `code` shell command is often not installed in PATH
+  const macCli = "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code";
+  const command = process.platform === "darwin" && existsSync(macCli) ? macCli : "code";
+  cachedVsCodeCli = { command, prefixArgs: [], env: process.env, useShell: false };
   return cachedVsCodeCli;
 }
 
