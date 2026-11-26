@@ -18,6 +18,19 @@ def diagnostic(error):
     return text.encode("utf-8", errors="replace")[:4096].decode("utf-8", errors="ignore")
 
 
+def gcs_origin(geom, gcs):
+    try:
+        geo = geom.GeoPoint()
+        status = gcs.LatLongFromUors(geo, geom.DPoint3d(0.0, 0.0, 0.0))
+        latitude, longitude = float(geo.latitude), float(geo.longitude)
+        if (status != geom.ReprojectStatus.eREPROJECT_Success
+                or not (math.isfinite(latitude) and math.isfinite(longitude))):
+            return {"gcsOriginError": "LatLongFromUors failed: {!r}".format(status)[:200]}
+        return {"gcsOriginLatLong": {"latitude": latitude, "longitude": longitude}}
+    except Exception as error:
+        return {"gcsOriginError": diagnostic(error)}
+
+
 def main():
     report = {
         "ok": False, "elementCount": 0, "has3dGraphic": False,
@@ -85,7 +98,14 @@ def main():
             report.update({
                 "ok": True, "has3dGraphic": True,
                 "rangeMeters": dict(zip(("x", "y", "z"), dimensions)),
+                "boundsMeters": {"low": [value / uor for value in low], "high": [value / uor for value in high]},
             })
+        # Reported for every job; only the reference tower below requires a GCS to pass.
+        gcs_type = next(getattr(module, "DgnGCS") for module in loaded.values() if hasattr(module, "DgnGCS"))
+        gcs = gcs_type.FromModel(model_ref, True)
+        report.update({"gcsPresent": gcs is not None, "gcsName": gcs.GetName() if gcs is not None else None})
+        if gcs is not None:
+            report.update(gcs_origin(loaded["MSPyBentleyGeom"], gcs))
         if len(system_ids) == len(system_names):
             overlap_pairs = []
             active = []
@@ -96,8 +116,6 @@ def main():
                         if len(overlap_pairs) < 20:
                             overlap_pairs.append({"first": record, "second": other})
                 active.append(record)
-            gcs_type = next(getattr(module, "DgnGCS") for module in loaded.values() if hasattr(module, "DgnGCS"))
-            gcs = gcs_type.FromModel(model_ref, True)
             view = dgn_file.GetViewGroups().GetActive().GetViewInfo(0)
             report.update({"systems": system_counts, "duplicateBounds": duplicates,
                            "overlapPairs": overlap_pairs, "gcsPresent": gcs is not None,

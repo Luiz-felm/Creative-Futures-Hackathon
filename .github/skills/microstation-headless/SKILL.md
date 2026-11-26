@@ -100,6 +100,10 @@ Architectural operations:
    native box primitives, overlaps, duplicates, GCS presence and view rotation,
    and exports reopened box ranges to `geometry-preview.json`. Range-based overlap
    tests apply to axis-aligned boxes, not arbitrary rotated or curved solids.
+   For every job, `verify.json` also reports `boundsMeters` (low/high corners),
+   `gcsPresent`, `gcsName` and, when a GCS exists, `gcsOriginLatLong`: the
+   latitude/longitude of design coordinates (0, 0, 0). Outside the reference
+   tower these fields are informational and do not affect `ok`.
    A Three.js preview reconstructed from those ranges is an inspection artifact,
    not a MicroStation render or proof of exact photometric appearance.
 
