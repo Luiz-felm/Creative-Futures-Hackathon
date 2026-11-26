@@ -13,9 +13,10 @@ MicroStation MCP exposes a live MicroStation session, through its Python API, to
 - Setup fails and the cause may be version, enablement, or tool discovery.
 
 ## When not to use
-- Modifying DGN files: follow the safe-operations guidance (backup, read-before-write, human review) instead.
-- Publishing DGN results to iModel, Mesh Export, or Cesium.
-- Participants without MicroStation 2026.2+ or without a Windows desktop: use the no-MicroStation fallback (sample DGN, iModel, or 3D Tiles data).
+- Generating or editing DGN files in headless batch mode without an open MicroStation UI or MCP server: use `microstation-headless` instead.
+- Modifying DGN files through an already-connected MCP session: follow the safe-operations guidance (`microstation-mcp-safe-operations`) instead.
+- Publishing DGN results to iModel, Mesh Export, or Cesium (`microstation-to-itwin-publish`).
+- Participants without MicroStation 2026+ or without a Windows desktop: use the no-MicroStation fallback (`no-microstation-fallback`) with sample DGN, iModel, or 3D Tiles data.
 - Adding other MCP servers (ion, docs, iTwin): use the MCP configuration skill.
 
 ## Workflow
@@ -28,7 +29,8 @@ MicroStation MCP exposes a live MicroStation session, through its Python API, to
 7. **Hand off.** Only after step 5 passes, move on to the feature. Route any DGN write through the safe-operations workflow.
 
 ## Decision rules
-- Gate passed (version, update, tools listed, read-only call works): continue with the MCP route.
+- MicroStation 2026 is installed on Windows, but MCP cannot be enabled or the workflow only needs batch DGN generation/editing: switch to `microstation-headless` (close any interactive MicroStation session first).
+- Version too old, no MicroStation licence, or not on Windows: switch to the fallback (`no-microstation-fallback`)e.
 - Version too old, no MicroStation licence, or no enable option visible: switch to the fallback. Give the participant a sample DGN, iModel, or 3D Tiles dataset, or an iTwin REST data path, and mark the MicroStation step as "not run" in the notes.
 - Server connects but the smoke test fails: report the tool listing and error text. Do not retry write tools to "test" them.
 

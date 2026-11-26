@@ -853,7 +853,7 @@
               </div>
               <div class="sk-ruled-copy">
                 <p class="sk-body-base t-body c-secondary" style="max-width: 62ch;">
-                  <span id="stat-skills">67</span> playbooks covering Spec Kit, Bentley iTwin Platform, CesiumJS, Cesium ion, StrataKit UI, and MicroStation MCP—automatically loaded by GitHub Copilot when relevant.
+                  <span id="stat-skills">62</span> playbooks covering Spec Kit, Bentley iTwin Platform, CesiumJS, Cesium ion, StrataKit UI, and MicroStation (MCP &amp; headless)—automatically loaded by GitHub Copilot when relevant.
                 </p>
                 <button class="sk-anchor" type="button" data-scroll="welcome-skills">Browse skills →</button>
               </div>
@@ -869,6 +869,19 @@
                   <span id="stat-agents">4</span> named Copilot agents that help you pick a starter template, turn an idea or Miro export into a confirmed PRD and spec, wire Bentley iTwin and CesiumJS, and keep StrataKit UI clean.
                 </p>
                 <button class="sk-anchor" type="button" data-scroll="welcome-agents">Meet the agents →</button>
+              </div>
+            </li>
+
+            <li class="sk-ruled-row sk-ruled-item">
+              <div style="display: flex; align-items: center; gap: var(--stratakit-space-300);">
+                <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="#sk-globe"></use></svg>
+                <h3 class="sk-title-base t-subtitle">MCP servers</h3>
+              </div>
+              <div class="sk-ruled-copy">
+                <p class="sk-body-base t-body c-secondary" style="max-width: 62ch;">
+                  <span id="stat-mcps">1</span> connected MCP server (Cesium ion) plus MicroStation MCP support—so Copilot can search your 3D assets, monitor tiling, import iModels, and work with live CAD data directly from chat.
+                </p>
+                <button class="sk-anchor" type="button" data-scroll="welcome-mcps">Browse MCP servers →</button>
               </div>
             </li>
           </ul>
@@ -1015,6 +1028,20 @@
         </div>
       </section>
 
+      <!-- MCP servers -->
+      <section id="welcome-mcps" class="sk-page-grid" aria-labelledby="mcps-heading">
+        <div class="sk-section-rule" aria-hidden="true"></div>
+        <div class="sk-rail">
+          <h2 id="mcps-heading" class="sk-title-base t-title">MCP servers</h2>
+        </div>
+        <div class="sk-content">
+          <p class="sk-body-base t-lead c-secondary" style="max-width: 58ch;">
+            Model Context Protocol servers connect GitHub Copilot directly to live tools and data. To activate workspace MCPs: trust this folder, open <strong>Chat: Open Customizations → MCP Servers</strong> to sign in, then run a read-only test prompt.
+          </p>
+          <ul id="mcps-grid" class="sk-card-grid"></ul>
+        </div>
+      </section>
+
     </div>
   </main>
 
@@ -1031,7 +1058,7 @@
     <p id="overwrite-msg" class="sk-body-base t-body c-secondary"></p>
     <div class="sk-dialog-actions">
       <button id="overwrite-cancel" class="sk-btn sk-btn-outline" type="button">Cancel</button>
-      <button id="overwrite-confirm" class="sk-btn sk-btn-solid" type="button">Replace app/</button>
+      <button id="overwrite-confirm" class="sk-btn sk-btn-solid" type="button">ReplamcpServers: [], ce app/</button>
     </div>
   </dialog>
 
@@ -1184,7 +1211,13 @@
           const json = await res.json();
           if (json.launcher) {
             state.launcherConnected = true;
-            state.data = json.data;
+            state.data = {
+              ...(window.__HACKATHON_DATA__ || {}),
+              ...json.data,
+              mcpServers: Array.isArray(json.data.mcpServers)
+                ? json.data.mcpServers
+                : (window.__HACKATHON_DATA__?.mcpServers || []),
+            };
             state.running = json.running || {};
             $("footer-status").textContent = "Launcher ready";
             renderAll();
@@ -1364,10 +1397,112 @@
 
       function renderStats() {
         const agents = visibleAgents();
+        const mcps = Array.isArray(state.data.mcpServers) ? state.data.mcpServers : [];
         $("stat-templates").textContent = String(state.data.templates.length);
         $("stat-agents").textContent = String(agents.length);
         $("agents-caption-count").textContent = String(agents.length);
         $("stat-skills").textContent = String(state.data.skills.length);
+        $("stat-mcps").textContent = String(mcps.length);
+      }
+
+      const MCP_CATALOG = {
+        cesiumIon: {
+          title: "Cesium ion MCP",
+          icon: "#sk-globe",
+          description:
+            "Search your Cesium ion assets, check tiling status, upload data with the in-chat importer, import Bentley iModels, and query BIM/CAD asset elements.",
+          prompts: [
+            {
+              text: "List my Cesium ion assets and show their types and tiling status.",
+              attachFile: ".github/skills/cesium-ion-assets-and-mcp/SKILL.md",
+            },
+            {
+              text: "Find my Cesium ion 3D Tiles assets and help me load one into my viewer.",
+              attachFile: ".github/skills/cesium-ion-assets-and-mcp/SKILL.md",
+            },
+            {
+              text: "Upload a new 3D dataset to Cesium ion using the asset importer.",
+              attachFile: ".github/skills/cesium-ion-assets-and-mcp/SKILL.md",
+            },
+          ],
+        },
+      };
+
+      function buildMcpPromptsList(prompts, title) {
+        const wrap = document.createElement("div");
+        wrap.style.cssText = "display:flex;flex-direction:column;gap:var(--stratakit-space-200);margin-top:auto;";
+        for (const item of prompts) {
+          const row = document.createElement("div");
+          row.className = "sk-prompt sk-prompt-full";
+          row.innerHTML = `
+            <span>"${escapeHtml(item.text)}"</span>
+            <button class="sk-btn sk-btn-outline js-chat-mcp" type="button" aria-label="Open in Chat: ${escapeHtml(item.text)} (${escapeHtml(title)})">
+              <svg class="sk-icon" aria-hidden="true"><use href="#sk-ai-chat"></use></svg>
+              Open in Chat
+            </button>
+          `;
+          row.querySelector(".js-chat-mcp").addEventListener("click", () =>
+            openInChat({
+              prompt: item.text,
+              mode: item.mode || "agent",
+              attachFile: item.attachFile || "",
+            }),
+          );
+          wrap.appendChild(row);
+        }
+        return wrap;
+      }
+
+      function renderMcps() {
+        const grid = $("mcps-grid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        const configured = Array.isArray(state.data.mcpServers) ? state.data.mcpServers : [];
+
+        for (const srv of configured) {
+          const meta = MCP_CATALOG[srv.id] || {
+            title: srv.id,
+            icon: "#sk-globe",
+            description: "Connected MCP server ready for use in Copilot Chat.",
+            prompts: [
+              { text: `Verify that the ${srv.id} MCP server is connected with a read-only check.` },
+            ],
+          };
+          const li = document.createElement("li");
+          li.className = "sk-agent-card";
+          li.innerHTML = `
+            <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="${meta.icon}"></use></svg>
+            <h3 class="sk-title-base t-card-title">${escapeHtml(meta.title)}</h3>
+            <p class="sk-body-base t-body c-secondary">${escapeHtml(meta.description)}</p>
+          `;
+          li.appendChild(buildMcpPromptsList(meta.prompts, meta.title));
+          grid.appendChild(li);
+        }
+
+        const mstnTitle = "MicroStation MCP";
+        const mstnLi = document.createElement("li");
+        mstnLi.className = "sk-agent-card";
+        mstnLi.innerHTML = `
+          <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="#sk-window"></use></svg>
+          <h3 class="sk-title-base t-card-title">${escapeHtml(mstnTitle)}</h3>
+          <p class="sk-body-base t-body c-secondary">Connects Copilot to a live MicroStation 2026.2+ session through its Python API. No MicroStation installed? Copilot can fall back to sample iModels instead.</p>
+        `;
+        mstnLi.appendChild(
+          buildMcpPromptsList(
+            [
+              {
+                text: "/microstation-mcp-setup Help me check and connect MicroStation MCP.",
+                attachFile: ".github/skills/microstation-mcp-setup/SKILL.md",
+              },
+              {
+                text: "Inspect the active MicroStation DGN file info, models, and levels (read-only).",
+                attachFile: ".github/skills/microstation-mcp-safe-operations/SKILL.md",
+              },
+            ],
+            mstnTitle,
+          ),
+        );
+        grid.appendChild(mstnLi);
       }
 
       function renderAgents() {
@@ -1544,6 +1679,7 @@
         renderTemplates();
         renderSkillFilters();
         renderSkillsList();
+        renderMcps();
       }
 
       renderAll();

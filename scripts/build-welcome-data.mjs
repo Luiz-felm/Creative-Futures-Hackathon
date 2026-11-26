@@ -174,10 +174,33 @@ function readForkedApp(repoRoot) {
   };
 }
 
+function readMcpServers(repoRoot) {
+  const candidates = [".mcp.json", join(".github", "mcp.json")];
+  for (const rel of candidates) {
+    const filePath = join(repoRoot, rel);
+    if (!existsSync(filePath)) continue;
+    try {
+      const parsed = JSON.parse(readFileSync(filePath, "utf8"));
+      const entries = parsed?.mcpServers && typeof parsed.mcpServers === "object" ? parsed.mcpServers : {};
+      return Object.entries(entries).map(([id, cfg]) => ({
+        id,
+        type: cfg?.type || (cfg?.url ? "http" : "stdio"),
+        url: cfg?.url || null,
+        command: cfg?.command || null,
+        source: rel.replace(/\\/g, "/"),
+      }));
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
+
 export function collectWelcomeData(repoRoot = REPO_ROOT) {
   const agents = readAgents(repoRoot);
   const skills = readSkills(repoRoot);
   const templates = readTemplates(repoRoot);
+  const mcpServers = readMcpServers(repoRoot);
   const forkedApp = readForkedApp(repoRoot);
   const hasPrd = existsSync(join(repoRoot, "PRD.md"));
 
@@ -188,6 +211,7 @@ export function collectWelcomeData(repoRoot = REPO_ROOT) {
     agents,
     skills,
     templates,
+    mcpServers,
   };
 }
 
@@ -202,6 +226,6 @@ export function writeWelcomeDataFile(repoRoot = REPO_ROOT) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const data = writeWelcomeDataFile(REPO_ROOT);
   console.log(
-    `[welcome-data] Generated welcome-data.js (${data.agents.length} agents, ${data.skills.length} skills, ${data.templates.length} templates)`,
+    `[welcome-data] Generated welcome-data.js (${data.agents.length} agents, ${data.skills.length} skills, ${data.templates.length} templates, ${data.mcpServers.length} MCP servers)`,
   );
 }

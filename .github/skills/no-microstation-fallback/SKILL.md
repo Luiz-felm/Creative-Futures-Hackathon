@@ -1,19 +1,20 @@
 ---
 name: no-microstation-fallback
-description: Provides substitute data and steps for a hackathon participant who lacks MicroStation (or cannot enable the MicroStation MCP server) so a DGN-based feature can still run. Covers sample iModels from the iTwin Platform, iTwin REST reads, existing 3D Tiles such as Cesium OSM Buildings, and stubbed MCP steps. Use when a feature expects a DGN file, MicroStation MCP tools, or MicroStation output, and the participant has no MicroStation 2026.2+ install or license. Not for setting up MicroStation or the MCP server itself, and not for building the DGN-to-iModel pipeline.
+description: Provides substitute data and steps for a hackathon participant who lacks MicroStation (cannot use MicroStation MCP or headless MicroStation) so a DGN-based feature can still run. Covers sample iModels from the iTwin Platform, iTwin REST reads, existing 3D Tiles such as Cesium OSM Buildings, and stubbed MicroStation steps. Use when a feature expects a DGN file, MicroStation MCP tools, headless MicroStation, or MicroStation output, and the participant has no licensed MicroStation 2026+ install on Windows. Not for setting up MicroStation MCP or headless MicroStation, and not for building the DGN-to-iModel pipeline.
 ---
 
 # No-MicroStation Fallback
 
-Some hackathon features assume a MicroStation design file (DGN) and the MicroStation MCP server. Not every participant has MicroStation 2026.2 or later. This skill keeps the feature runnable by swapping the MicroStation-dependent step for a data source or a stub that produces the same downstream shape. It does not change the feature's required outputs.
+Some hackathon features assume a MicroStation design file (DGN) and either the MicroStation MCP server or headless MicroStation (`microstation-headless`). Not every participant has a licensed MicroStation 2026+ installation on Windows. This skill keeps the feature runnable by swapping the MicroStation-dependent step for a data source or a stub that produces the same downstream shape. It does not change the feature's required outputs.
 
 ## When to use
-- The spec or plan names a DGN file, MicroStation, or MicroStation MCP tools as an input or step.
-- The participant has no MicroStation 2026.2+ install, or the MCP server cannot be enabled.
-- The team needs a demo before a MicroStation license or MCP access is available.
+- The spec or plan names a DGN file, MicroStation, MicroStation MCP tools, or headless MicroStation as an input or step.
+- The participant has no licensed MicroStation 2026+ install on Windows, or neither MCP nor `microstation-headless` can run.
+- The team needs a demo before a MicroStation license is available.
 
 ## When not to use
-- The participant has MicroStation and the MCP working: follow the MicroStation-specific skill instead.
+- The participant has MicroStation 2026 installed on Windows and MCP is working: follow `microstation-mcp-setup` and `microstation-mcp-safe-operations`.
+- The participant has MicroStation 2026 installed on Windows (with PowerPlatform Python and CONNECTION Client signed in) and only lacks MCP access: use `microstation-headless` instead of falling back to mock data.
 - The feature only needs iTwin or Cesium data with no DGN step: do not apply this skill.
 - Real DGN edits must be validated against a real design file: a fallback is not a substitute for that validation.
 

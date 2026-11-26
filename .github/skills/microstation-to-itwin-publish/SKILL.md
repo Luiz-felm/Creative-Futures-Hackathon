@@ -8,14 +8,14 @@ description: Publishes a MicroStation DGN design file into a Bentley iTwin iMode
 Turns a DGN design file into an iModel by synchronization, then exposes the iModel as 3D Tiles through Mesh Export so a CesiumJS viewer can stream it. The end-to-end route (DGN → iModel → Mesh Export → Cesium) has **not been validated by the organizer**. Each API step below was checked against developer.bentley.com or the iTwin CLI repo, but the chaining and the CLI flags were not run end to end. Organizer validation is required before relying on it.
 
 ## When to use
-- A DGN (or a result exported from MicroStation) must appear in an iTwin viewer or a CesiumJS scene.
+- A DGN (created interactively, via `microstation-mcp-safe-operations`, or via `microstation-headless`) must appear in an iTwin viewer or a CesiumJS scene.
 - You need to create or update an iModel from DGN files via iTwin Synchronization.
 - You need a `tileset.json` URL for an iModel's geometry.
 
 ## When not to use
 - The participant has no DGN and no MicroStation: use the no-MicroStation fallback (sample iModel or 3D Tiles).
 - The source is already a Cesium ion asset or a 3D Tiles tileset: load it directly with the 3D Tiles skill.
-- Editing or saving DGN files through MicroStation MCP: out of scope here.
+- Generating, editing, or saving DGN files locally via MicroStation MCP (`microstation-mcp-safe-operations`) or headless MicroStation (`microstation-headless`): out of scope here.
 
 ## Workflow
 1. **Get a token.** Use a service application with client credentials against `https://ims.bentley.com/connect/token`, scope `itwin-platform`, `grant_type=client_credentials`. Read `CLIENT_ID` and `CLIENT_SECRET` from environment variables only.

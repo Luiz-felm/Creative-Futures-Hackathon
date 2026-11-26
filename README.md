@@ -9,6 +9,14 @@ Open the **Hackathon Welcome Hub** for an interactive overview of workflows, run
 
 Drop any project folder into `templates/<id>/` with a `template.json` manifest (`id`, `name`, `bestFor`, `stack`, `description`, `installCmd`, `launchCmd`, `port`, `readyUrl`). The Welcome Hub discovers templates, `.github/agents/*.agent.md`, and `.github/skills/*/SKILL.md` automatically.
 
+### Cesium ion MCP Server (pre-configured)
+
+This workspace includes [`.mcp.json`](.mcp.json) pre-configured with the hosted [Cesium ion MCP Server](https://cesium.com/learn/ion/mcp/) (`https://mcp.ion.cesium.com`) so GitHub Copilot (in VS Code and Copilot CLI) can search your ion assets, check tiling jobs, upload data, import Bentley iModels, and query BIM/CAD asset elements directly from chat:
+
+1. Trust this workspace when prompted by VS Code or Copilot CLI.
+2. In VS Code, open **Chat: Open Customizations → MCP Servers** (or run **`MCP: List Servers`**), select **`cesiumIon`**, and authenticate with your [Cesium ion account](https://ion.cesium.com/signup) (the free Community plan works) via OAuth 2.0.
+3. Test it in Copilot Chat with: `"List my Cesium ion assets."`
+
 ---
 
 ## Quick reference: Choose your workflow
@@ -179,13 +187,14 @@ This section is dedicated to your AI agent. It contains a quick reference for th
 | Check Google 3D Tiles quotas, profile performance, or clean up viewer resources and tile memory | [`cesium-google-tiles-quota-guard`](.github/skills/cesium-google-tiles-quota-guard/SKILL.md), [`cesium-perf-budget-profiling`](.github/skills/cesium-perf-budget-profiling/SKILL.md), [`cesium-resource-cleanup`](.github/skills/cesium-resource-cleanup/SKILL.md), [`3d-tile-memory-lifecycle`](.github/skills/3d-tile-memory-lifecycle/SKILL.md) |
 | Choose an XR approach or integrate Unreal or native visionOS | [`xr-path-chooser`](.github/skills/xr-path-chooser/SKILL.md), [`unreal-itwin-setup`](.github/skills/unreal-itwin-setup/SKILL.md), [`native-cesium-bridge-visionos`](.github/skills/native-cesium-bridge-visionos/SKILL.md) |
 
-### StrataKit UI and MicroStation MCP
+### StrataKit UI and MicroStation
 
 | Need | Skill |
 | --- | --- |
 | Set up StrataKit, build a viewer shell, or review accessibility | [`stratakit-usage`](.github/skills/stratakit-usage/SKILL.md), [`stratakit-viewer-shell`](.github/skills/stratakit-viewer-shell/SKILL.md), [`ui-review-accessibility`](.github/skills/ui-review-accessibility/SKILL.md) |
 | Find a Bentley MCP server or configure one in Copilot | [`bentley-mcp-catalog`](.github/skills/bentley-mcp-catalog/SKILL.md), [`mcp-config-for-copilot`](.github/skills/mcp-config-for-copilot/SKILL.md) |
 | Connect to MicroStation or safely edit a DGN through MCP | [`microstation-mcp-setup`](.github/skills/microstation-mcp-setup/SKILL.md), [`microstation-mcp-safe-operations`](.github/skills/microstation-mcp-safe-operations/SKILL.md) |
+| Generate or edit native DGNs with headless MicroStation (no MCP required) | [`microstation-headless`](.github/skills/microstation-headless/SKILL.md) |
 | Publish a DGN to an iModel or continue without MicroStation | [`microstation-to-itwin-publish`](.github/skills/microstation-to-itwin-publish/SKILL.md), [`no-microstation-fallback`](.github/skills/no-microstation-fallback/SKILL.md) |
 
 </details>

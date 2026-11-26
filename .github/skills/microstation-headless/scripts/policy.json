@@ -1,0 +1,65 @@
+{
+  "version": "1",
+  "derivedFrom": "MicroStation headless qualification",
+  "limits": {
+    "maxSourceBytes": 262144,
+    "maxAstNodes": 50000,
+    "maxDepth": 64,
+    "maxStringLiteral": 1000,
+    "maxPowExponent": 64
+  },
+  "runtimeModules": [
+    "MSPyBentley", "MSPyBentleyGeom", "MSPyECObjects", "MSPyDgnPlatform",
+    "MSPyDgnView", "MSPyMstnPlatform", "math"
+  ],
+  "nativeNames": [
+    "BaseGCS", "DgnGCS", "DgnMaterial", "MaterialManager", "MaterialId",
+    "PaletteInfo", "IMaterialPropertiesExtension", "BSIRect", "ViewInfo", "StandardView"
+  ],
+  "injectedNames": {
+    "MSPyBentley": ["BentleyStatus"],
+    "MSPyBentleyGeom": [
+      "DPoint2d", "DPoint3d", "DPoint3dArray", "DVec3d", "DRange3d", "DSegment3d",
+      "DEllipse3d", "RotMatrix", "DgnBoxDetail", "DgnConeDetail", "DgnSphereDetail",
+      "DgnTorusPipeDetail", "DgnExtrusionDetail", "DgnRotationalSweepDetail",
+      "DgnRuledSweepDetail", "ISolidPrimitive", "ICurvePrimitive", "CurveVector",
+      "CurveVectorPtrArray", "MSBsplineSurface"
+    ],
+    "MSPyDgnPlatform": [
+      "EditElementHandle", "DraftingElementSchema", "ElementPropertiesSetter",
+      "ISolidKernelEntityPtrArray", "ISubEntityPtrArray", "LEVEL_NULL_CODE", "LEVEL_NULL_ID"
+    ],
+    "MSPyMstnPlatform": ["SolidUtil"],
+    "math": ["pi", "sin", "cos", "sqrt", "atan2", "hypot"]
+  },
+  "allowedAttributes": [
+    "From", "FromCenterRadiusXY", "InitFromCenterAndSize", "CreateDgnBox",
+    "CreateDgnCone", "CreateDgnSphere", "CreateDgnTorusPipe", "CreateDgnExtrusion",
+    "CreateDgnRotationalSweep", "CreateDgnRuledSweep", "CreateLinear",
+    "CreateRectangle", "CreateDisk", "CreateLine", "CreateArc", "CreateBsplineCurve",
+    "CreateFromPolesAndOrder", "CreateRuled", "CreateRotationalSweep", "Add", "append",
+    "ToElement", "AddToModel", "GetElementId", "IsValid", "Create", "Modify",
+    "Convert", "BodyFromSolidPrimitive", "BodyFromCurveVector", "BodyFromSweep",
+    "BodyFromLoft", "BodyToElement", "BooleanUnion", "BooleanSubtract",
+    "BooleanIntersect", "BlendEdges", "ChamferEdges", "ChamferMode", "eLength",
+    "HollowFaces", "ThickenSheet", "SweepBody", "OffsetFaces", "GetBodyEdges",
+    "GetBodyFaces", "EvaluateEdge", "EvaluateFace", "GetEntityRange",
+    "ComputeFacetedPrincipalMoments", "SetColor", "Apply", "eSUCCESS",
+    "GetDgnFile", "GetLevelCache", "CreateLevel", "GetLevelByName", "GetLevelId",
+    "SetLevel", "SetTransparency", "Write",
+    "InitFromWellKnownText", "CreateGCS", "ToModel", "FromModel", "GetName",
+    "GetManager", "SetName", "GetPalette", "Init", "GetDocument", "GetMoniker",
+    "ePALETTETYPE_Dgn", "GetSettings", "SetIsPBRMaterial", "SetBaseColor",
+    "GetPBRSettings", "SetHasBaseColor", "SetRoughness", "SetMetalInsulatorRatio",
+    "SaveMaterial", "Cast", "GetHandler", "AddMaterialAttachment",
+    "GetDgnModel", "GetViewGroups", "GetActive", "SetViewInfo", "SetGeometry",
+    "FromRowValues", "eTop", "WriteImmediatelyToFile",
+    "eBOUNDARY_TYPE_Open", "eBOUNDARY_TYPE_Outer", "eBOUNDARY_TYPE_Inner",
+    "eBOUNDARY_TYPE_ParityRegion", "x", "y", "z", "low", "high"
+  ],
+  "deniedAttributes": [
+    "SendKeyin", "SendKeyinToPython", "SendCommand", "CreateNew", "DoSaveTo",
+    "DoSaveAs", "ProcessChanges", "CreateDgnAttachment", "CreateRasterAttachment",
+    "LoadDgnFile", "OpenDgnFile", "Export", "Print"
+  ]
+}

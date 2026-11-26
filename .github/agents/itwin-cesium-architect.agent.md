@@ -23,3 +23,4 @@ Consult the relevant skills under `.github/skills/` before writing integration c
 2. Keep secrets and tokens out of git (`.env` + `.env.example`, public-only ion scopes, backend proxy when a client secret is needed).
 3. Respect the confirmed `PRD.md` and work inside `app/` when the team has forked a starter template.
 4. Always verify cleanup of Cesium viewers/tilesets/handlers and guard Google 3D Tiles quotas when applicable.
+5. For interactive Cesium ion asset discovery, tiling checks, iModel imports, and BIM/CAD element queries during development, use the workspace's pre-configured `cesiumIon` MCP server (`.mcp.json` → `https://mcp.ion.cesium.com`, OAuth sign-in) per `cesium-ion-assets-and-mcp`, while keeping app runtime code on REST/`IonResource`.

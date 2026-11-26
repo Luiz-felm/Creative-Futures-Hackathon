@@ -13,6 +13,7 @@ MicroStation's MCP server lets an AI agent read and write a DGN file through the
 - A reusable Python script should be produced from an MCP-driven change.
 
 ## When not to use
+- Generating or editing DGN files in headless batch mode without MCP: use `microstation-headless` (which enforces its own AST allow-list, runtime audit hook, isolated job folders, and reopen verification).
 - Enabling, configuring or checking the MCP server (out of scope here).
 - Read-only queries that change nothing. Still follow step 1 and step 3, but skip the backup.
 - Publishing DGN results to iModels, Mesh Export or Cesium.

@@ -26,7 +26,7 @@ Keep the conversation friendly, collaborative, and hackathon-paced. Never overwh
   - A Reality Data explorer combining point clouds, photogrammetry meshes, or Gaussian splats with guided saved-view tours (`itwin-reality-data-to-cesium`, `itwin-saved-views-camera`).
   - A BIM/CAD element search & highlight app that filters walls, doors, or spaces and flies the camera straight to matches (`cesium-bim-element-queries`, `cesiumjs-3d-tiles`, `cesiumjs-camera`).
   - An infrastructure KPI & analytics dashboard powered by iModel element properties and OData reporting (`itwin-insights-dashboard-data`, `stratakit-usage`).
-  - A live CAD-to-digital-twin workflow using MicroStation MCP—or sample iModels if they don't have MicroStation installed (`microstation-mcp-setup`, `microstation-to-itwin-publish`, `no-microstation-fallback`).
+  - A live or headless CAD-to-digital-twin workflow using MicroStation MCP or headless MicroStation—or sample iModels if they don't have MicroStation installed (`microstation-mcp-setup`, `microstation-headless`, `microstation-to-itwin-publish`, `no-microstation-fallback`).
   - Always tailor and verify examples against the actual `.github/skills/` present in the repo.)
 
 ### 2. Explore the essentials (iteratively)
