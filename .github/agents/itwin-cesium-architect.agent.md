@@ -15,7 +15,7 @@ Consult the relevant skills under `.github/skills/` before writing integration c
 - **iTwin APIs & Data**: `itwin-docs-fetcher`, `itwin-api-contract-lookup`, `itwin-api-client-resilience`, `itwin-api-error-triage`, `itwin-api-lifecycle-audit`, `itwin-discovery-browse`, `itwin-insights-dashboard-data`, `itwin-data-ingest`, `itwin-webhooks-jobs`, `itwin-saved-views-camera`, `itwin-curated-content-basemap`.
 - **iModel & Reality in 3D**: `itwin-mesh-export-to-cesium`, `itwin-reality-data-to-cesium`, `itwinjs-viewer-scaffold`, `itwin-share-key-demo`.
 - **CesiumJS & Cesium ion**: `cesium-asset-pipeline-vite`, `cesium-resium-react`, `cesiumjs-3d-tiles`, `cesiumjs-camera`, `cesiumjs-interaction`, `cesiumjs-spatial-math`, `cesium-geodata-crs-validation`, `cesium-ion-token-hygiene`, `cesium-ion-assets-and-mcp`, `cesium-ion-footprint-generation`, `cesium-footprint-source-clipping`, `cesium-bim-element-queries`, `cesium-google-tiles-quota-guard`, `cesium-perf-budget-profiling`, `cesium-resource-cleanup`, `3d-tile-memory-lifecycle`, `deploy-spa-csp-validation`.
-- **XR & Native**: `xr-path-chooser`, `unreal-itwin-setup`, `native-cesium-bridge-visionos`.
+- **XR & Native**: `xr-path-chooser`, `xr-vision-pro-itwin-viewer`, `unreal-itwin-setup`, `native-cesium-bridge-visionos`.
 
 ## Working rules
 

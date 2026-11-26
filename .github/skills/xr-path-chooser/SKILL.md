@@ -23,7 +23,8 @@ This skill helps you pick one implementation path for an XR (VR/AR/MR) request b
    | Target | Path |
    |---|---|
    | Meta Quest / standalone VR or MR headset | A (Unity) or C (WebXR) |
-   | Apple Vision Pro | D (native visionOS) |
+   | Apple Vision Pro, to view an iModel | D1 (prebuilt iTwin Viewer) |
+   | Apple Vision Pro, custom app | D2 (native visionOS) |
    | Windows PC with Unreal Engine 5.6 | B (Unreal) |
    | Any browser with a headset | C (three.js WebXR) |
 2. **Record the data source**: iModel (via Mesh Export to a `tileset.json` SAS URL), Google/Cesium ion 3D Tiles, or reality data. All of these reach XR as 3D Tiles or glTF; choose the renderer that streams 3D Tiles.
@@ -31,7 +32,8 @@ This skill helps you pick one implementation path for an XR (VR/AR/MR) request b
    - **Path A: Unity (Quest/MR)**. Use Cesium for Unity when the team wants Unity and Quest. Cesium's product page lists Quest 2 and Quest Pro as supported VR platforms. Cesium for Unity also has a Magic Leap 2 tutorial and Purdue's CollabXR uses it on Meta Quest and Vision Pro. Use Unity's XR setup (OpenXR and the Meta XR package) for input and rig; exact package names: unverified, check Meta's and Unity's current docs.
    - **Path B: Unreal**. Use the iTwin for Unreal plugin only when the team already works in Unreal. Its installation docs cover Unreal Engine 5.6, Windows 11 (Mac "in development") and a Native iTwin App with redirect `http://127.0.0.1:3000/signin-callback`. Its docs list only iModels and saved views (Reality Data via Blueprints), and say nothing about VR or Quest, so treat headset output as unsupported and verify on hardware first. Cesium for Unreal is a separate plugin; its VR support is unverified.
    - **Path C: Browser WebXR with three.js**. Use three.js (its WebXR `VRButton`/`ARButton` path) with `3d-tiles-renderer` (npm package, NASA-AMMOS, Apache-2.0) to stream 3D Tiles. It supports Three.js, Babylon.js and PlayCanvas. Do not build this on CesiumJS. Confirm the WebXR example in the 3DTilesRendererJS repo before copying it (unverified in this session).
-   - **Path D: visionOS native**. The reference implementation (iTwin XR 2.0, visionOS 26, Apple Vision Pro 2) uses cesium-native compiled for visionOS, wrapped in Objective-C++ and Swift, rendered with RealityKit. Use the native bridge pattern and `ImmersiveSpace` (see the native cesium bridge candidate, C15). This is the only path verified on real headset hardware in the references.
+   - **Path D1: prebuilt iTwin Viewer on Vision Pro (default for Vision Pro)**. If the goal is to see an iModel on the headset, do not build anything. Publish the model to an iTwin, install the iTwin Viewer from TestFlight, sign in and open it. Follow `xr-vision-pro-itwin-viewer`. The model must be geolocated at the source, because the viewer has no manual placement.
+   - **Path D2: visionOS native**. Choose this only when the team needs its own visionOS app. The reference implementation (iTwin XR 2.0, visionOS 26, Apple Vision Pro 2) uses cesium-native compiled for visionOS, wrapped in Objective-C++ and Swift, rendered with RealityKit. Use the native bridge pattern and `ImmersiveSpace` (see `native-cesium-bridge-visionos`). Paths D1 and D2 are the only ones verified on real headset hardware in the references.
 4. **Write the decision down** in the spec or plan (device, engine, data path, auth path, limitation). Keep it to one page.
 5. **Scaffold only the chosen path.** Do not mix engines in one feature. If a CesiumJS web viewer is also required, keep it as a separate flat app.
 6. **Confirm the data path** with the mesh export or 3D Tiles source before writing any XR rendering code. XR rendering bugs are usually data or georeferencing bugs.
@@ -50,7 +52,8 @@ This skill helps you pick one implementation path for an XR (VR/AR/MR) request b
 - Write the decision record (device, engine, data path, auth path) and check that it names the CesiumJS limitation when a CesiumJS viewer was originally requested.
 - For Unity: the project builds for the Android (Quest) target and the scene loads one 3D Tiles tileset on device.
 - For three.js: `navigator.xr?.isSessionSupported('immersive-vr')` returns true on the target browser and the tileset renders inside the session.
-- For visionOS: the app enters the `ImmersiveSpace` on an Apple Vision Pro device and tiles load without a RealityKit assertion.
+- For the prebuilt viewer (D1): the model opens on an Apple Vision Pro at the right place and rests on the ground.
+- For visionOS native (D2): the app enters the `ImmersiveSpace` on an Apple Vision Pro device and tiles load without a RealityKit assertion.
 - For Unreal: the plugin loads one iModel in the editor on Windows 11 with UE 5.6 before any VR work.
 
 ## Sources

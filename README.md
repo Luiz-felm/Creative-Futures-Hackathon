@@ -186,6 +186,7 @@ This section is dedicated to your AI agent. It contains a quick reference for th
 | Automate ion **Suggest Polygon**, use an existing footprint, or query ion BIM elements | [`cesium-ion-footprint-generation`](.github/skills/cesium-ion-footprint-generation/SKILL.md), [`cesium-footprint-source-clipping`](.github/skills/cesium-footprint-source-clipping/SKILL.md), [`cesium-bim-element-queries`](.github/skills/cesium-bim-element-queries/SKILL.md) |
 | Check Google 3D Tiles quotas, profile performance, or clean up viewer resources and tile memory | [`cesium-google-tiles-quota-guard`](.github/skills/cesium-google-tiles-quota-guard/SKILL.md), [`cesium-perf-budget-profiling`](.github/skills/cesium-perf-budget-profiling/SKILL.md), [`cesium-resource-cleanup`](.github/skills/cesium-resource-cleanup/SKILL.md), [`3d-tile-memory-lifecycle`](.github/skills/3d-tile-memory-lifecycle/SKILL.md) |
 | Choose an XR approach or integrate Unreal or native visionOS | [`xr-path-chooser`](.github/skills/xr-path-chooser/SKILL.md), [`unreal-itwin-setup`](.github/skills/unreal-itwin-setup/SKILL.md), [`native-cesium-bridge-visionos`](.github/skills/native-cesium-bridge-visionos/SKILL.md) |
+| View an iModel on Apple Vision Pro with the prebuilt iTwin Viewer | [`xr-vision-pro-itwin-viewer`](.github/skills/xr-vision-pro-itwin-viewer/SKILL.md) |
 
 ### StrataKit UI and MicroStation
 
