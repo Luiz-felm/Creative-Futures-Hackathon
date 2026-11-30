@@ -1,29 +1,22 @@
 # Creative Futures Hackathon
 
-Open the **Hackathon Welcome Hub** for an interactive overview of workflows, runnable starter templates (**Launch** & **Fork to `app/`**), custom Copilot agents, and all project skills—no terminal commands required:
+## Summary
 
-- **In VS Code (recommended):** Trust the workspace and allow automatic tasks when opening the folder (or run task **Hackathon: Open Welcome Hub**)—this starts the local launcher and opens **`http://localhost:4173`** automatically inside VS Code's **Simple Browser** for 1-click **Launch** and **Fork**.
-- **Standalone HTML (offline):** Open [`welcome.html`](welcome.html) directly in any browser (copies ready-to-paste Copilot Chat prompts when the local launcher isn't running).
+This repository is the starter kit and AI-assisted workspace for the **Creative Futures Hackathon**, designed for building apps with the **Bentley iTwin Platform**, **CesiumJS / Cesium ion**, **StrataKit**, and **MicroStation**. It bundles runnable starter templates, custom GitHub Copilot agents, domain-specific skills, and a guided Spec-Driven Development workflow so you can go from an idea to a working demo without wrestling with setup or terminal commands.
 
-### Adding real starter templates
+## Quickstart
 
-Drop any project folder into `templates/<id>/` with a `template.json` manifest (`id`, `name`, `order`, `bestFor`, `stack`, `description`, `screenshot`, `installCmd`, `launchCmd`, `port`, `readyUrl`). `screenshot` is an image file inside the template folder that the Welcome Hub shows as the card's cover. The Welcome Hub discovers templates, `.github/agents/*.agent.md`, and `.github/skills/*/SKILL.md` automatically.
-
-The **View your MicroStation model on Apple Vision Pro** template is a beginner tutorial rather than an app to build on: Launch it to be walked through modelling in MicroStation, synchronizing the DGN to an iTwin, and viewing it in Apple Vision Pro. Its full playbook is [`docs/christmas-in-new-york-runbook.md`](docs/christmas-in-new-york-runbook.md).
-
-### Cesium ion MCP Server (pre-configured)
-
-This workspace includes [`.mcp.json`](.mcp.json) pre-configured with the hosted [Cesium ion MCP Server](https://cesium.com/learn/ion/mcp/) (`https://mcp.ion.cesium.com`) so GitHub Copilot (in VS Code and Copilot CLI) can search your ion assets, check tiling jobs, upload data, import Bentley iModels, and query BIM/CAD asset elements directly from chat:
-
-1. Trust this workspace when prompted by VS Code or Copilot CLI.
-2. In VS Code, open **Chat: Open Customizations → MCP Servers** (or run **`MCP: List Servers`**), select **`cesiumIon`**, and authenticate with your [Cesium ion account](https://ion.cesium.com/signup) (the free Community plan works) via OAuth 2.0.
-3. Test it in Copilot Chat with: `"List my Cesium ion assets."`
+1. **Open the repo in VS Code** and trust the workspace when prompted (allow automatic tasks).
+2. **Open the Hackathon Welcome Hub:** VS Code automatically starts the local launcher and opens **`http://localhost:4173`** in Simple Browser (or run task **Hackathon: Open Welcome Hub**).
+   - *No VS Code / offline?* Open [`welcome.html`](welcome.html) directly in any browser—buttons will copy ready-to-paste Copilot Chat prompts instead.
+3. **Pick your starting point:** In the Welcome Hub, **Launch** a starter template to preview it live and **Fork** it into `app/`, or describe your idea in **Not sure where to start?** / **Meet the Concierge** to open Copilot Chat.
+4. **Build in Copilot Chat:** Use [Spec-driven development (SDD)](#spec-driven-development-sdd) for your MVP and new features, or [Direct chat](#direct-chat) for quick tweaks—no terminal commands required.
 
 ---
 
 ## Quick reference: Choose your workflow
 
-Open the repo in VS Code and use **GitHub Copilot Chat**, not the terminal. Pick the lightest workflow that fits your task:
+Open the repo in VS Code and use **GitHub Copilot Chat**. Pick the lightest workflow that fits your task:
 
 | What are you working on? | Where to go |
 | --- | --- |
@@ -36,6 +29,10 @@ You can switch approaches as you go. If a small fix turns out to affect more tha
 In the prompts below, replace each bracketed field, including the brackets, with your own details. Leave everything else unchanged.
 
 ## Spec-driven development (SDD)
+
+**What it is:** Spec-driven development turns your idea into a short, confirmed written specification (`PRD.md`, `spec.md`, `plan.md`, `tasks.md`) *before* GitHub Copilot writes application code.
+
+**Why use it:** In a time-boxed hackathon, jumping straight into code with AI often leads to scope drift, broken assumptions, and costly rewrites. SDD keeps your team and Copilot aligned on the exact MVP, breaks work into small demoable slices with clear acceptance criteria, and gives Copilot the context it needs to generate working code on the first pass.
 
 - **Once per project:** PRD, then Constitution.
 - **For each feature:** Specify, Plan, Tasks, Implement.
@@ -140,6 +137,24 @@ Use the [built-in `/plan` command](https://code.visualstudio.com/docs/agents/run
 
 ```text
 /plan Plan this change: [OUTCOME]. Constraints: [CONSTRAINTS]. Verify success by: [SUCCESS_CHECK]. Do not edit project files until I approve the plan.
+---
+
+## Optional setup & extensions
+
+### Cesium ion MCP Server (pre-configured)
+
+This workspace includes [`.mcp.json`](.mcp.json) pre-configured with the hosted [Cesium ion MCP Server](https://cesium.com/learn/ion/mcp/) (`https://mcp.ion.cesium.com`) so GitHub Copilot (in VS Code and Copilot CLI) can search your ion assets, check tiling jobs, upload data, import Bentley iModels, and query BIM/CAD asset elements directly from chat:
+
+1. Trust this workspace when prompted by VS Code or Copilot CLI.
+2. In VS Code, open **Chat: Open Customizations → MCP Servers** (or run **`MCP: List Servers`**), select **`cesiumIon`**, and authenticate with your [Cesium ion account](https://ion.cesium.com/signup) (the free Community plan works) via OAuth 2.0.
+3. Test it in Copilot Chat with: `"List my Cesium ion assets."`
+
+### Adding starter templates
+
+Drop any project folder into `templates/<id>/` with a `template.json` manifest (`id`, `name`, `order`, `bestFor`, `stack`, `description`, `screenshot`, `installCmd`, `launchCmd`, `port`, `readyUrl`). The Welcome Hub discovers templates, `.github/agents/*.agent.md`, and `.github/skills/*/SKILL.md` automatically.
+
+For the guided MicroStation-to-Apple Vision Pro walkthrough, see [`docs/christmas-in-new-york-runbook.md`](docs/christmas-in-new-york-runbook.md).
+
 ```
 
 Answer Copilot's questions, review the steps and checks, then approve implementation when you're ready. `/plan` is a standalone Copilot workflow; `/speckit-plan` uses an existing Spec Kit feature spec.

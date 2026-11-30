@@ -130,6 +130,7 @@ function readTemplates(repoRoot) {
       stack: Array.isArray(manifest.stack) ? manifest.stack : [],
       description: manifest.description || "",
       status: manifest.status || "ready",
+      forkable: manifest.forkable !== false,
       screenshot: manifest.screenshot || null,
       installCmd: manifest.installCmd || null,
       launchCmd: manifest.launchCmd || null,

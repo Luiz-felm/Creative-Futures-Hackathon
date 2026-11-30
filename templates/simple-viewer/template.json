@@ -1,0 +1,15 @@
+{
+  "id": "simple-viewer",
+  "name": "Simple iModel Viewer",
+  "order": 1,
+  "bestFor": "3D geospatial scenes, iModel Mesh Export, and Cesium 3D Tiles reality models",
+  "stack": ["React", "TypeScript", "Vite", "CesiumJS", "iTwin Platform", "StrataKit"],
+  "description": "A minimal web application that authenticates with Bentley IMS, lets you browse iTwins and search for iModels or Cesium 3D Tiles reality models, and loads them in CesiumJS.",
+  "status": "ready",
+  "forkable": true,
+  "screenshot": "cover.png",
+  "installCmd": "npm install",
+  "launchCmd": "npm run dev -- --host 127.0.0.1 --port 5173",
+  "port": 5173,
+  "readyUrl": "http://127.0.0.1:5173"
+}

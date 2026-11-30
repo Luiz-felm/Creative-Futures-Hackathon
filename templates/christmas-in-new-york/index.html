@@ -1,89 +1,847 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-color-scheme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>View your MicroStation model on Apple Vision Pro — Creative Futures Hackathon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
   <style>
-    :root { font-family: Inter, system-ui, -apple-system, sans-serif; color: #f3f5f8; background: #0f1216; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; padding: 24px; display: flex; justify-content: center; }
-    main { width: 100%; max-width: 820px; }
-    a { color: #7cb3ff; text-decoration: none; font-weight: 500; }
-    a:hover { text-decoration: underline; }
-    code { background: #232934; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #e2e8f0; }
-    :focus-visible { outline: 2px solid #7cb3ff; outline-offset: 2px; }
+    /* ── Exact StrataKit foundations tokens (light + dark, dense, aurora) ── */
+    :root,
+    [data-color-scheme="light"] {
+      --stratakit-color-bg-page-base: oklch(99.06% 0.002 247.84);
+      --stratakit-color-bg-page-depth: oklch(97.87% 0.002 247.84);
+      --stratakit-color-bg-elevation-base: oklch(99.65% 0.002 247.84);
+      --stratakit-color-text-neutral-primary: oklch(29.76% 0.011 268.32);
+      --stratakit-color-text-neutral-secondary: oklch(41.45% 0.013 256.75);
+      --stratakit-color-text-neutral-tertiary: oklch(55.22% 0.018 253.99);
+      --stratakit-color-icon-neutral-primary: oklch(26.92% 0.008 268.32);
+      --stratakit-color-border-neutral-muted: oklch(75.82% 0.01 252.83);
+      --stratakit-color-border-neutral-base: oklch(62.09% 0.017 257.22);
+      --stratakit-color-border-elevation-base: oklch(75.82% 0.01 252.83);
+      --stratakit-color-text-brand-base: oklch(47.28% 0.087 169.96);
 
-    .hero { display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: center; margin-bottom: 20px; }
-    .hero img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid #2b313c; display: block; }
-    .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: #232934; color: #9aa5b4; margin-bottom: 10px; }
-    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.03em; }
-    .lead { margin: 0; color: #a7b1c0; line-height: 1.45; }
+      --sk-btn-solid-bg: oklch(1 0 0);
+      --sk-btn-solid-bg-hover: oklch(97.5% 0.003 247.84);
+      --sk-btn-solid-shadow: oklch(0 0 0 / 0.04) 0px 1px 0px 0px,
+        oklch(0 0 0 / 0.08) 0px 1px 1px -0.5px,
+        oklch(0 0 0 / 0.04) 0px 3px 3px -0.5px;
+      --sk-btn-outline-hover: oklch(0 0 0 / 0.04);
+      --sk-btn-ghost-hover: oklch(0 0 0 / 0.05);
+      --sk-focus-ring: oklch(47.28% 0.087 169.96);
+      --sk-status-err: oklch(48% 0.16 25);
+      --sk-brand-surface: oklch(47.28% 0.087 169.96 / 0.07);
 
-    .steps { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .steps .part { font-size: 12px; font-weight: 600; color: #9aa5b4; margin-right: 2px; }
-    .steps button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #2b313c; background: #171b22; color: #a7b1c0; font: inherit; font-weight: 600; cursor: pointer; }
-    .steps button:hover { border-color: #7cb3ff; color: #f3f5f8; }
-    .steps button.done { background: #1d3a2a; border-color: #2f6b47; color: #9fe0b8; }
-    .steps button[aria-current="step"] { background: #7cb3ff; border-color: #7cb3ff; color: #0f1216; }
+      --stratakit-font-size-display-md: 3rem;
+      --stratakit-font-size-display-sm: 2rem;
+      --stratakit-font-size-headline-lg: 1.5rem;
+      --stratakit-font-size-headline-sm: 1.125rem;
+      --stratakit-font-size-body-lg: 1rem;
+      --stratakit-font-size-body-md: 0.875rem;
+      --stratakit-font-size-body-sm: 0.75rem;
 
-    .card { background: #171b22; border: 1px solid #2b313c; border-radius: 12px; padding: 28px; }
-    .count { font-size: 12px; font-weight: 600; color: #9aa5b4; text-transform: uppercase; letter-spacing: 0.06em; }
-    h2 { margin: 6px 0 8px; font-size: 22px; letter-spacing: -0.02em; }
-    .card p { margin: 0 0 14px; color: #a7b1c0; line-height: 1.5; }
-    .card ol, .card ul { margin: 0 0 16px; padding-left: 22px; color: #d5dbe5; line-height: 1.55; }
-    .card li { margin-bottom: 6px; }
-    h3 { margin: 18px 0 8px; font-size: 13px; font-weight: 600; color: #9aa5b4; text-transform: uppercase; letter-spacing: 0.06em; }
+      --stratakit-radius-sm: 4px;
+      --stratakit-radius-md: 8px;
+      --stratakit-radius-lg: 12px;
 
-    .prompt { border: 1px solid #2b313c; border-radius: 10px; background: #11151b; margin-bottom: 16px; }
-    .prompt pre { margin: 0; padding: 14px 16px; white-space: pre-wrap; word-break: break-word; font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; color: #e2e8f0; max-height: 260px; overflow: auto; }
-    .prompt .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid #2b313c; }
-    .hint { font-size: 13px; color: #9aa5b4; }
+      --stratakit-space-100: 4px;
+      --stratakit-space-200: 8px;
+      --stratakit-space-300: 12px;
+      --stratakit-space-400: 16px;
+      --stratakit-space-600: 24px;
+      --stratakit-space-800: 32px;
+      --stratakit-space-1000: 40px;
+      --space-64: calc(var(--stratakit-space-800) * 2);
+      --space-96: calc(var(--stratakit-space-800) * 3);
+      --hairline: 1px solid var(--stratakit-color-border-neutral-muted);
+    }
 
-    .check { border-left: 3px solid #3fb673; background: #14231b; border-radius: 0 8px 8px 0; padding: 12px 16px; margin-bottom: 16px; }
-    .check strong { color: #9fe0b8; }
-    .check p { margin: 4px 0 0; color: #d5dbe5; }
-    details { border: 1px solid #2b313c; border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; }
-    summary { cursor: pointer; font-weight: 600; color: #d5dbe5; }
-    details ul { margin: 10px 0 2px; }
+    [data-color-scheme="dark"] {
+      --stratakit-color-bg-page-base: oklch(24.37% 0.006 268.32);
+      --stratakit-color-bg-page-depth: oklch(22.52% 0.005 268.32);
+      --stratakit-color-bg-elevation-base: oklch(26.92% 0.008 268.32);
+      --stratakit-color-text-neutral-primary: oklch(99.06% 0.002 247.84);
+      --stratakit-color-text-neutral-secondary: oklch(79.56% 0.008 241.69);
+      --stratakit-color-text-neutral-tertiary: oklch(69.04% 0.014 255.53);
+      --stratakit-color-icon-neutral-primary: oklch(99.06% 0.002 247.84);
+      --stratakit-color-border-neutral-muted: oklch(41.45% 0.013 256.75);
+      --stratakit-color-border-neutral-base: oklch(55.22% 0.018 253.99);
+      --stratakit-color-border-elevation-base: oklch(41.45% 0.013 256.75);
+      --stratakit-color-text-brand-base: oklch(67.95% 0.077 175.72);
 
-    .btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 9px 16px; cursor: pointer; border: 1px solid #2b313c; background: #232934; color: #f3f5f8; }
-    .btn:hover { border-color: #7cb3ff; }
-    .btn.primary { background: #7cb3ff; border-color: #7cb3ff; color: #0f1216; }
-    .btn.primary:hover { background: #9cc6ff; }
-    .btn[disabled] { opacity: 0.45; cursor: default; }
-    .nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .feedback { min-height: 20px; font-size: 13px; color: #9fe0b8; margin: 0 0 12px; }
+      --sk-btn-solid-bg: oklab(0.527217 -0.000770855 -0.0078902);
+      --sk-btn-solid-bg-hover: oklab(0.57 -0.0008 -0.008);
+      --sk-btn-solid-shadow: oklch(0 0 0 / 0.48) 0px 0px 0px 1px,
+        oklch(0 0 0 / 0.08) 0px 1px 0px 0px,
+        oklch(0 0 0 / 0.16) 0px 1px 1px -0.5px,
+        oklch(0 0 0 / 0.16) 0px 3px 3px -0.5px;
+      --sk-btn-outline-hover: oklch(1 0 0 / 0.07);
+      --sk-btn-ghost-hover: oklch(1 0 0 / 0.08);
+      --sk-focus-ring: oklch(67.95% 0.077 175.72);
+      --sk-status-err: oklch(74% 0.14 25);
+      --sk-brand-surface: oklch(67.95% 0.077 175.72 / 0.1);
+    }
 
-    footer { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #9aa5b4; }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
 
-    @media (max-width: 600px) {
-      .hero { grid-template-columns: 1fr; }
-      .card { padding: 20px; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--stratakit-color-bg-page-base);
+      color: var(--stratakit-color-text-neutral-primary);
+      font-family: "InterVariable", "Inter", "Noto Sans", "Open Sans", sans-serif;
+      font-size: var(--stratakit-font-size-body-sm);
+      font-weight: 400;
+      line-height: 1.3333;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--sk-focus-ring); outline-offset: 2px; }
+
+    /* ── Skip link ─────────────────────────────────────────────────────── */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--stratakit-space-200);
+      z-index: 100;
+      padding: var(--stratakit-space-200) var(--stratakit-space-300);
+      border-radius: var(--stratakit-radius-sm);
+      background: var(--stratakit-color-bg-page-base);
+      color: var(--stratakit-color-text-neutral-primary);
+      font-size: var(--stratakit-font-size-body-md);
+      text-decoration: underline;
+    }
+    .skip-link:focus { left: var(--stratakit-space-200); }
+
+    /* ── Icons ─────────────────────────────────────────────────────────── */
+    .sk-icon {
+      display: inline-block;
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      color: currentColor;
+    }
+    .sk-icon-lg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* ── StrataKit Typography (exact match to welcome.html) ────────────── */
+    .sk-title-base {
+      margin: 0;
+      color: var(--stratakit-color-text-neutral-primary);
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+    .sk-body-base {
+      margin: 0;
+      color: var(--stratakit-color-text-neutral-primary);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
+    .t-display {
+      font-size: clamp(var(--stratakit-font-size-display-sm), 4.2vw, var(--stratakit-font-size-display-md));
+      line-height: 1.04;
+    }
+    .t-title { font-size: var(--stratakit-font-size-headline-lg); line-height: 1.15; }
+    .t-subtitle { font-size: var(--stratakit-font-size-headline-sm); line-height: 1.2; }
+    .t-card-title { font-size: var(--stratakit-font-size-body-lg); line-height: 1.2; }
+    .t-lead { font-size: var(--stratakit-font-size-headline-sm); line-height: 1.35; }
+    .t-body-lg { font-size: var(--stratakit-font-size-body-lg); }
+    .t-body { font-size: var(--stratakit-font-size-body-md); }
+    .t-meta { font-size: var(--stratakit-font-size-body-sm); }
+
+    .c-primary { color: var(--stratakit-color-text-neutral-primary); }
+    .c-secondary { color: var(--stratakit-color-text-neutral-secondary); }
+    .c-tertiary { color: var(--stratakit-color-text-neutral-tertiary); }
+
+    /* ── Anchors & Code ────────────────────────────────────────────────── */
+    .sk-anchor {
+      color: var(--stratakit-color-text-neutral-primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font: inherit;
+      font-size: var(--stratakit-font-size-body-md);
+      line-height: 1.3;
+    }
+    .sk-anchor:hover { opacity: 0.78; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 1px 5px;
+      border-radius: var(--stratakit-radius-sm);
+      border: var(--hairline);
+      background: var(--stratakit-color-bg-page-depth);
+      color: var(--stratakit-color-text-neutral-primary);
+    }
+
+    /* ── StrataKit Buttons (density="dense": 24px high, 4px radius) ────── */
+    .sk-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 24px;
+      padding: 3px 11px;
+      border-radius: var(--stratakit-radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      color: var(--stratakit-color-text-neutral-primary);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 100ms ease, border-color 100ms ease;
+    }
+    .sk-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .sk-btn-solid {
+      background: var(--sk-btn-solid-bg);
+      border: 1px solid var(--stratakit-color-border-neutral-base);
+      box-shadow: var(--sk-btn-solid-shadow);
+    }
+    .sk-btn-solid:hover:not(:disabled) { background: var(--sk-btn-solid-bg-hover); }
+    .sk-btn-outline {
+      background: transparent;
+      border: 1px solid var(--stratakit-color-border-neutral-base);
+      box-shadow: none;
+    }
+    .sk-btn-outline:hover:not(:disabled) { background: var(--sk-btn-outline-hover); }
+    .sk-btn-ghost {
+      background: transparent;
+      border: 1px solid transparent;
+      box-shadow: none;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+    }
+    .sk-btn-ghost:hover:not(:disabled) { background: var(--sk-btn-ghost-hover); }
+
+    /* ── Grid & Container (exact match to welcome.html) ────────────────── */
+    .sk-container {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: var(--stratakit-space-600);
+    }
+    .sk-page-grid {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: var(--stratakit-space-600);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: var(--stratakit-space-400);
+      row-gap: var(--stratakit-space-600);
+    }
+    .sk-rail { grid-column: 1 / -1; }
+    .sk-content {
+      grid-column: 1 / -1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-600);
+    }
+    .hero-copy {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--stratakit-space-400);
+    }
+    .hero-frame {
+      grid-column: 1 / -1;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-lg);
+      background: var(--stratakit-color-bg-page-depth);
+    }
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-1000);
+      padding-block: var(--stratakit-space-800) var(--space-64);
+    }
+
+    /* ── Overview Page: 2-column Part 1 / Part 2 grid ─────────────────── */
+    .sk-parts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--stratakit-space-600);
+      align-items: start;
+    }
+    @media (min-width: 720px) {
+      .sk-parts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .sk-part-card {
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-md);
+      background: var(--stratakit-color-bg-elevation-base);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .sk-part-card-head {
+      padding: var(--stratakit-space-400) var(--stratakit-space-600);
+      border-bottom: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-100);
+    }
+    .sk-part-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--stratakit-space-200);
+    }
+    .sk-part-card .sk-step-list {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .sk-part-card .sk-step-btn {
+      padding: var(--stratakit-space-300) var(--stratakit-space-600);
+      justify-content: space-between;
+    }
+    .sk-part-card .sk-step-btn-left {
+      display: flex;
+      align-items: center;
+      gap: var(--stratakit-space-300);
+      min-width: 0;
+    }
+    .sk-part-card .sk-step-arrow {
+      color: var(--stratakit-color-text-neutral-tertiary);
+      flex-shrink: 0;
+    }
+    .sk-part-card .sk-step-btn:hover .sk-step-arrow {
+      color: var(--stratakit-color-text-neutral-primary);
+    }
+
+    /* ── Step Page: dedicated workspace (sidebar + active step) ────────── */
+    .sk-workspace-wrap {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding: var(--stratakit-space-600) var(--stratakit-space-600) var(--space-64);
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-600);
+    }
+    .sk-workspace-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--stratakit-space-300);
+      padding-bottom: var(--stratakit-space-400);
+      border-bottom: var(--hairline);
+    }
+    .sk-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: var(--stratakit-space-200);
+      min-width: 0;
+      font-size: var(--stratakit-font-size-body-sm);
+      color: var(--stratakit-color-text-neutral-tertiary);
+    }
+    .sk-workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--stratakit-space-600);
+      align-items: start;
+    }
+    .sk-workspace-rail {
+      min-width: 0;
+    }
+    .sk-workspace-main {
+      min-width: 0;
+    }
+
+    @media (min-width: 820px) {
+      .sk-workspace-grid {
+        grid-template-columns: 264px minmax(0, 1fr);
+        gap: var(--stratakit-space-800);
+      }
+      .sk-workspace-rail {
+        position: sticky;
+        top: var(--stratakit-space-600);
+      }
+    }
+
+    @media (max-width: 819px) {
+      .sk-steps-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--stratakit-space-400);
+      }
+    }
+    @media (max-width: 560px) {
+      .sk-steps-nav {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .sk-container, .sk-page-grid, .sk-workspace-wrap { padding-inline: var(--stratakit-space-1000); }
+      .sk-page-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        column-gap: var(--stratakit-space-600);
+      }
+      .hero-copy { grid-column: span 5; }
+      .hero-frame { grid-column: span 3; aspect-ratio: 4 / 3; }
+    }
+
+    @media (min-width: 1200px) {
+      .sk-container, .sk-page-grid, .sk-workspace-wrap { padding-inline: var(--space-64); }
+      .sk-rail { grid-column: span 2; }
+      .sk-content { grid-column: span 6; }
+      .main-stack { gap: var(--space-64); padding-block: var(--stratakit-space-1000) var(--space-64); }
+    }
+
+    /* ── Header (exact 49px Strata topbar) ─────────────────────────────── */
+    header.sk-header {
+      flex-shrink: 0;
+      border-bottom: var(--hairline);
+    }
+    .sk-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--stratakit-space-400);
+      padding-block: var(--stratakit-space-300);
+    }
+    .sk-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--stratakit-space-400);
+      min-width: 0;
+      text-decoration: none;
+      color: var(--stratakit-color-text-neutral-primary);
+    }
+    .sk-header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--stratakit-space-300);
+      flex-shrink: 0;
+    }
+
+    /* ── Main scrollable region ────────────────────────────────────────── */
+    main#tutorial-main {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      outline: none;
+    }
+    .sk-section-rule {
+      grid-column: 1 / -1;
+      border-top: var(--hairline);
+    }
+
+    /* ── Journey ──────────────────────────────────────────────────────── */
+    .sk-journey {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--stratakit-space-200);
+      row-gap: var(--stratakit-space-100);
+      color: var(--stratakit-color-text-neutral-secondary);
+    }
+    .sk-journey li {
+      display: flex;
+      align-items: center;
+      gap: var(--stratakit-space-200);
+    }
+
+    /* ── Step Navigation Rail (Strata kit-menu style) ──────────────────── */
+    .sk-steps-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-400);
+    }
+    .sk-part-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-200);
+    }
+    .sk-part-label {
+      font-size: var(--stratakit-font-size-body-sm);
+      font-weight: 600;
+      color: var(--stratakit-color-text-neutral-tertiary);
+      letter-spacing: 0.02em;
+    }
+    .sk-step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-md);
+      background: var(--stratakit-color-bg-elevation-base);
+      overflow: hidden;
+    }
+    .sk-step-list > li + li {
+      border-top: var(--hairline);
+    }
+    .sk-step-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--stratakit-space-300);
+      width: 100%;
+      padding: var(--stratakit-space-200) var(--stratakit-space-300);
+      background: transparent;
+      border: 0;
+      text-align: left;
+      color: var(--stratakit-color-text-neutral-secondary);
+      font-size: var(--stratakit-font-size-body-md);
+      font-weight: 400;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .sk-step-btn:hover {
+      background: var(--sk-btn-ghost-hover);
+      color: var(--stratakit-color-text-neutral-primary);
+    }
+    .sk-step-btn:focus-visible {
+      outline-offset: -2px;
+    }
+    .sk-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: var(--stratakit-radius-sm);
+      border: var(--hairline);
+      background: var(--stratakit-color-bg-page-depth);
+      color: var(--stratakit-color-text-neutral-secondary);
+      font-size: var(--stratakit-font-size-body-sm);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .sk-step-title-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sk-step-btn.done .sk-step-num {
+      border-color: var(--stratakit-color-text-brand-base);
+      background: var(--sk-brand-surface);
+      color: var(--stratakit-color-text-brand-base);
+    }
+    .sk-step-btn[aria-current="step"] {
+      background: var(--stratakit-color-bg-page-depth);
+      color: var(--stratakit-color-text-neutral-primary);
+      font-weight: 600;
+    }
+    .sk-step-btn[aria-current="step"] .sk-step-num {
+      border-color: var(--stratakit-color-text-brand-base);
+      background: var(--stratakit-color-text-brand-base);
+      color: var(--stratakit-color-bg-page-base);
+    }
+
+    /* ── Active Step Card (Strata clean bordered elevation) ────────────── */
+    .sk-step-card {
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-md);
+      background: var(--stratakit-color-bg-elevation-base);
+      padding: var(--stratakit-space-600);
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-600);
+      outline: none;
+      scroll-margin-top: var(--stratakit-space-600);
+    }
+    .sk-step-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-200);
+      padding-bottom: var(--stratakit-space-400);
+      border-bottom: var(--hairline);
+    }
+    .sk-step-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-300);
+    }
+    .sk-step-label {
+      margin: 0;
+      font-size: var(--stratakit-font-size-body-sm);
+      font-weight: 600;
+      color: var(--stratakit-color-text-neutral-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .sk-action-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-200);
+      font-size: var(--stratakit-font-size-body-md);
+      line-height: 1.5;
+      color: var(--stratakit-color-text-neutral-primary);
+    }
+    .sk-action-list a {
+      color: var(--stratakit-color-text-brand-base);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .sk-action-list a:hover { opacity: 0.8; }
+
+    /* ── Prompt Box (Strata inset) ─────────────────────────────────────── */
+    .sk-prompt-box {
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-md);
+      background: var(--stratakit-color-bg-page-depth);
+      overflow: hidden;
+    }
+    .sk-prompt-box pre {
+      margin: 0;
+      padding: var(--stratakit-space-400);
+      white-space: pre-wrap;
+      word-break: break-word;
+      font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--stratakit-color-text-neutral-primary);
+      max-height: 280px;
+      overflow: auto;
+    }
+    .sk-prompt-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--stratakit-space-200);
+      padding: var(--stratakit-space-200) var(--stratakit-space-300);
+      border-top: var(--hairline);
+      background: var(--stratakit-color-bg-elevation-base);
+    }
+    .sk-prompt-feedback {
+      margin: 0;
+      min-height: 16px;
+      font-size: var(--stratakit-font-size-body-sm);
+      color: var(--stratakit-color-text-brand-base);
+    }
+
+    /* ── Check Callout (Strata aurora accent bar) ──────────────────────── */
+    .sk-check-box {
+      border: var(--hairline);
+      border-left: 3px solid var(--stratakit-color-text-brand-base);
+      border-radius: var(--stratakit-radius-sm);
+      background: var(--sk-brand-surface);
+      padding: var(--stratakit-space-300) var(--stratakit-space-400);
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-100);
+    }
+    .sk-check-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--stratakit-space-200);
+      font-size: var(--stratakit-font-size-body-sm);
+      font-weight: 600;
+      color: var(--stratakit-color-text-brand-base);
+    }
+    .sk-check-box p {
+      margin: 0;
+      font-size: var(--stratakit-font-size-body-md);
+      line-height: 1.45;
+      color: var(--stratakit-color-text-neutral-primary);
+    }
+
+    /* ── Troubleshooting Disclosure (Strata accordion style) ───────────── */
+    .sk-details {
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-md);
+      background: var(--stratakit-color-bg-page-base);
+    }
+    .sk-details summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--stratakit-space-200);
+      padding: var(--stratakit-space-300) var(--stratakit-space-400);
+      cursor: pointer;
+      font-size: var(--stratakit-font-size-body-md);
+      font-weight: 500;
+      color: var(--stratakit-color-text-neutral-primary);
+    }
+    .sk-details summary::-webkit-details-marker { display: none; }
+    .sk-details summary:hover { background: var(--sk-btn-ghost-hover); }
+    .sk-details-chevron {
+      color: var(--stratakit-color-text-neutral-tertiary);
+      transition: transform 120ms ease;
+    }
+    .sk-details[open] .sk-details-chevron { transform: rotate(180deg); }
+    .sk-details ul {
+      margin: 0;
+      padding: var(--stratakit-space-300) var(--stratakit-space-400) var(--stratakit-space-400) 32px;
+      border-top: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--stratakit-space-200);
+      font-size: var(--stratakit-font-size-body-md);
+      line-height: 1.45;
+      color: var(--stratakit-color-text-neutral-secondary);
+    }
+
+    /* ── Step Footer Navigation ────────────────────────────────────────── */
+    .sk-step-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--stratakit-space-300);
+      padding-top: var(--stratakit-space-400);
+      border-top: var(--hairline);
+    }
+
+    @media (max-width: 720px) {
+      .sk-step-card { padding: var(--stratakit-space-400); }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header class="hero">
-      <img src="cover.png" alt="The Christmas tree model standing at Rockefeller Center, seen in the iTwin Viewer on Apple Vision Pro" />
-      <div>
-        <span class="tag">Beginner tutorial · 9 steps</span>
-        <h1>View your MicroStation model on Apple Vision Pro</h1>
-        <p class="lead">Sync a MicroStation model to an iTwin, place it on the map, and walk around it in Apple Vision Pro. First with a ready-made Christmas tree, then with a model of your own.</p>
+  <!-- Inline official @stratakit/icons SVG symbols -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="sk-brand-bentley-systems" fill="none" viewBox="0 0 24 24"><path fill="currentColor" d="M15.15 3a4.95 4.95 0 0 1 3.68 8.27A5.4 5.4 0 0 1 15.6 21H4.8v-7.2H3v-3.6h1.8V3h10.35ZM8.4 17.4h7.2a1.8 1.8 0 1 0 0-3.6H8.4v3.6Zm0-7.2h6.3a1.8 1.8 0 0 0 0-3.6H8.4v3.6Z"/></symbol>
+    <symbol id="sk-moon" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M6.107 1.798a.5.5 0 0 1 .624.622 5.5 5.5 0 0 0 6.865 6.849.5.5 0 0 1 .624.624A6.502 6.502 0 0 1 1.5 8a6.472 6.472 0 0 1 4.607-6.202Zm-.542 1.285A5.464 5.464 0 0 0 2.5 8a5.5 5.5 0 0 0 10.43 2.437 6.5 6.5 0 0 1-7.365-7.354Z"/></symbol>
+    <symbol id="sk-sun" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M8 12a.5.5 0 0 1 .5.5V14a.5.5 0 0 1-1 0v-1.5A.5.5 0 0 1 8 12Zm-3.889.596a.501.501 0 0 1-.708-.707l.708.707Zm6.717-1.768a.5.5 0 0 1 .629-.063l.078.063 1.062 1.06a.5.5 0 0 1-.708.708l-1.06-1.06-.064-.079a.5.5 0 0 1 .063-.629Zm-6.363 0a.5.5 0 0 1 .707.707l-1.06 1.06-.354-.353-.355-.353 1.062-1.06ZM8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 1a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 7.5a.5.5 0 0 1 0 1H2a.5.5 0 0 1 0-1h1.5Zm10.5 0a.5.5 0 0 1 0 1h-1.5a.5.5 0 0 1 0-1H14Zm-2.111-4.097a.501.501 0 0 1 .708.708l-1.062 1.06a.5.5 0 0 1-.707-.706l1.06-1.062Zm-8.486 0a.5.5 0 0 1 .63-.063l.078.063 1.06 1.062.064.078a.5.5 0 0 1-.692.692l-.078-.063-1.062-1.06-.063-.08a.5.5 0 0 1 .063-.629ZM8 1.5a.5.5 0 0 1 .5.5v1.5a.5.5 0 0 1-1 0V2a.5.5 0 0 1 .5-.5Z"/></symbol>
+    <symbol id="sk-chevron-right" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M6.146 4.146a.5.5 0 0 1 .708 0l3.5 3.5a.5.5 0 0 1 0 .708l-3.5 3.5a.5.5 0 1 1-.708-.707L9.293 8 6.146 4.854a.5.5 0 0 1 0-.708Z"/></symbol>
+    <symbol id="sk-chevron-left" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M9.854 4.146a.5.5 0 0 1 0 .708L6.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0Z"/></symbol>
+    <symbol id="sk-chevron-down" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M11.146 6.146a.5.5 0 1 1 .707.708l-3.5 3.5a.5.5 0 0 1-.707 0l-3.5-3.5a.5.5 0 1 1 .708-.708L8 9.293l3.146-3.147Z"/></symbol>
+    <symbol id="sk-copy" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M8.5 6A1.5 1.5 0 0 1 10 7.5v5A1.5 1.5 0 0 1 8.5 14h-5A1.5 1.5 0 0 1 2 12.5v-5A1.5 1.5 0 0 1 3.5 6h5Zm-5 1a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5h-5Zm9-5A1.5 1.5 0 0 1 14 3.5v5a1.5 1.5 0 0 1-1.5 1.5H11V9h1.5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0-.5.5V5H6V3.5A1.5 1.5 0 0 1 7.5 2h5Z"/></symbol>
+    <symbol id="sk-ai-chat" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M8 2c3.682 0 7 2.51 7 6s-3.318 6-7 6c-1.236 0-2.44-.379-3.431-.896-.603.504-1.19.81-1.725.953-.604.162-1.178.124-1.6-.129a.5.5 0 0 1-.097-.782c.134-.134.424-.549.6-1.089.175-.533.216-1.111-.028-1.624C1.402 9.767 1 8.917 1 8c0-3.49 3.32-6 7-6Zm0 1C4.687 3 2 5.23 2 8c0 .657.291 1.307.623 2.004.393.827.296 1.691.075 2.365-.092.28-.211.541-.336.768.069-.01.144-.024.223-.045.426-.115.972-.398 1.576-.959l.063-.05a.5.5 0 0 1 .526-.016C5.682 12.606 6.844 13 8 13c3.314 0 6-2.23 6-5s-2.686-5-6-5Zm0 2.25a.5.5 0 0 1 .461.305l.587 1.396 1.397.588a.501.501 0 0 1 0 .922l-1.397.587-.587 1.396a.501.501 0 0 1-.921 0l-.588-1.396-1.396-.587a.5.5 0 0 1 0-.922l1.396-.588.588-1.396.034-.066A.5.5 0 0 1 8 5.249Zm-.206 2.277a.5.5 0 0 1-.266.267L7.038 8l.49.206.085.046a.5.5 0 0 1 .181.22L8 8.961l.207-.489.045-.085a.501.501 0 0 1 .221-.181L8.961 8l-.488-.206a.5.5 0 0 1-.266-.267L8 7.037l-.206.49Z"/></symbol>
+    <symbol id="sk-checkmark" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="M13.354 4.146a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L6 10.793l6.646-6.647a.5.5 0 0 1 .708 0Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#tutorial-main">Skip to main content</a>
+
+  <!-- Exact Strata top bar -->
+  <header class="sk-header">
+    <div class="sk-container sk-header-inner">
+      <a class="sk-brand" href="http://localhost:4173">
+        <svg class="sk-icon sk-icon-lg" role="img" aria-label="Bentley" style="color: var(--stratakit-color-icon-neutral-primary);">
+          <use href="#sk-brand-bentley-systems"></use>
+        </svg>
+        <span class="sk-body-base t-body-lg">Creative Futures Hackathon</span>
+      </a>
+      <div class="sk-header-actions">
+        <a class="sk-btn sk-btn-outline" href="http://localhost:4173">
+          <svg class="sk-icon" aria-hidden="true"><use href="#sk-chevron-left"></use></svg>
+          Welcome Hub
+        </a>
+        <button id="theme-toggle" class="sk-btn sk-btn-ghost" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="sk-icon" aria-hidden="true"><use id="theme-icon-use" href="#sk-moon"></use></svg>
+        </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <nav aria-label="Tutorial steps">
-      <ol class="steps" id="step-nav"></ol>
-    </nav>
+  <main id="tutorial-main" tabindex="-1">
+    <!-- Page 1: Overview -->
+    <div id="view-overview" class="main-stack">
+      <!-- Hero -->
+      <section class="sk-page-grid" aria-labelledby="hero-heading" style="row-gap: var(--stratakit-space-600); align-items: center;">
+        <div class="hero-copy">
+          <h1 id="hero-heading" class="sk-title-base t-display">
+            View your MicroStation model on Apple Vision Pro
+          </h1>
+          <p class="sk-body-base t-lead c-secondary" style="max-width: 54ch;">
+            Sync a MicroStation model to an iTwin, place it on the map, and walk around it in Apple Vision Pro. First with a ready-made Christmas tree, then with a model of your own.
+          </p>
+          <ol class="sk-journey">
+            <li><span class="sk-body-base t-body" style="color: inherit;">Model in MicroStation</span></li>
+            <li>
+              <svg class="sk-icon" aria-hidden="true"><use href="#sk-chevron-right"></use></svg>
+              <span class="sk-body-base t-body" style="color: inherit;">Sync to iTwin</span>
+            </li>
+            <li>
+              <svg class="sk-icon" aria-hidden="true"><use href="#sk-chevron-right"></use></svg>
+              <span class="sk-body-base t-body" style="color: inherit;">Open in Apple Vision Pro</span>
+            </li>
+          </ol>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--stratakit-space-200); margin-top: var(--stratakit-space-200);">
+            <button id="overview-start-btn" class="sk-btn sk-btn-solid" type="button">Start tutorial</button>
+            <button id="overview-secondary-btn" class="sk-btn sk-btn-outline" type="button">Jump to Part 2</button>
+          </div>
+        </div>
 
-    <section class="card" id="step" aria-labelledby="step-title"></section>
+        <div class="hero-frame">
+          <img src="cover.png" alt="The Christmas tree model standing at Rockefeller Center, seen in the iTwin Viewer on Apple Vision Pro" />
+        </div>
+      </section>
 
-    <footer>
-      <a href="http://localhost:4173">← Back to Hackathon Welcome</a>
-      <span>Full playbook with troubleshooting: <code>docs/christmas-in-new-york-runbook.md</code> (<a href="playbook.md" target="_blank" rel="noopener">open as text</a>)</span>
-    </footer>
+      <!-- Two-part tutorial roadmap -->
+      <section class="sk-page-grid" aria-labelledby="roadmap-heading">
+        <div class="sk-section-rule" aria-hidden="true"></div>
+        <div class="sk-rail">
+          <h2 id="roadmap-heading" class="sk-title-base t-title">Tutorial roadmap</h2>
+          <p class="sk-body-base t-body c-secondary" style="margin-top: var(--stratakit-space-200);">
+            Two parts, nine short steps. Select any step to open its walkthrough.
+          </p>
+        </div>
+        <div class="sk-content">
+          <div class="sk-parts-grid" id="overview-parts"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Page 2: Focused Step Workspace -->
+    <div id="view-step" class="sk-workspace-wrap" hidden>
+      <div class="sk-workspace-bar">
+        <div class="sk-breadcrumb">
+          <button id="back-to-overview" class="sk-btn sk-btn-outline" type="button">
+            <svg class="sk-icon" aria-hidden="true"><use href="#sk-chevron-left"></use></svg>
+            Overview
+          </button>
+          <svg class="sk-icon" aria-hidden="true"><use href="#sk-chevron-right"></use></svg>
+          <span id="workspace-crumb" class="sk-body-base t-meta c-secondary">Part 1 · Step 1 of 9</span>
+        </div>
+      </div>
+
+      <div class="sk-workspace-grid">
+        <aside class="sk-workspace-rail">
+          <nav class="sk-steps-nav" aria-label="Tutorial steps" id="step-nav"></nav>
+        </aside>
+
+        <div class="sk-workspace-main">
+          <article class="sk-step-card" id="step" aria-labelledby="step-title"></article>
+        </div>
+      </div>
+    </div>
   </main>
 
   <script>
@@ -91,6 +849,29 @@
       const LAUNCHER = "http://127.0.0.1:4173";
       const AGENT = "iTwin & Cesium Architect";
       const STORE = "christmas-in-new-york-step";
+
+      const reducedMotion = () =>
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Theme toggle (shared localStorage key with welcome.html)
+      function applyTheme(scheme) {
+        document.documentElement.setAttribute("data-color-scheme", scheme);
+        try { localStorage.setItem("cfh-color-scheme", scheme); } catch {}
+        const label = scheme === "light" ? "Switch to dark mode" : "Switch to light mode";
+        const btn = document.getElementById("theme-toggle");
+        btn.setAttribute("aria-label", label);
+        btn.setAttribute("title", label);
+        document.getElementById("theme-icon-use").setAttribute("href", scheme === "light" ? "#sk-moon" : "#sk-sun");
+      }
+      let initialTheme = "light";
+      try { initialTheme = localStorage.getItem("cfh-color-scheme") || "light"; } catch {}
+      applyTheme(initialTheme);
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const currentTheme = document.documentElement.getAttribute("data-color-scheme");
+        applyTheme(currentTheme === "light" ? "dark" : "light");
+      });
+
+      const mainEl = document.getElementById("tutorial-main");
 
       const STEPS = [
         {
@@ -236,11 +1017,32 @@
         }
       ];
 
+      const PARTS = [
+        {
+          part: 1,
+          heading: "Part 1 — The demo tree",
+          summary: "Build the Rockefeller Center tree in MicroStation, sync it to an iTwin, and open it in Apple Vision Pro."
+        },
+        {
+          part: 2,
+          heading: "Part 2 — Your own model",
+          summary: "Pick any site on Earth, model your own design at the right ground elevation, and view it in the headset."
+        }
+      ];
+
+      const viewOverview = document.getElementById("view-overview");
+      const viewStep = document.getElementById("view-step");
+      const overviewParts = document.getElementById("overview-parts");
+      const overviewStartBtn = document.getElementById("overview-start-btn");
+      const overviewSecondaryBtn = document.getElementById("overview-secondary-btn");
+      const backToOverviewBtn = document.getElementById("back-to-overview");
+      const workspaceCrumb = document.getElementById("workspace-crumb");
       const nav = document.getElementById("step-nav");
       const card = document.getElementById("step");
       let prompts = {};
       let current = 0;
       let furthest = 0;
+      let view = "overview";
 
       try {
         const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
@@ -248,18 +1050,63 @@
         if (Number.isInteger(saved.furthest)) furthest = Math.min(Math.max(saved.furthest, current), STEPS.length - 1);
       } catch { /* start at step 1 */ }
 
+      function parseHash() {
+        const m = /^#step-(\d+)$/.exec(window.location.hash || "");
+        if (m) {
+          const idx = Number(m[1]) - 1;
+          if (idx >= 0 && idx < STEPS.length) {
+            current = idx;
+            furthest = Math.max(furthest, idx);
+            view = "step";
+            return;
+          }
+        }
+        view = "overview";
+      }
+
       function remember() {
         try { localStorage.setItem(STORE, JSON.stringify({ current, furthest })); } catch { /* not persisted */ }
       }
 
-      function go(index) {
+      function showOverview(pushHash = true) {
+        view = "overview";
+        if (pushHash && window.location.hash) {
+          history.pushState(null, "", window.location.pathname + window.location.search);
+        }
+        render();
+        mainEl.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+      }
+
+      function go(index, pushHash = true) {
         current = index;
         furthest = Math.max(furthest, index);
+        view = "step";
         remember();
+        if (pushHash) {
+          const targetHash = "#step-" + (index + 1);
+          if (window.location.hash !== targetHash) {
+            history.pushState(null, "", targetHash);
+          }
+        }
         render();
-        card.focus();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        mainEl.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+        card.focus({ preventScroll: true });
       }
+
+      window.addEventListener("hashchange", () => {
+        parseHash();
+        render();
+        mainEl.scrollTo({ top: 0, behavior: "auto" });
+      });
+
+      backToOverviewBtn.addEventListener("click", () => showOverview(true));
+
+      overviewStartBtn.addEventListener("click", () => {
+        go(current > 0 ? current : 0, true);
+      });
+      overviewSecondaryBtn.addEventListener("click", () => {
+        go(current > 0 ? 0 : 5, true);
+      });
 
       async function copyPrompt(text) {
         try {
@@ -290,32 +1137,117 @@
         }
       }
 
+      function renderOverview() {
+        if (current > 0) {
+          overviewStartBtn.textContent = "Continue at Step " + (current + 1);
+          overviewSecondaryBtn.textContent = "Start from Step 1";
+        } else {
+          overviewStartBtn.textContent = "Start tutorial";
+          overviewSecondaryBtn.textContent = "Jump to Part 2";
+        }
+
+        overviewParts.innerHTML = "";
+        PARTS.forEach(({ part, heading, summary }) => {
+          const section = document.createElement("div");
+          section.className = "sk-part-card";
+
+          const head = document.createElement("div");
+          head.className = "sk-part-card-head";
+          head.innerHTML =
+            '<div class="sk-part-card-meta">' +
+              '<h3 class="sk-title-base t-card-title">' + heading + "</h3>" +
+            "</div>" +
+            '<p class="sk-body-base t-body c-secondary">' + summary + "</p>";
+          section.appendChild(head);
+
+          const ol = document.createElement("ol");
+          ol.className = "sk-step-list";
+
+          STEPS.forEach((step, index) => {
+            if (step.part !== part) return;
+            const li = document.createElement("li");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sk-step-btn";
+            btn.setAttribute("aria-label", "Open Step " + (index + 1) + ": " + step.title);
+            if (furthest > 0 && index === current) btn.setAttribute("aria-current", "step");
+            else if (index < furthest) btn.classList.add("done");
+
+            btn.innerHTML =
+              '<span class="sk-step-btn-left">' +
+                '<span class="sk-step-num">' + (index + 1) + "</span>" +
+                '<span class="sk-step-title-text">' + step.title + "</span>" +
+              "</span>" +
+              '<svg class="sk-icon sk-step-arrow" aria-hidden="true"><use href="#sk-chevron-right"></use></svg>';
+
+            btn.addEventListener("click", () => go(index, true));
+            li.appendChild(btn);
+            ol.appendChild(li);
+          });
+
+          section.appendChild(ol);
+          overviewParts.appendChild(section);
+        });
+      }
+
       function renderNav() {
         nav.innerHTML = "";
-        let part = 0;
-        STEPS.forEach((step, index) => {
-          if (step.part !== part) {
-            part = step.part;
-            const label = document.createElement("li");
-            label.className = "part";
-            label.textContent = part === 1 ? "Part 1" : "Part 2";
-            nav.appendChild(label);
-          }
-          const li = document.createElement("li");
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = String(index + 1);
-          btn.setAttribute("aria-label", "Step " + (index + 1) + ": " + step.title);
-          btn.title = step.title;
-          if (index === current) btn.setAttribute("aria-current", "step");
-          else if (index < furthest || (index === furthest && current > index)) btn.className = "done";
-          btn.addEventListener("click", () => go(index));
-          li.appendChild(btn);
-          nav.appendChild(li);
+        PARTS.forEach(({ part, heading }) => {
+          const group = document.createElement("div");
+          group.className = "sk-part-group";
+
+          const label = document.createElement("div");
+          label.className = "sk-part-label";
+          label.textContent = heading;
+          group.appendChild(label);
+
+          const ol = document.createElement("ol");
+          ol.className = "sk-step-list";
+
+          STEPS.forEach((step, index) => {
+            if (step.part !== part) return;
+            const li = document.createElement("li");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sk-step-btn";
+            btn.setAttribute("aria-label", "Step " + (index + 1) + ": " + step.title);
+            btn.title = step.title;
+
+            const isCurrent = index === current;
+            const isDone = !isCurrent && (index < furthest || (index === furthest && current > index));
+            if (isCurrent) btn.setAttribute("aria-current", "step");
+            else if (isDone) btn.classList.add("done");
+
+            const num = document.createElement("span");
+            num.className = "sk-step-num";
+            num.textContent = String(index + 1);
+
+            const text = document.createElement("span");
+            text.className = "sk-step-title-text";
+            text.textContent = step.title;
+
+            btn.appendChild(num);
+            btn.appendChild(text);
+            btn.addEventListener("click", () => go(index, true));
+            li.appendChild(btn);
+            ol.appendChild(li);
+          });
+
+          group.appendChild(ol);
+          nav.appendChild(group);
         });
       }
 
       function render() {
+        if (view === "overview") {
+          viewOverview.hidden = false;
+          viewStep.hidden = true;
+          renderOverview();
+          return;
+        }
+
+        viewOverview.hidden = true;
+        viewStep.hidden = false;
         renderNav();
         const step = STEPS[current];
         const number = current + 1;
@@ -323,26 +1255,61 @@
         const nextIndex = Number.isInteger(step.nextIndex) ? step.nextIndex : current + 1;
         const nextLabel = step.nextLabel || ("My check passed — go to step " + (number + 1));
 
+        workspaceCrumb.textContent = partName + " · " + step.title;
+
         card.tabIndex = -1;
         card.innerHTML =
-          '<div class="count">' + partName + " · Step " + number + " of " + STEPS.length + "</div>" +
-          '<h2 id="step-title">' + step.title + "</h2>" +
-          "<p>" + step.lead + "</p>" +
-          "<h3>What to do</h3><ol>" + step.actions.map((a) => "<li>" + a + "</li>").join("") + "</ol>" +
+          '<div class="sk-step-header">' +
+            '<span class="sk-body-base t-meta c-tertiary" style="font-variant-numeric: tabular-nums;">' + partName + " · Step " + number + " of " + STEPS.length + "</span>" +
+            '<h2 id="step-title" class="sk-title-base t-title">' + step.title + "</h2>" +
+            '<p class="sk-body-base t-lead c-secondary">' + step.lead + "</p>" +
+          "</div>" +
+          '<div class="sk-step-block">' +
+            '<h3 class="sk-step-label">What to do</h3>' +
+            '<ol class="sk-action-list">' + step.actions.map((a) => "<li>" + a + "</li>").join("") + "</ol>" +
+          "</div>" +
           (step.prompt
-            ? '<h3>Prompt for the agent</h3><div class="prompt"><pre id="prompt-text"></pre><div class="bar">' +
-              '<button class="btn primary" type="button" id="prompt-open">Open in Copilot Chat</button>' +
-              '<button class="btn" type="button" id="prompt-copy">Copy</button>' +
-              '<span class="hint" id="prompt-hint"></span></div></div>' +
-              '<p class="feedback" id="prompt-feedback" aria-live="polite"></p>'
+            ? '<div class="sk-step-block">' +
+                '<h3 class="sk-step-label">Prompt for the agent</h3>' +
+                '<div class="sk-prompt-box">' +
+                  '<pre id="prompt-text"></pre>' +
+                  '<div class="sk-prompt-bar">' +
+                    '<button class="sk-btn sk-btn-solid" type="button" id="prompt-open">' +
+                      '<svg class="sk-icon" aria-hidden="true"><use href="#sk-ai-chat"></use></svg>' +
+                      "Open in Copilot Chat" +
+                    "</button>" +
+                    '<button class="sk-btn sk-btn-outline" type="button" id="prompt-copy">' +
+                      '<svg class="sk-icon" aria-hidden="true"><use href="#sk-copy"></use></svg>' +
+                      "Copy" +
+                    "</button>" +
+                    '<span class="sk-body-base t-meta c-tertiary" id="prompt-hint"></span>' +
+                  "</div>" +
+                "</div>" +
+                '<p class="sk-prompt-feedback" id="prompt-feedback" aria-live="polite"></p>' +
+              "</div>"
             : "") +
-          '<div class="check"><strong>Check before you go on</strong><p>' + step.check + "</p></div>" +
+          '<div class="sk-check-box">' +
+            '<span class="sk-check-title">' +
+              '<svg class="sk-icon" aria-hidden="true"><use href="#sk-checkmark"></use></svg>' +
+              "Check before you go on" +
+            "</span>" +
+            "<p>" + step.check + "</p>" +
+          "</div>" +
           (step.trouble && step.trouble.length
-            ? "<details><summary>If it fails</summary><ul>" + step.trouble.map((t) => "<li>" + t + "</li>").join("") + "</ul></details>"
+            ? '<details class="sk-details">' +
+                '<summary><span>If it fails</span><svg class="sk-icon sk-details-chevron" aria-hidden="true"><use href="#sk-chevron-down"></use></svg></summary>' +
+                "<ul>" + step.trouble.map((t) => "<li>" + t + "</li>").join("") + "</ul>" +
+              "</details>"
             : "") +
-          '<div class="nav">' +
-          '<button class="btn" type="button" id="back"' + (current === 0 ? " disabled" : "") + ">← Back</button>" +
-          '<button class="btn primary" type="button" id="next">' + nextLabel + " →</button>" +
+          '<div class="sk-step-nav-footer">' +
+            '<button class="sk-btn sk-btn-outline" type="button" id="back"' + (current === 0 ? " disabled" : "") + ">" +
+              '<svg class="sk-icon" aria-hidden="true"><use href="#sk-chevron-left"></use></svg>' +
+              "Back" +
+            "</button>" +
+            '<button class="sk-btn sk-btn-solid" type="button" id="next">' +
+              nextLabel +
+              '<svg class="sk-icon" aria-hidden="true"><use href="#sk-chevron-right"></use></svg>' +
+            "</button>" +
           "</div>";
 
         document.getElementById("back").addEventListener("click", () => { if (current > 0) go(current - 1); });
@@ -371,6 +1338,7 @@
         }
       }
 
+      parseHash();
       fetch("prompts.json")
         .then((res) => (res.ok ? res.json() : {}))
         .catch(() => ({}))

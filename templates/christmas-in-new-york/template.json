@@ -6,6 +6,7 @@
   "stack": ["MicroStation", "iTwin Platform", "Cesium", "Apple Vision Pro"],
   "description": "A beginner tutorial. Build a Christmas tree in MicroStation, place it at Rockefeller Plaza, sync the DGN to an iTwin and view it in the headset. Add your own model and geocoordinates later.",
   "status": "ready",
+  "forkable": false,
   "screenshot": "cover.png",
   "installCmd": null,
   "launchCmd": "node server.mjs",

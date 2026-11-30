@@ -397,6 +397,101 @@
       padding-block-start: 0;
     }
 
+    /* ── In-page Kit Menu (table-of-contents summary) ─────────────────── */
+    .sk-kit-menu {
+      border: var(--hairline);
+      border-radius: var(--stratakit-radius-md);
+      background: var(--stratakit-color-bg-elevation-base);
+      overflow: hidden;
+    }
+    .sk-kit-menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .sk-kit-menu-list > li + li {
+      border-top: var(--hairline);
+    }
+    .sk-kit-menu-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--stratakit-space-400);
+      width: 100%;
+      padding: var(--stratakit-space-400) var(--stratakit-space-600);
+      background: transparent;
+      border: 0;
+      text-align: left;
+      color: var(--stratakit-color-text-neutral-primary);
+      cursor: pointer;
+      transition: background 120ms ease;
+    }
+    .sk-kit-menu-item:hover {
+      background: var(--sk-btn-ghost-hover);
+    }
+    .sk-kit-menu-item:focus-visible {
+      outline-offset: -2px;
+    }
+    .sk-kit-menu-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--stratakit-radius-sm);
+      border: var(--hairline);
+      background: var(--stratakit-color-bg-page-depth);
+      color: var(--stratakit-color-icon-neutral-primary);
+      flex-shrink: 0;
+    }
+    .sk-kit-menu-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .sk-kit-menu-title-row {
+      display: flex;
+      align-items: center;
+      gap: var(--stratakit-space-200);
+      flex-wrap: wrap;
+    }
+    .sk-kit-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: var(--hairline);
+      background: var(--stratakit-color-bg-page-depth);
+      color: var(--stratakit-color-text-neutral-secondary);
+      font-size: var(--stratakit-font-size-body-sm);
+      font-weight: 500;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+    }
+    .sk-kit-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--stratakit-color-text-neutral-tertiary);
+      font-size: var(--stratakit-font-size-body-sm);
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 120ms ease, transform 120ms ease;
+    }
+    .sk-kit-menu-item:hover .sk-kit-jump,
+    .sk-kit-menu-item:focus-visible .sk-kit-jump {
+      color: var(--stratakit-color-text-neutral-primary);
+      transform: translateY(2px);
+    }
+    @media (max-width: 600px) {
+      .sk-kit-menu-item {
+        padding: var(--stratakit-space-300) var(--stratakit-space-400);
+        gap: var(--stratakit-space-300);
+      }
+      .sk-kit-jump-label { display: none; }
+    }
+
     .sk-prompt {
       display: inline-flex;
       align-items: flex-start;
@@ -473,23 +568,6 @@
       column-gap: var(--stratakit-space-600);
       row-gap: var(--stratakit-space-600);
       align-items: start;
-    }
-    @media (min-width: 900px) {
-      .sk-concierge-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    .sk-concierge-frame {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border: var(--hairline);
-      border-radius: var(--stratakit-radius-lg);
-      background: var(--stratakit-color-bg-page-depth);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--stratakit-color-text-neutral-tertiary);
     }
     .sk-idea-box {
       display: flex;
@@ -698,7 +776,7 @@
       width: 100%;
       height: 28px;
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: 1fr auto;
       align-items: center;
       gap: var(--stratakit-space-400);
       padding: 0 var(--stratakit-space-400);
@@ -708,7 +786,6 @@
       font-size: var(--stratakit-font-size-body-sm);
     }
     .sk-footer-start { justify-self: start; }
-    .sk-footer-center { justify-self: center; color: var(--stratakit-color-text-neutral-tertiary); }
     .sk-footer-end { justify-self: end; }
   </style>
 </head>
@@ -830,61 +907,90 @@
         <div class="sk-section-rule" aria-hidden="true"></div>
         <div class="sk-rail">
           <h2 id="what-this-is-heading" class="sk-title-base t-title">What is in this hackathon kit?</h2>
+          <p class="sk-body-base t-body c-secondary" style="margin-top: var(--stratakit-space-200);">
+            Overview of the sections below—select any item to jump straight there.
+          </p>
         </div>
         <div class="sk-content">
-          <ul class="sk-ruled-list">
-            <li class="sk-ruled-row sk-ruled-item">
-              <div style="display: flex; align-items: center; gap: var(--stratakit-space-300);">
-                <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="#sk-category"></use></svg>
-                <h3 class="sk-title-base t-subtitle">Starter templates</h3>
-              </div>
-              <div class="sk-ruled-copy">
-                <p class="sk-body-base t-body c-secondary" style="max-width: 62ch;">
-                  <span id="stat-templates">3</span> runnable starter projects ready to preview live or fork as your own project so your team starts with working code instead of a blank slate.
-                </p>
-                <button class="sk-anchor" type="button" data-scroll="welcome-templates">Browse templates →</button>
-              </div>
-            </li>
+          <nav class="sk-kit-menu" aria-label="Jump to hackathon kit sections">
+            <ul class="sk-kit-menu-list">
+              <li>
+                <button class="sk-kit-menu-item" type="button" data-scroll="welcome-agents">
+                  <span class="sk-kit-menu-icon" aria-hidden="true">
+                    <svg class="sk-icon"><use href="#sk-users"></use></svg>
+                  </span>
+                  <span class="sk-kit-menu-body">
+                    <span class="sk-kit-menu-title-row">
+                      <span class="sk-title-base t-card-title">Agentic teammates</span>
+                      <span class="sk-kit-count" id="stat-agents">4</span>
+                    </span>
+                    <span class="sk-body-base t-body c-secondary">Named Copilot agents for ideation, specs, iTwin &amp; CesiumJS, and StrataKit UI.</span>
+                  </span>
+                  <span class="sk-kit-jump" aria-hidden="true">
+                    <span class="sk-kit-jump-label">Jump</span>
+                    <svg class="sk-icon"><use href="#sk-chevron-down"></use></svg>
+                  </span>
+                </button>
+              </li>
 
-            <li class="sk-ruled-row sk-ruled-item">
-              <div style="display: flex; align-items: center; gap: var(--stratakit-space-300);">
-                <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="#sk-database"></use></svg>
-                <h3 class="sk-title-base t-subtitle">Project skills</h3>
-              </div>
-              <div class="sk-ruled-copy">
-                <p class="sk-body-base t-body c-secondary" style="max-width: 62ch;">
-                  <span id="stat-skills">62</span> playbooks covering Spec Kit, Bentley iTwin Platform, CesiumJS, Cesium ion, StrataKit UI, and MicroStation (MCP &amp; headless)—automatically loaded by GitHub Copilot when relevant.
-                </p>
-                <button class="sk-anchor" type="button" data-scroll="welcome-skills">Browse skills →</button>
-              </div>
-            </li>
+              <li>
+                <button class="sk-kit-menu-item" type="button" data-scroll="welcome-templates">
+                  <span class="sk-kit-menu-icon" aria-hidden="true">
+                    <svg class="sk-icon"><use href="#sk-category"></use></svg>
+                  </span>
+                  <span class="sk-kit-menu-body">
+                    <span class="sk-kit-menu-title-row">
+                      <span class="sk-title-base t-card-title">Starter templates</span>
+                      <span class="sk-kit-count" id="stat-templates">2</span>
+                    </span>
+                    <span class="sk-body-base t-body c-secondary">Runnable starter projects you can preview live or fork into your own app.</span>
+                  </span>
+                  <span class="sk-kit-jump" aria-hidden="true">
+                    <span class="sk-kit-jump-label">Jump</span>
+                    <svg class="sk-icon"><use href="#sk-chevron-down"></use></svg>
+                  </span>
+                </button>
+              </li>
 
-            <li class="sk-ruled-row sk-ruled-item">
-              <div style="display: flex; align-items: center; gap: var(--stratakit-space-300);">
-                <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="#sk-users"></use></svg>
-                <h3 class="sk-title-base t-subtitle">Agentic teammates</h3>
-              </div>
-              <div class="sk-ruled-copy">
-                <p class="sk-body-base t-body c-secondary" style="max-width: 62ch;">
-                  <span id="stat-agents">4</span> named Copilot agents that help you pick a starter template, turn an idea or Miro export into a confirmed PRD and spec, wire Bentley iTwin and CesiumJS, and keep StrataKit UI clean.
-                </p>
-                <button class="sk-anchor" type="button" data-scroll="welcome-agents">Meet the agents →</button>
-              </div>
-            </li>
+              <li>
+                <button class="sk-kit-menu-item" type="button" data-scroll="welcome-skills">
+                  <span class="sk-kit-menu-icon" aria-hidden="true">
+                    <svg class="sk-icon"><use href="#sk-database"></use></svg>
+                  </span>
+                  <span class="sk-kit-menu-body">
+                    <span class="sk-kit-menu-title-row">
+                      <span class="sk-title-base t-card-title">Project skills</span>
+                      <span class="sk-kit-count" id="stat-skills">62</span>
+                    </span>
+                    <span class="sk-body-base t-body c-secondary">Playbooks for Spec Kit, Bentley iTwin, CesiumJS, StrataKit, and MicroStation—auto-loaded by Copilot.</span>
+                  </span>
+                  <span class="sk-kit-jump" aria-hidden="true">
+                    <span class="sk-kit-jump-label">Jump</span>
+                    <svg class="sk-icon"><use href="#sk-chevron-down"></use></svg>
+                  </span>
+                </button>
+              </li>
 
-            <li class="sk-ruled-row sk-ruled-item">
-              <div style="display: flex; align-items: center; gap: var(--stratakit-space-300);">
-                <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="#sk-globe"></use></svg>
-                <h3 class="sk-title-base t-subtitle">MCP servers</h3>
-              </div>
-              <div class="sk-ruled-copy">
-                <p class="sk-body-base t-body c-secondary" style="max-width: 62ch;">
-                  <span id="stat-mcps">1</span> connected MCP server (Cesium ion) plus MicroStation MCP support—so Copilot can search your 3D assets, monitor tiling, import iModels, and work with live CAD data directly from chat.
-                </p>
-                <button class="sk-anchor" type="button" data-scroll="welcome-mcps">Browse MCP servers →</button>
-              </div>
-            </li>
-          </ul>
+              <li>
+                <button class="sk-kit-menu-item" type="button" data-scroll="welcome-mcps">
+                  <span class="sk-kit-menu-icon" aria-hidden="true">
+                    <svg class="sk-icon"><use href="#sk-globe"></use></svg>
+                  </span>
+                  <span class="sk-kit-menu-body">
+                    <span class="sk-kit-menu-title-row">
+                      <span class="sk-title-base t-card-title">MCP servers</span>
+                      <span class="sk-kit-count" id="stat-mcps">2</span>
+                    </span>
+                    <span class="sk-body-base t-body c-secondary">Cesium ion and MicroStation MCP servers for live 3D assets, tiling, and CAD tools in chat.</span>
+                  </span>
+                  <span class="sk-kit-jump" aria-hidden="true">
+                    <span class="sk-kit-jump-label">Jump</span>
+                    <svg class="sk-icon"><use href="#sk-chevron-down"></use></svg>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </nav>
         </div>
       </section>
 
@@ -950,9 +1056,6 @@
                 </button>
               </div>
             </div>
-            <div class="sk-concierge-frame" aria-label="Concierge visual placeholder">
-              <svg class="sk-icon sk-icon-lg" style="width: 36px; height: 36px; opacity: 0.55;" aria-hidden="true"><use href="#sk-image"></use></svg>
-            </div>
           </div>
         </div>
       </section>
@@ -996,6 +1099,7 @@
                 <svg class="sk-icon" aria-hidden="true"><use href="#sk-ai-chat"></use></svg>
                 Start PRD in Chat
               </button>
+              <button id="unfork-btn" class="sk-btn sk-btn-outline" type="button">Unfork</button>
             </div>
             <div id="forked-app-feedback" class="sk-tpl-feedback" aria-live="polite"></div>
           </div>
@@ -1048,7 +1152,6 @@
   <!-- Exact 28px Strata pinned Footer -->
   <footer class="sk-footer" role="contentinfo" aria-label="Footer">
     <span class="sk-footer-start">Creative Futures Hackathon</span>
-    <span id="footer-status" class="sk-footer-center">Checking launcher…</span>
     <button id="footer-home" class="sk-footer-end sk-footer-link" type="button">Home</button>
   </footer>
 
@@ -1058,7 +1161,17 @@
     <p id="overwrite-msg" class="sk-body-base t-body c-secondary"></p>
     <div class="sk-dialog-actions">
       <button id="overwrite-cancel" class="sk-btn sk-btn-outline" type="button">Cancel</button>
-      <button id="overwrite-confirm" class="sk-btn sk-btn-solid" type="button">ReplamcpServers: [], ce app/</button>
+      <button id="overwrite-confirm" class="sk-btn sk-btn-solid" type="button">Replace app/</button>
+    </div>
+  </dialog>
+
+  <!-- Unfork confirmation dialog -->
+  <dialog id="unfork-dialog" aria-labelledby="unfork-title">
+    <h3 id="unfork-title" class="sk-title-base t-subtitle" style="margin-bottom: var(--stratakit-space-200);">Remove forked app/ folder?</h3>
+    <p id="unfork-msg" class="sk-body-base t-body c-secondary"></p>
+    <div class="sk-dialog-actions">
+      <button id="unfork-cancel" class="sk-btn sk-btn-outline" type="button">Cancel</button>
+      <button id="unfork-confirm" class="sk-btn sk-btn-solid" type="button">Unfork app/</button>
     </div>
   </dialog>
 
@@ -1147,6 +1260,14 @@
         }
       }
 
+      async function postChatRequest(base, payload) {
+        return fetch(`${base}/api/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      }
+
       async function openInChat({ prompt, mode = "agent", attachFile = "" }) {
         if (!state.launcherConnected) {
           await pollStatus();
@@ -1155,17 +1276,39 @@
           await copyText(prompt, "Launcher offline — copied prompt to clipboard");
           return;
         }
+        const payload = { prompt, mode, attachFile };
         try {
-          const res = await fetch(`${API_BASE}/api/chat`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ prompt, mode, attachFile }),
-          });
-          const json = await res.json();
-          if (!res.ok || !json.ok) throw new Error(json.error || "Could not open Copilot Chat");
+          let res;
+          try {
+            res = await postChatRequest(API_BASE, payload);
+          } catch (netErr) {
+            // If relative localhost fetch fails (e.g. IPv6 ::1 vs 127.0.0.1), retry direct loopback once
+            if (API_BASE === "") {
+              res = await postChatRequest(DEFAULT_LAUNCHER_ORIGIN, payload);
+            } else {
+              throw netErr;
+            }
+          }
+          const raw = await res.text();
+          let json = null;
+          try {
+            json = raw ? JSON.parse(raw) : null;
+          } catch {
+            json = null;
+          }
+          if (!res.ok || !json || !json.ok) {
+            throw new Error((json && json.error) || `HTTP ${res.status}`);
+          }
           const who = mode && mode !== "agent" ? ` (${mode})` : "";
-          showToast(`Opened Copilot Chat${who}`);
+          if (prompt && json.prefilled === false) {
+            await copyText(prompt, `Opened Copilot Chat${who} — prompt copied, paste to send`);
+          } else {
+            showToast(`Opened Copilot Chat${who}`);
+          }
         } catch (err) {
+          if (err instanceof TypeError) {
+            await pollStatus();
+          }
           await copyText(prompt, `Could not open VS Code Chat (${err.message}) — copied prompt`);
         }
       }
@@ -1219,7 +1362,6 @@
                 : (window.__HACKATHON_DATA__?.mcpServers || []),
             };
             state.running = json.running || {};
-            $("footer-status").textContent = "Launcher ready";
             renderAll();
             return true;
           }
@@ -1227,7 +1369,6 @@
           // Launcher not reachable
         }
         state.launcherConnected = false;
-        $("footer-status").textContent = "Standalone mode (start task 'Hackathon: Start Welcome Hub' for 1-click Launch)";
         renderAll();
         return false;
       }
@@ -1354,6 +1495,56 @@
         if (id) await forkTemplate(id, true);
       });
 
+      async function unforkApp() {
+        if (!state.launcherConnected) {
+          await pollStatus();
+        }
+        if (!state.launcherConnected) {
+          showToast("Launcher offline — delete the app/ folder manually or start the Welcome Hub task.");
+          return;
+        }
+        const btn = $("unfork-btn");
+        btn.disabled = true;
+        try {
+          const res = await fetch(`${API_BASE}/api/unfork`, { method: "POST" });
+          const raw = await res.text();
+          let json = null;
+          try {
+            json = raw ? JSON.parse(raw) : null;
+          } catch {
+            json = null;
+          }
+          if (res.status === 404 && !json) {
+            throw new Error("Launcher needs restart (restart task 'Hackathon: Start Welcome Hub')");
+          }
+          if (!res.ok || !json || !json.ok) {
+            throw new Error((json && json.error) || `HTTP ${res.status}`);
+          }
+          showToast("Removed app/ folder.");
+          await pollStatus();
+        } catch (err) {
+          showToast(`Unfork error: ${err.message}`);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      $("unfork-btn").addEventListener("click", () => {
+        const origin = state.data.forkedApp?.origin;
+        const details = origin
+          ? `This will stop any running server and delete app/ (forked from "${origin.templateName}").`
+          : "This will stop any running server and delete the app/ folder.";
+        $("unfork-msg").textContent = `${details} This cannot be undone automatically.`;
+        $("unfork-dialog").showModal();
+      });
+      $("unfork-cancel").addEventListener("click", () => {
+        $("unfork-dialog").close();
+      });
+      $("unfork-confirm").addEventListener("click", async () => {
+        $("unfork-dialog").close();
+        await unforkApp();
+      });
+
       function renderForkedApp() {
         const sec = $("forked-app-section");
         const app = state.data.forkedApp;
@@ -1395,14 +1586,19 @@
         return state.data.agents.filter((a) => a.id !== "idea-discovery-coach");
       }
 
+      function hasConfiguredMicroStationMcp(mcps) {
+        return mcps.some((s) => /microstation|mstn/i.test(String(s.id || "")));
+      }
+
       function renderStats() {
         const agents = visibleAgents();
         const mcps = Array.isArray(state.data.mcpServers) ? state.data.mcpServers : [];
+        const totalMcps = mcps.length + (hasConfiguredMicroStationMcp(mcps) ? 0 : 1);
         $("stat-templates").textContent = String(state.data.templates.length);
         $("stat-agents").textContent = String(agents.length);
         $("agents-caption-count").textContent = String(agents.length);
         $("stat-skills").textContent = String(state.data.skills.length);
-        $("stat-mcps").textContent = String(mcps.length);
+        $("stat-mcps").textContent = String(totalMcps);
       }
 
       const MCP_CATALOG = {
@@ -1474,6 +1670,8 @@
             <svg class="sk-icon sk-icon-lg" aria-hidden="true"><use href="${meta.icon}"></use></svg>
             <h3 class="sk-title-base t-card-title">${escapeHtml(meta.title)}</h3>
             <p class="sk-body-base t-body c-secondary">${escapeHtml(meta.description)}</p>
+        if (hasConfiguredMicroStationMcp(configured)) return;
+
           `;
           li.appendChild(buildMcpPromptsList(meta.prompts, meta.title));
           grid.appendChild(li);
@@ -1565,10 +1763,10 @@
                 <svg class="sk-icon" aria-hidden="true"><use href="#sk-play-circle"></use></svg>
                 ${isRunning ? "Open" : "Launch"}
               </button>
-              <button class="sk-btn sk-btn-outline js-fork" type="button">
+              ${tpl.forkable === false ? "" : `<button class="sk-btn sk-btn-outline js-fork" type="button">
                 <svg class="sk-icon" aria-hidden="true"><use href="#sk-copy"></use></svg>
                 Fork
-              </button>
+              </button>`}
             </div>
             <div class="sk-tpl-feedback" aria-live="polite"></div>
           `;
@@ -1581,7 +1779,10 @@
               launchTarget(tpl.id, e.currentTarget, feedback);
             }
           });
-          li.querySelector(".js-fork").addEventListener("click", () => forkTemplate(tpl.id, false));
+          const forkBtn = li.querySelector(".js-fork");
+          if (forkBtn) {
+            forkBtn.addEventListener("click", () => forkTemplate(tpl.id, false));
+          }
 
           grid.appendChild(li);
         }

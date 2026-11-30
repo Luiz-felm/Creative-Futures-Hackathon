@@ -9,7 +9,9 @@
 import { createServer } from "node:http";
 import { execFileSync, spawn } from "node:child_process";
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, extname, join, normalize, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { collectWelcomeData, REPO_ROOT, writeWelcomeDataFile } from "./build-welcome-data.mjs";
 
 const PORT = Number(process.env.HACKATHON_PORT || 4173);
@@ -236,6 +238,9 @@ function handleFork(body, res) {
   if (!tpl) {
     return sendJson(res, 404, { ok: false, error: `Unknown template: ${id}` });
   }
+  if (tpl.forkable === false) {
+    return sendJson(res, 400, { ok: false, error: `Template "${tpl.name}" cannot be forked.` });
+  }
 
   const srcDir = join(REPO_ROOT, "templates", tpl.folder);
   const destDir = join(REPO_ROOT, "app");
@@ -286,18 +291,38 @@ function handleFork(body, res) {
   }
 }
 
+function handleUnfork(res, repoRoot = REPO_ROOT) {
+  if (running.has("__app__")) {
+    killProcessTree(running.get("__app__").child);
+    running.delete("__app__");
+  }
+
+  const destDir = join(repoRoot, "app");
+  try {
+    const removed = existsSync(destDir);
+    if (removed) {
+      rmSync(destDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
+    }
+    writeWelcomeDataFile(repoRoot);
+    console.log(`[launcher] Unforked app/ (removed=${removed})`);
+    return sendJson(res, 200, { ok: true, removed });
+  } catch (err) {
+    return sendJson(res, 500, { ok: false, error: err.message || String(err) });
+  }
+}
+
 let cachedVsCodeCli = null;
 
-function findCliJsInRoot(rootDir) {
+function findCliJsInRoot(rootDir, fsDeps = { existsSync, readdirSync }) {
   const direct = join(rootDir, "resources", "app", "out", "cli.js");
-  if (existsSync(direct)) return direct;
+  if (fsDeps.existsSync(direct)) return direct;
   // Modern VS Code installs place versioned resources inside a commit-hash subfolder
   try {
-    const entries = readdirSync(rootDir, { withFileTypes: true });
+    const entries = fsDeps.readdirSync(rootDir, { withFileTypes: true });
     for (const entry of entries) {
       if (!entry.isDirectory()) continue;
       const nested = join(rootDir, entry.name, "resources", "app", "out", "cli.js");
-      if (existsSync(nested)) return nested;
+      if (fsDeps.existsSync(nested)) return nested;
     }
   } catch {
     // Ignore unreadable dirs
@@ -305,13 +330,23 @@ function findCliJsInRoot(rootDir) {
   return null;
 }
 
-function resolveVsCodeCli() {
-  if (cachedVsCodeCli) return cachedVsCodeCli;
+export function resolveVsCodeCli(options = {}) {
+  const useCache = Object.keys(options).length === 0;
+  if (useCache && cachedVsCodeCli) return cachedVsCodeCli;
 
-  if (process.platform === "win32") {
+  const platform = options.platform ?? process.platform;
+  const env = options.env ?? process.env;
+  const exists = options.existsSync ?? existsSync;
+  const readdir = options.readdirSync ?? readdirSync;
+  const execFile = options.execFileSync ?? execFileSync;
+  const home = options.homeDir ?? homedir();
+
+  let resolved;
+
+  if (platform === "win32") {
     const roots = [];
     try {
-      const found = execFileSync("where.exe", ["code"], { encoding: "utf8", windowsHide: true })
+      const found = execFile("where.exe", ["code"], { encoding: "utf8", windowsHide: true })
         .split(/\r?\n/)
         .map((l) => l.trim())
         .filter(Boolean);
@@ -322,71 +357,142 @@ function resolveVsCodeCli() {
       // Fall back to default install paths
     }
     roots.push(
-      join(process.env.LOCALAPPDATA || "", "Programs", "Microsoft VS Code"),
-      join(process.env.ProgramFiles || "", "Microsoft VS Code"),
+      join(env.LOCALAPPDATA || "", "Programs", "Microsoft VS Code"),
+      join(env.ProgramFiles || "", "Microsoft VS Code"),
     );
 
     for (const rootDir of roots) {
+      if (!rootDir) continue;
       const exe = join(rootDir, "Code.exe");
-      const cliJs = findCliJsInRoot(rootDir);
-      if (existsSync(exe) && cliJs) {
-        cachedVsCodeCli = {
+      const cliJs = findCliJsInRoot(rootDir, { existsSync: exists, readdirSync: readdir });
+      if (exists(exe) && cliJs) {
+        resolved = {
           command: exe,
           prefixArgs: [cliJs],
-          env: { ...process.env, VSCODE_DEV: "", ELECTRON_RUN_AS_NODE: "1" },
+          env: { ...env, VSCODE_DEV: "", ELECTRON_RUN_AS_NODE: "1" },
           useShell: false,
         };
-        return cachedVsCodeCli;
+        break;
       }
     }
 
-    cachedVsCodeCli = { command: "code.cmd", prefixArgs: [], env: process.env, useShell: true };
-    return cachedVsCodeCli;
+    if (!resolved) {
+      resolved = { command: "code.cmd", prefixArgs: [], env, useShell: true };
+    }
+  } else if (platform === "darwin") {
+    // On macOS the `code` shell command is often not installed in PATH
+    const macCandidates = [
+      "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code",
+      join(home, "Applications", "Visual Studio Code.app", "Contents", "Resources", "app", "bin", "code"),
+      "/Applications/Visual Studio Code - Insiders.app/Contents/Resources/app/bin/code",
+      join(home, "Applications", "Visual Studio Code - Insiders.app", "Contents", "Resources", "app", "bin", "code"),
+    ];
+    const command = macCandidates.find((p) => exists(p)) || "code";
+    resolved = { command, prefixArgs: [], env, useShell: false };
+  } else {
+    resolved = { command: "code", prefixArgs: [], env, useShell: false };
   }
 
-  // On macOS the `code` shell command is often not installed in PATH
-  const macCli = "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code";
-  const command = process.platform === "darwin" && existsSync(macCli) ? macCli : "code";
-  cachedVsCodeCli = { command, prefixArgs: [], env: process.env, useShell: false };
-  return cachedVsCodeCli;
+  if (useCache) cachedVsCodeCli = resolved;
+  return resolved;
 }
 
-function pasteIntoFocusedChat(prompt) {
+export function buildChatArgs({ mode = "agent", attachFile = "", repoRoot = REPO_ROOT, existsSyncFn = existsSync } = {}) {
+  const normalizedMode = String(mode || "agent").trim() || "agent";
+  // Omit the positional prompt so VS Code opens Copilot Chat with the requested
+  // mode/agent selected and focuses the input box without auto-submitting; then
+  // paste the exact prompt into the focused composer so the user can review/edit.
+  const args = ["chat", "-r", "-m", normalizedMode];
+
+  const trimmedAttach = attachFile ? String(attachFile).trim() : "";
+  if (trimmedAttach) {
+    const absRoot = resolve(repoRoot);
+    const absAttach = resolve(absRoot, trimmedAttach);
+    const insideRoot = absAttach === absRoot || absAttach.startsWith(absRoot + "/") || absAttach.startsWith(absRoot + "\\");
+    if (insideRoot && existsSyncFn(absAttach)) {
+      args.push("-a", absAttach);
+    }
+  }
+
+  return args;
+}
+
+export function pasteIntoFocusedChat(prompt, options = {}) {
   if (!prompt) return Promise.resolve(false);
 
-  if (process.platform === "win32") {
+  const platform = options.platform ?? process.platform;
+  const spawnFn = options.spawn ?? spawn;
+  const timeoutMs = options.timeoutMs ?? 3500;
+  const pasteDelayMs = options.pasteDelayMs ?? 450;
+
+  if (platform === "win32") {
     const b64 = Buffer.from(prompt, "utf8").toString("base64");
     const psScript = [
       `$text = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('${b64}'))`,
       `Set-Clipboard -Value $text`,
-      `Start-Sleep -Milliseconds 450`,
+      `Start-Sleep -Milliseconds ${pasteDelayMs}`,
       `$wshell = New-Object -ComObject WScript.Shell`,
       `$wshell.SendKeys('^v')`,
     ].join("; ");
 
     return new Promise((resolvePaste) => {
-      const child = spawn(
+      let settled = false;
+      const done = (ok) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolvePaste(ok);
+      };
+      const child = spawnFn(
         "powershell.exe",
         ["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", psScript],
         { windowsHide: true, stdio: "ignore" },
       );
-      child.on("error", () => resolvePaste(false));
-      child.on("exit", (code) => resolvePaste(code === 0));
+      const timer = setTimeout(() => {
+        killProcessTree(child);
+        done(false);
+      }, timeoutMs);
+      child.on("error", () => done(false));
+      child.on("exit", (code) => done(code === 0));
     });
   }
 
-  if (process.platform === "darwin") {
+  if (platform === "darwin") {
     return new Promise((resolvePaste) => {
-      const pb = spawn("pbcopy", [], { stdio: ["pipe", "ignore", "ignore"] });
-      pb.stdin.end(prompt);
-      pb.on("exit", () => {
-        setTimeout(() => {
-          const osa = spawn("osascript", ["-e", 'tell application "System Events" to keystroke "v" using command down'], {
+      let settled = false;
+      let osa = null;
+      let delayTimer = null;
+      const done = (ok) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(overallTimer);
+        if (delayTimer) clearTimeout(delayTimer);
+        resolvePaste(ok);
+      };
+
+      const pb = spawnFn("pbcopy", [], { stdio: ["pipe", "ignore", "ignore"] });
+      const overallTimer = setTimeout(() => {
+        killProcessTree(pb);
+        if (osa) killProcessTree(osa);
+        done(false);
+      }, timeoutMs);
+
+      pb.on("error", () => done(false));
+      if (pb.stdin) {
+        pb.stdin.on("error", () => {});
+        pb.stdin.end(prompt);
+      }
+      pb.on("exit", (pbCode) => {
+        if (settled) return;
+        if (pbCode !== 0) return done(false);
+        delayTimer = setTimeout(() => {
+          if (settled) return;
+          osa = spawnFn("osascript", ["-e", 'tell application "System Events" to keystroke "v" using command down'], {
             stdio: "ignore",
           });
-          osa.on("error", () => resolvePaste(false));
-          osa.on("exit", (code) => resolvePaste(code === 0));
-        }, 450);
+          osa.on("error", () => done(false));
+          osa.on("exit", (code) => done(code === 0));
+        }, pasteDelayMs);
       });
     });
   }
@@ -394,45 +500,69 @@ function pasteIntoFocusedChat(prompt) {
   return Promise.resolve(false);
 }
 
-async function handleChat(body, res) {
+async function handleChat(body, res, deps = {}) {
   const prompt = String(body.prompt || "").trim();
   const mode = String(body.mode || "agent").trim() || "agent";
   const attachFile = body.attachFile ? String(body.attachFile).trim() : "";
 
-  // Omit the positional prompt so VS Code opens Copilot Chat with the requested
-  // mode/agent selected and focuses the input box without auto-submitting; then
-  // paste the exact prompt into the focused composer so the user can review/edit.
-  const args = ["chat", "-r", "-m", mode];
+  const repoRoot = deps.repoRoot ?? REPO_ROOT;
+  const resolveCli = deps.resolveVsCodeCli ?? resolveVsCodeCli;
+  const spawnFn = deps.spawn ?? spawn;
+  const pasteFn = deps.pasteIntoFocusedChat ?? pasteIntoFocusedChat;
+  const cliTimeoutMs = deps.cliTimeoutMs ?? 10000;
 
-  if (attachFile) {
-    const absAttach = resolve(REPO_ROOT, attachFile);
-    if (absAttach.startsWith(REPO_ROOT) && existsSync(absAttach)) {
-      args.push("-a", absAttach);
-    }
-  }
+  const args = buildChatArgs({ mode, attachFile, repoRoot });
 
   try {
-    const cli = resolveVsCodeCli();
-    await new Promise((resolveCli, rejectCli) => {
-      const child = spawn(cli.command, [...cli.prefixArgs, ...args], {
-        cwd: REPO_ROOT,
+    const cli = resolveCli();
+    await new Promise((resolveCliRun, rejectCliRun) => {
+      let settled = false;
+      let stderrText = "";
+      const finish = (err) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (err) rejectCliRun(err);
+        else resolveCliRun();
+      };
+
+      const child = spawnFn(cli.command, [...cli.prefixArgs, ...args], {
+        cwd: repoRoot,
         env: cli.env,
         shell: cli.useShell,
-        stdio: "ignore",
+        stdio: ["ignore", "ignore", "pipe"],
         windowsHide: true,
       });
-      child.on("error", rejectCli);
+
+      if (child.stderr) {
+        child.stderr.on("data", (chunk) => {
+          if (stderrText.length < 1000) stderrText += String(chunk);
+        });
+      }
+
+      const timer = setTimeout(() => {
+        killProcessTree(child);
+        const timeoutErr = new Error(`VS Code CLI timed out after ${cliTimeoutMs}ms`);
+        timeoutErr.statusCode = 504;
+        finish(timeoutErr);
+      }, cliTimeoutMs);
+
+      child.on("error", (err) => finish(err));
       child.on("exit", (code) => {
-        if (code === 0) resolveCli();
-        else rejectCli(new Error(`VS Code CLI exited with code ${code}`));
+        if (code === 0) finish(null);
+        else {
+          const detail = stderrText.trim();
+          finish(new Error(detail ? `VS Code CLI exited with code ${code}: ${detail}` : `VS Code CLI exited with code ${code}`));
+        }
       });
     });
 
-    const pasted = await pasteIntoFocusedChat(prompt);
+    const pasted = await pasteFn(prompt);
     console.log(`[launcher] Opened VS Code Chat (mode="${mode}", prefilled=${pasted})`);
-    return sendJson(res, 200, { ok: true, mode, prompt, prefilled: pasted });
+    return sendJson(res, 200, { ok: true, mode, prompt, prefilled: Boolean(pasted) });
   } catch (err) {
-    return sendJson(res, 500, { ok: false, error: err.message || String(err) });
+    const status = err && typeof err.statusCode === "number" ? err.statusCode : 500;
+    return sendJson(res, status, { ok: false, error: err.message || String(err) });
   }
 }
 
@@ -450,76 +580,93 @@ function serveStaticFile(filePath, res) {
   res.end(readFileSync(filePath));
 }
 
-const server = createServer(async (req, res) => {
-  const url = new URL(req.url || "/", `http://${HOST}:${PORT}`);
-  const pathname = decodeURIComponent(url.pathname);
+export function createLauncherServer(options = {}) {
+  const host = options.host ?? HOST;
+  const port = options.port ?? PORT;
+  const repoRoot = options.repoRoot ?? REPO_ROOT;
+  const chatDeps = {
+    repoRoot,
+    resolveVsCodeCli: options.resolveVsCodeCli,
+    spawn: options.spawn,
+    pasteIntoFocusedChat: options.pasteIntoFocusedChat,
+    cliTimeoutMs: options.cliTimeoutMs,
+  };
 
-  if (req.method === "OPTIONS") {
-    res.writeHead(204, CORS_HEADERS);
-    res.end();
-    return;
-  }
+  return createServer(async (req, res) => {
+    const url = new URL(req.url || "/", `http://${host}:${port}`);
+    const pathname = decodeURIComponent(url.pathname);
 
-  try {
-    if (req.method === "GET" && pathname === "/api/status") {
-      return sendJson(res, 200, {
-        ok: true,
-        launcher: true,
-        port: PORT,
-        data: collectWelcomeData(REPO_ROOT),
-        running: serializeRunning(),
-      });
-    }
-
-    if (req.method === "POST" && pathname === "/api/launch") {
-      const body = await readBody(req);
-      return await handleLaunch(body, res);
-    }
-
-    if (req.method === "POST" && pathname === "/api/stop") {
-      const body = await readBody(req);
-      return handleStop(body, res);
-    }
-
-    if (req.method === "POST" && pathname === "/api/fork") {
-      const body = await readBody(req);
-      return handleFork(body, res);
-    }
-
-    if (req.method === "POST" && pathname === "/api/chat") {
-      const body = await readBody(req);
-      return await handleChat(body, res);
-    }
-
-    if (req.method === "GET" && (pathname === "/" || pathname === "/welcome.html")) {
-      return serveStaticFile(join(REPO_ROOT, "welcome.html"), res);
-    }
-
-    if (req.method === "GET" && pathname === "/welcome-data.js") {
-      const data = collectWelcomeData(REPO_ROOT);
-      res.writeHead(200, {
-        "Content-Type": "application/javascript; charset=utf-8",
-        "Cache-Control": "no-store",
-      });
-      res.end(`window.__HACKATHON_DATA__ = ${JSON.stringify(data, null, 2)};\n`);
+    if (req.method === "OPTIONS") {
+      res.writeHead(204, CORS_HEADERS);
+      res.end();
       return;
     }
 
-    // Allow serving template screenshots/assets safely inside templates/
-    if (req.method === "GET" && pathname.startsWith("/templates/")) {
-      const rel = normalize(pathname.slice(1)).replace(/^(\.\.[/\\])+/, "");
-      const full = resolve(REPO_ROOT, rel);
-      if (full.startsWith(join(REPO_ROOT, "templates"))) {
-        return serveStaticFile(full, res);
+    try {
+      if (req.method === "GET" && pathname === "/api/status") {
+        return sendJson(res, 200, {
+          ok: true,
+          launcher: true,
+          port,
+          data: collectWelcomeData(repoRoot),
+          running: serializeRunning(),
+        });
       }
-    }
 
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end("Not found");
-  } catch (err) {
-    sendJson(res, 500, { ok: false, error: err.message || String(err) });
-  }
-});
+      if (req.method === "POST" && pathname === "/api/launch") {
+        const body = await readBody(req);
+        return await handleLaunch(body, res);
+      }
+
+      if (req.method === "POST" && pathname === "/api/stop") {
+        const body = await readBody(req);
+        return handleStop(body, res);
+      }
+
+      if (req.method === "POST" && pathname === "/api/fork") {
+        const body = await readBody(req);
+        return handleFork(body, res);
+      }
+
+      if (req.method === "POST" && pathname === "/api/unfork") {
+        return handleUnfork(res, repoRoot);
+      }
+
+      if (req.method === "POST" && pathname === "/api/chat") {
+        const body = await readBody(req);
+        return await handleChat(body, res, chatDeps);
+      }
+
+      if (req.method === "GET" && (pathname === "/" || pathname === "/welcome.html")) {
+        return serveStaticFile(join(repoRoot, "welcome.html"), res);
+      }
+
+      if (req.method === "GET" && pathname === "/welcome-data.js") {
+        const data = collectWelcomeData(repoRoot);
+        res.writeHead(200, {
+          "Content-Type": "application/javascript; charset=utf-8",
+          "Cache-Control": "no-store",
+        });
+        res.end(`window.__HACKATHON_DATA__ = ${JSON.stringify(data, null, 2)};\n`);
+        return;
+      }
+
+      // Allow serving template screenshots/assets safely inside templates/
+      if (req.method === "GET" && pathname.startsWith("/templates/")) {
+        const rel = normalize(pathname.slice(1)).replace(/^(\.\.[/\\])+/, "");
+        const full = resolve(repoRoot, rel);
+        if (full.startsWith(join(repoRoot, "templates"))) {
+          return serveStaticFile(full, res);
+        }
+      }
+
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Not found");
+    } catch (err) {
+      sendJson(res, 500, { ok: false, error: err.message || String(err) });
+    }
+  });
+}
 
 function cleanup() {
   for (const info of running.values()) {
@@ -529,28 +676,34 @@ function cleanup() {
   process.exit(0);
 }
 
-process.on("SIGINT", cleanup);
-process.on("SIGTERM", cleanup);
+const isMainModule =
+  Boolean(process.argv[1]) && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 
-writeWelcomeDataFile(REPO_ROOT);
-console.log("[launcher] Starting Creative Futures Hackathon Welcome Hub...");
+if (isMainModule) {
+  process.on("SIGINT", cleanup);
+  process.on("SIGTERM", cleanup);
 
-server.on("error", async (err) => {
-  if (err && err.code === "EADDRINUSE") {
-    try {
-      const res = await fetch(`http://${HOST}:${PORT}/api/status`);
-      if (res.ok) {
-        console.log(`[launcher] Creative Futures Hackathon Welcome ready at http://localhost:${PORT} (already running)`);
-        process.exit(0);
+  const server = createLauncherServer();
+  writeWelcomeDataFile(REPO_ROOT);
+  console.log("[launcher] Starting Creative Futures Hackathon Welcome Hub...");
+
+  server.on("error", async (err) => {
+    if (err && err.code === "EADDRINUSE") {
+      try {
+        const res = await fetch(`http://${HOST}:${PORT}/api/status`);
+        if (res.ok) {
+          console.log(`[launcher] Creative Futures Hackathon Welcome ready at http://localhost:${PORT} (already running)`);
+          process.exit(0);
+        }
+      } catch {
+        // Fall through to report port conflict
       }
-    } catch {
-      // Fall through to report port conflict
     }
-  }
-  console.error(`[launcher] Failed to start on http://localhost:${PORT}: ${err.message || err}`);
-  process.exit(1);
-});
+    console.error(`[launcher] Failed to start on http://localhost:${PORT}: ${err.message || err}`);
+    process.exit(1);
+  });
 
-server.listen(PORT, HOST, () => {
-  console.log(`[launcher] Creative Futures Hackathon Welcome ready at http://localhost:${PORT}`);
-});
+  server.listen(PORT, HOST, () => {
+    console.log(`[launcher] Creative Futures Hackathon Welcome ready at http://localhost:${PORT}`);
+  });
+}

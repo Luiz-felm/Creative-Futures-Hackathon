@@ -57,6 +57,16 @@
         "reveal": "silent",
         "panel": "shared"
       }
+    },
+    {
+      "label": "Hackathon: Test Open in Chat",
+      "type": "shell",
+      "command": "node --test scripts/open-in-chat.test.mjs",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
     }
   ],
   "inputs": [
