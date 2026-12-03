@@ -1,0 +1,15 @@
+{
+  "id": "4d-schedules-cesiumjs",
+  "name": "4D Schedules Viewer",
+  "order": 2,
+  "bestFor": "4D construction schedules, Gantt timelines, and growth simulation on iModels in CesiumJS",
+  "stack": ["React", "TypeScript", "Vite", "CesiumJS", "iTwin Platform", "StrataKit"],
+  "description": "Visualizes Bentley Synchro 4D construction schedules in CesiumJS with an interactive StrataKit Gantt timeline, per-element color overrides, growth simulation cutting planes, and playback controls.",
+  "status": "ready",
+  "forkable": true,
+  "screenshot": "cover.png",
+  "installCmd": "npm install",
+  "launchCmd": "npm run dev -- --host localhost --port 5173",
+  "port": 5173,
+  "readyUrl": "http://localhost:5173"
+}

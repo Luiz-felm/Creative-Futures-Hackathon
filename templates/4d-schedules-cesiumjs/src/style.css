@@ -1,0 +1,50 @@
+html,
+body,
+#app {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	background: #111b24;
+}
+
+/* React StrataKit overlay root — pointer-events:none so it never blocks
+   the 3D canvas; interactive children set pointer-events:auto via MUI sx. */
+#ui-root {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 900;
+}
+
+.setup-guidance {
+	display: flex;
+	flex-direction: column;
+	gap: var(--stratakit-space-300, 12px);
+	padding-block-start: var(--stratakit-space-100, 4px);
+}
+
+.setup-guidance-steps {
+	display: flex;
+	flex-direction: column;
+	gap: var(--stratakit-space-200, 8px);
+	padding-inline-start: var(--stratakit-space-500, 20px);
+	margin: 0;
+	color: var(--stratakit-color-text-neutral-secondary);
+}
+
+.setup-guidance code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.9em;
+	padding: 0.1em 0.35em;
+	border-radius: var(--stratakit-radius-sm, 4px);
+	background: var(--stratakit-color-bg-elevation-base);
+	color: var(--stratakit-color-text-neutral-primary);
+}
+
+.setup-guidance-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--stratakit-space-200, 8px);
+}

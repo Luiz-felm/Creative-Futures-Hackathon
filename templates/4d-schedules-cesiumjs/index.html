@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>web-app</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- React StrataKit UI overlay — pointer-events:none so it never blocks the 3D canvas;
+         individual interactive children set pointer-events:auto via MUI sx -->
+    <div id="ui-root" style="position:fixed;inset:0;pointer-events:none;z-index:900;"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

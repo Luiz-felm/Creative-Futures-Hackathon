@@ -1,0 +1,34 @@
+{
+  "name": "web-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "postinstall": "tsx scripts/apply-cesium-patch.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.1",
+    "vitest": "^4.1.2"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@itwin/browser-authorization": "^2.0.2",
+    "@mui/material": "^9.0.1",
+    "@stratakit/icons": "^0.3.2",
+    "@stratakit/mui": "0.4.2",
+    "cesium": "^1.142.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "vite-plugin-static-copy": "^3.4.0"
+  }
+}
